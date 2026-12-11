@@ -1,0 +1,808 @@
+/* ==========================================================================
+   VARIANTE ANCHO 95%
+   ========================================================================== */
+
+/* ==========================================================================
+   SUB-HEADER PERSONALIZADO CON COLOR NEÓN VARIABLE (HTML inline style)
+   ========================================================================== */
+.subHeader-subtitle {
+    font-size: var(--size-text);
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL DE DOCUMENTACIÓN (GRID 2 COLUMNAS 20% / 80%)
+   ========================================================================== */
+.doc-grid-layout {
+    display: grid;
+    grid-template-columns: 20% 1fr; /* 20% panel lateral, resto 80% contenido */
+    gap: 20px;                     /* Gap entre columna 1 y columna 2 */
+    align-items: start;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+/* ==========================================================================
+   COLUMNA 1: MENÚ LATERAL (PANEL FIJO / STICKY)
+   ========================================================================== */
+.doc-sidebar {
+    background-color: #48494A;
+    border: 2px solid #1D1D1D;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+    /* Comportamiento Fijo en Scroll */
+    position: sticky;
+    top: 90px; /* Separación desde la parte superior al scrollear */
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+}
+
+/* ==========================================================================
+   COMPONENTE DE ACORDEÓN Y CONTENEDOR DESPLEGABLE
+   ========================================================================== */
+.doc-accordion-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Cabecera principal del desplegable */
+.doc-accordion-header {
+    background-color: #313233;
+    border: 2px solid #1D1D1D;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 4px 12px;
+    height: 48px;
+    box-sizing: border-box;
+}
+
+.doc-accordion-title {
+    font-family: 'Minecraft', monospace, sans-serif;
+    font-size: var(--size-subtitle, 18px);
+    color: var(--color-text-light, #ffffff);
+    text-align: left;
+    flex: 1;
+    margin-right: 8px;
+}
+
+/* Botón flecha del acordeón reutilizando rotación pixel art */
+.doc-accordion-toggle .arrow-icon {
+    display: inline-block;
+    transform: rotate(-90deg);
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text, 14px);
+    color: inherit;
+    /* Animación:
+    transition: transform 0.15s ease;
+    */
+}
+
+.doc-accordion-toggle.open .arrow-icon {
+    transform: rotate(90deg);
+}
+
+/* Caja Desplegable (Auto-Height + H-Scroll) */
+.doc-accordion-content {
+    background-color: #313233;
+    border: 2px solid #1D1D1D;
+    border-top: none; /* Se fusiona con la cabecera */
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    
+    /* Control de Scroll Horizontal si el texto es muy largo */
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.doc-accordion-content.hidden {
+    display: none !important;
+}
+
+/* Ítems del menú y Niveles de Sangría (Indentation) */
+.doc-menu-item {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text, 14px);
+    color: #d0d1d4;
+    text-decoration: none;
+    line-height: 1.4;
+    user-select: none;
+    transition: color 0.1s;
+}
+
+.doc-menu-item:hover {
+    color: #3b8526; /* Verde de interacción */
+}
+
+/* Niveles de Identación */
+.doc-menu-item.ident-class1 {
+    padding-left: 16px;
+}
+
+.doc-menu-item.ident-class2 {
+    padding-left: 32px;
+}
+
+.doc-menu-item.ident-class3 {
+    padding-left: 48px;
+}
+
+/* ==========================================================================
+   COLUMNA 2: CONTENIDO PRINCIPAL Y APARTADOS
+   ========================================================================== */
+
+.doc-main-content {
+    background-color: #313233;
+    border: 2px solid #1E1E1F;
+    height: auto; /* Altura ajustada dinámicamente según el contenido */
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- SECCIÓN PRINCIPAL (.apart) --- */
+.apart {
+    padding: 16px; /* Separación de todos los lados respecto a su contenedor */
+    display: block; /* En lugar de flex, para que funcione float: right */
+    gap: 16px; /* Espaciado entre su cabecera y elementos internos */
+    margin-bottom: 24px;
+}
+
+/* Asegurar que la cabecera mantenga su alineación vertical interna */
+.apart-header {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.apart-title {
+    font-family: var(--font-title);
+    font-size: var(--size-title);
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+/* Línea de diamantes ocupando el 100% de la clase .apart */
+.apart .diamond-line {
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* --- TEXTOS ORDINARIOS --- */
+.apart p {
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    font-weight: var(--weight-light);
+    color: var(--color-text-light);
+    line-height: 1.5;
+}
+.gallery-card p {
+    font-family: var(--font-body);
+    font-size: var(--size-note);
+    font-weight: var(--weight-light);
+    color: var(--color-text-note);
+    line-height: 1.5;
+}
+
+/* --- APARTADOS NIVEL 1 Y 2 --- */
+.apart1 {
+    font-family: var(--font-body);
+    font-size: var(--size-subtitle);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-light);
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.apart2 {
+    font-family: var(--font-body);
+    font-size: var(--size-subtitle);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-light);
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.apart3 {
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-light);
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   TARJETA DE OBJETO (.object-card)
+   ========================================================================== */
+.object-card {
+    width: 384px;
+    height: auto;
+    background-color: #48494A;
+    border: 2px solid #1D1D1D;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Evita que la tarjeta se reduzca de tamaño */
+    box-sizing: border-box;
+    margin: 10px 0;
+}
+/* ==========================================================================
+   ALINEACIÓN FLOTANTE DE TARJETAS (.object-card)
+   ========================================================================== */
+
+/* Tarjeta flotante a la derecha */
+.object-card.card-float-right {
+    float: right;
+    margin: 0 0 16px 20px; /* Margen izquierdo de 20px para separarla del texto */
+}
+
+/* Tarjeta flotante a la izquierda (por si la necesitas en el futuro) */
+.object-card.card-float-left {
+    float: left;
+    margin: 0 20px 16px 0;
+}
+
+/* Limpiador de flotado para evitar que el siguiente .apart sufra colapso */
+.apart::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+/* Contenedor principal para alineación horizontal */
+.card-with-text-container {
+  display: flex;
+  flex-direction: row; /* Alinea los hijos lado a lado */
+  align-items: flex-start; /* Alinea al borde superior */
+  gap: 20px; /* Espacio entre la tarjeta y el texto */
+  width: 100%;
+}
+
+/* Modificador Normal: Tarjeta a la izquierda, texto a la derecha */
+.card-with-text-container.card-float-left {
+  flex-direction: row; 
+}
+
+/* Modificador Invertido: Tarjeta a la derecha, texto a la izquierda */
+.card-with-text-container.card-float-right {
+  flex-direction: row-reverse; 
+}
+/* El bloque de texto ocupa el espacio restante */
+.card-side-info {
+  flex: 1; /* Permite que el texto tome el espacio disponible a la derecha */
+}
+/*-----------------------------------------------------------------------------*/
+/* 1. Ocultar todos los elementos con data-version por defecto */
+.object-card [data-version] {
+    display: none !important;
+}
+
+/* 2. Mostrar imágenes de la versión activa */
+.object-card[data-active-version="alt0"] img[data-version="alt0"],
+.object-card[data-active-version="alt1"] img[data-version="alt1"],
+.object-card[data-active-version="alt2"] img[data-version="alt2"],
+.object-card[data-active-version="alt3"] img[data-version="alt3"],
+.object-card[data-active-version="alt4"] img[data-version="alt4"],
+.object-card[data-active-version="alt5"] img[data-version="alt5"] {
+    display: block !important;
+}
+
+/* 3. Mostrar textos (spans) de las celdas manteniendo alineación flex */
+/* Cambia 'inline-block' por 'inline-flex' (o 'flex') y añade 'align-items: center' */
+.object-card[data-active-version="alt0"] span[data-version="alt0"],
+.object-card[data-active-version="alt1"] span[data-version="alt1"],
+.object-card[data-active-version="alt2"] span[data-version="alt2"],
+.object-card[data-active-version="alt3"] span[data-version="alt3"],
+.object-card[data-active-version="alt4"] span[data-version="alt4"],
+.object-card[data-active-version="alt5"] span[data-version="alt5"] {
+    display: inline-flex !important;
+    align-items: center; /* Centra verticalmente la imagen y el texto */
+    gap: 6px; /* (Opcional) Agrega un espacio bonito entre el corazón y el número */
+}
+
+/* 4. Si usas filas completas (.card-grid-row) */
+.object-card[data-active-version="alt0"] .card-grid-row[data-version="alt0"],
+.object-card[data-active-version="alt1"] .card-grid-row[data-version="alt1"],
+.object-card[data-active-version="alt2"] .card-grid-row[data-version="alt2"],
+.object-card[data-active-version="alt3"] .card-grid-row[data-version="alt3"],
+.object-card[data-active-version="alt4"] .card-grid-row[data-version="alt4"],
+.object-card[data-active-version="alt5"] .card-grid-row[data-version="alt5"] {
+    display: contents !important;
+}
+
+/* Contenedor Superior: Imagen + Selector */
+.card-header-wrapper {
+    width: 100%;
+    height: auto;
+}
+
+.card-img-container {
+    width: 100%;
+    /* El alto es exactamente 77% del ancho del contenedor (384px * 0.77 ≈ 295.6px) */
+    height: calc(384px * 0.56); 
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.card-controls-container {
+    width: 100%;
+    height: 100px;
+    border-top: 2px solid #1D1D1D;
+    border-bottom: 2px solid #1D1D1D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.card-controls-container .combobox-container {
+    width: 90%;
+}
+
+/* Grid Table de 2 Columnas */
+.card-grid-table {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    width: 100%;
+}
+
+.card-grid-row {
+    display: contents; /* Mantiene la estructura grid con wrappers flexibles */
+}
+
+/* Celda que fusiona de la columna 1 a la última */
+.card-grid-cell-full {
+    grid-column: 1 / -1; /* Ocupa las 2 columnas completas */
+    background-color: #262423;
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-light);
+    padding: 6px 10px;
+    border-bottom: 1px solid #1D1D1D;
+    text-align: center; /* Opcional: para centrar títulos o avisos */
+}
+
+.card-grid-cell-label {
+    background-color: #3D3938;
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-light);
+    padding: 6px 10px;
+    border-bottom: 1px solid #1D1D1D;
+    display: flex;
+    align-items: center;
+}
+
+.card-grid-cell-value {
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+    padding: 6px 10px;
+    border-bottom: 1px solid #1D1D1D;
+    display: flex;
+    align-items: center;
+}
+/* Alinea verticalmente cualquier imagen que esté dentro de las celdas de la tabla */
+.card-grid-cell-value img {
+    vertical-align: middle;
+}
+
+
+/* ==========================================================================
+   BARRAS DE ESTADÍSTICAS (.stat-bar)
+   ========================================================================== */
+.stat-bar {
+    width: 75%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    /*
+    margin: 12px 0;
+    */
+}
+
+.stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.stat-title {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-weight: var(--weight-bold);
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+}
+
+.stat-value-num {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+}
+
+/* Track / Borde de la barra */
+.stat-track {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    border: 3.5px solid #000400;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+/* Barra de Progreso */
+.stat-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    z-index: 1;
+    transition: width 0.3s ease;
+}
+
+/* Franjas verticales en 20%, 40%, 60%, 80% */
+.stat-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        to right,
+        transparent 19.75%, #000400 19.75%, #000400 20.25%, transparent 20.25%,
+        transparent 39.75%, #000400 39.75%, #000400 40.25%, transparent 40.25%,
+        transparent 59.75%, #000400 59.75%, #000400 60.25%, transparent 60.25%,
+        transparent 79.75%, #000400 79.75%, #000400 80.25%, transparent 80.25%
+    );
+}
+
+.stat-label-status {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-note-standard);
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+}
+
+/* Estilos según niveles de valor */
+/*
+.stat-lvl-very-low { background-color: #ff6b6b; color: #ff6b6b; }
+.stat-bg-very-low  { background-color: #4a1515; }
+
+.stat-lvl-low      { background-color: #ffd166; color: #ffd166; }
+.stat-bg-low       { background-color: #4a3b15; }
+
+.stat-lvl-normal   { background-color: #06d6a0; color: #06d6a0; }
+.stat-bg-normal    { background-color: #04382a; }
+
+.stat-lvl-high     { background-color: #118ab2; color: #118ab2; }
+.stat-bg-high      { background-color: #082733; }
+
+.stat-lvl-very-high{ background-color: #9d4edd; color: #9d4edd; }
+.stat-bg-very-high { background-color: #2c1240; }
+
+.stat-lvl-max      { background-color: #ffffff; color: #ffffff; }
+.stat-bg-max       { background-color: #333333; }
+*/
+
+/* Color exclusivo para la letra y la barra de progreso */
+.stat-lvl-very-low { color: #ff6b6b; }
+.stat-lvl-low      { color: #ffd166; }
+.stat-lvl-normal   { color: #06d6a0; }
+.stat-lvl-high     { color: #118ab2; }
+.stat-lvl-very-high{ color: #9d4edd; }
+.stat-lvl-max      { color: #ffffff; }
+
+.stat-bg-very-low  { background-color: #4a1515; }
+.stat-bg-low       { background-color: #4a3b15; }
+.stat-bg-normal    { background-color: #04382a; }
+.stat-bg-high      { background-color: #082733; }
+.stat-bg-very-high { background-color: #2c1240; }
+.stat-bg-max       { background-color: #333333; }
+
+/* Fondo exclusivo para la barra de progreso (.stat-progress) */
+.stat-progress.stat-lvl-very-low { background-color: #ff6b6b; }
+.stat-progress.stat-lvl-low      { background-color: #ffd166; }
+.stat-progress.stat-lvl-normal   { background-color: #06d6a0; }
+.stat-progress.stat-lvl-high     { background-color: #118ab2; }
+.stat-progress.stat-lvl-very-high{ background-color: #9d4edd; }
+.stat-progress.stat-lvl-max      { background-color: #ffffff; }
+
+/* ==========================================================================
+   OBJETO EXTERNO (.object)
+   ========================================================================== */
+.object {
+    display: grid;
+    grid-template-columns: 48px calc(75% - 48px);
+    grid-template-rows: auto auto;
+    gap: 4px 12px;
+    align-items: center;
+    margin: 10px 0;
+    text-decoration: none;
+    cursor: pointer;
+}
+/* 1. Definir color inicial blanco y evitar el azul de los enlaces */
+.object, 
+.object:visited {
+    text-decoration: none; /* Sin subrayado por defecto */
+    color: #ffffff;        /* Fuerza el color blanco */
+}
+
+/* 2. Activar el subrayado blanco al pasar el cursor */
+.object:hover {
+    text-decoration: underline;
+    text-decoration-color: #ffffff; /* Asegura que la línea sea blanca */
+}
+
+/* 3. Evitar que el título pierda su color si tiene estilos inline */
+.object:hover .object-title {
+    text-decoration: underline;
+}
+
+.object-icon {
+    grid-column: 1;
+    grid-row: 1;
+    width: 48px;
+    height: 48px;
+    outline: 2px solid #1D1D1D;
+    outline-offset: 0px; /* Asegura que empiece justo en el borde exterior */
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.object-title {
+    grid-column: 2;
+    grid-row: 1;
+    font-family: var(--font-body);
+    font-size: var(--size-subtitle);
+    align-self: start;
+}
+
+.object-description {
+    grid-column: 2;
+    grid-row: 2;
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   GALERÍA DE IMÁGENES / GRID DE FOTOS (3 COLUMNAS)
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas de igual tamaño */
+    gap: 16px;                            /* Espaciado uniforme entre fotos */
+    width: 100%;
+    margin: 12px 0;
+    box-sizing: border-box;
+}
+
+.gallery-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Contenedor wrapper de la imagen para asegurar límites */
+.gallery-img-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    border: 1px solid #1D1D1D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-img-wrapper img {
+    width: 100%;
+    height: auto;           /* Mantiene la proporción natural de la imagen */
+    max-width: 100%;        /* Evita que se expanda fuera de su contenedor */
+    display: block;
+    object-fit: contain;     /* Ajuste limpio dentro del área */
+}
+
+/* Descripción / Pie de foto con Noto Sans y var(--size-note) */
+.gallery-caption {
+    font-family: Noto Sans, sans-serif;
+    font-size: var(--size-note);
+    color: var(--color-text-note, #a0a0a0);
+    line-height: 1.35;
+    margin: 0;
+}
+
+.gallery-caption strong,
+.gallery-caption a {
+    color: var(--color-text-light, #ffffff);
+    text-decoration: none;
+}
+
+.gallery-caption a:hover {
+    text-decoration: underline;
+}
+
+/* Ajuste Adaptativo (Responsive): 1 columna en pantallas reducidas */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .object-card.card-float-right,
+    .object-card.card-float-left {
+        float: none;
+        margin: 16px auto; /* Centra la tarjeta */
+        width: 100%;
+        max-width: 384px;  /* Mantiene su ancho original */
+    }
+}
+
+/* ==========================================================================
+   ACTION CARD COMPONENT
+   ========================================================================== */
+
+/* Contenedor Principal */
+.action-card {
+  max-width: 100%;
+  max-height: 512px;
+  background-color: #48494A;
+  border: 4px solid #1E1E1F;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Sub-contenedor Header */
+.action-card-header {
+  width: 100%;
+  background-color: #262423;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Marco e Imagen del Header */
+.action-card-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  outline: 4px solid #1E1E1F;
+  outline-offset: 0px;
+  flex-shrink: 0;
+}
+
+/* Columna de Información del Header */
+.action-card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.action-card-title {
+  font-family: var(--font-body);
+  font-size: var(--size-text);
+  font-weight: var(--weight-bold);
+  color: #FFFFFF;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Contenedor de Tags */
+.action-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-card-tag {
+  background-color: #3D3938;
+  outline: 2px solid #1E1E1F;
+  outline-offset: 0px;
+  padding: 2px 8px;
+  font-family: var(--font-body);
+  font-size: calc(var(--size-text) * 0.85);
+  color: #FFFFFF;
+}
+
+/* Sub-contenedor Body (Contenido) */
+.action-card-body {
+  width: 100%;
+  max-height: 512px;
+  overflow-y: auto;
+  padding: 8px 16px 16px 16px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: var(--size-text);
+  color: #FFFFFF;
+}
+
+/* Contenedor de estadísticas */
+.stat-displayer-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+/* Componente Stat Displayer */
+.stat-displayer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: calc(var(--size-text) * 0.85);
+  text-transform: uppercase;
+  color: #CCCCCC;
+}
+
+.stat-box {
+  min-width: 128px;
+  width: fit-content;
+  max-width: 192px;
+  min-height: 32px;
+  height: fit-content;
+  background-color: #3D3938;
+  outline: 2px solid #1E1E1F;
+  outline-offset: 0px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.stat-box .txtRule-3dot {
+  width: 100%;
+  color: #FFFFFF;
+}

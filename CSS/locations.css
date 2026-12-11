@@ -1,0 +1,159 @@
+.comboBoxes-bar {
+    display: flex;
+    flex-wrap: wrap;             /* Permite crear una nueva fila al superar el 100% del ancho */
+    align-items: flex-start;     /* Alinea las comboboxes en la parte superior */
+    justify-content: flex-start; /* Apila los elementos secuencialmente a la izquierda */
+    gap: 20px;                   /* Distancia constante (20px) entre elementos y entre filas */
+    width: 100%;
+    margin-bottom: 20px;
+}
+/* ==========================================================================
+   GRID DE PERSONAJES (5 POR FILA DE 256x256)
+   ========================================================================== */
+
+/* Contenedor exterior que maneja el scroll horizontal */
+.locations-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 2px;
+    margin-bottom: 42px;
+    box-sizing: border-box;
+}
+
+/* Cuadrícula interna con espacio de seguridad en los 4 lados */
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 256px);
+    gap: 20px;
+    width: max-content; /* Hace que la caja incluya siempre el padding lateral */
+    margin: 0 auto;     /* Centra la cuadrícula si cabe, y respeta el borde izquierdo si hay scroll */
+    padding: 8px 12px;  /* 8px arriba/abajo y 12px izquierda/derecha para el outline/shadow */
+    box-sizing: border-box;
+}
+
+/* 4 columnas */
+@media screen and (max-width: 1400px) {
+    .locations-grid {
+        grid-template-columns: repeat(4, 256px);
+    }
+}
+
+/* 3 columnas */
+@media screen and (max-width: 1140px) {
+    .locations-grid {
+        grid-template-columns: repeat(3, 256px);
+    }
+}
+
+/* 2 columnas */
+@media screen and (max-width: 860px) {
+    .locations-grid {
+        grid-template-columns: repeat(2, 256px);
+    }
+}
+
+/* TARJETA INDIVIDUAL */
+.location-card {
+    width: 250px;
+    height: 250px;
+    background-color: #313233;
+    border: 2px solid #252626;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+/* Imagen del personaje */
+.location-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+}
+
+/* Franja inferior (20% alto) */
+.location-card-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%; /* 20% de 256px = 51.2px */
+    background-color: rgba(38, 36, 35, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+}
+
+/* Nombre del personaje */
+.location-card-name {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+    text-align: center;
+    width: 100%;
+}
+
+/* ==========================================================================
+   ESTADOS DE TARJETA (status)
+   ========================================================================== */
+
+/* Status 0: Oculto */
+.location-card.status-hidden {
+    display: none !important;
+}
+
+/* Status 2: Deshabilitado (Capa negra al 75% + No click) */
+.location-card.status-disabled {
+    /*
+    pointer-events: none;
+    */
+    cursor: not-allowed;
+}
+
+.location-card.status-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 2;
+}
+
+/* Status 3: Bloqueado (Capa negra al 75% + Icono img.locked.png) */
+.location-card.status-locked{
+    cursor: not-allowed;
+}
+.location-card.status-locked::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 2;
+}
+
+.location-card.status-locked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 256px;
+    height: 256px;
+    background-image: url('../Media/Img/img.lock.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    z-index: 3;
+}

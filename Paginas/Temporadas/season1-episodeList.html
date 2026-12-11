@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../../Media/Img/icon.web.webp" sizes="32x32">
+    <title>Temporada 1 - :3 Wiki</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" href="../../CSS/componentes.css">
+    <link rel="stylesheet" href="../../CSS/season-episodeList.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../../JS/script.js" defer></script>
+    <script src="../../JS/episodesData.js" defer></script>
+    <script src="../../JS/episodeList.js" defer></script>
+    <script src="../../JS/sfx.button.js" defer></script>
+
+</head>
+<body>
+
+    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.1</span>
+        </div>
+        <nav class="header-nav">
+            <a href="../seasons.html" class="nav-link active">TEMPORADAS</a>
+            <a href="../characters.html" class="nav-link">PERSONAJES</a>
+            <a href="../locations.html" class="nav-link">UBICACIONES</a>
+            <a href="../items.html" class="nav-link">ARTÍCULOS</a>
+            <a href="../../index.html" class="nav-icon-home">
+                <img src="../../Media/Img/icon.home.png" alt="Inicio">
+            </a>
+        </nav>
+    </header>
+
+    <!-- Fondo transparente oscuro detrás de controles superiores -->
+    <div class="header-overlay-bg">
+        <div class="app-wrapper no-top no-gap">
+            <!-- Botón Regresar -->
+            <a class="btn-mc btnRule-compact btnVFX-1" href="../seasons.html" id="btnBack">
+                <span class="txtRule-3dot">&lt; Regresar</span>
+            </a>
+
+            <!-- Sub-encabezado de Página -->
+            <section class="page-subheader">
+                <img src="../../Media/Img/icon.season.png" alt="Icono Temporadas" class="subheader-icon">
+                <div class="subjeader-text">
+                    <h1 class="subheader-title txtRule-3dot" style="color: #E71F19;">Temporada 1</h1>
+                    <p class="subheader-count txtVFX-glow txtRule-3dot" id="episodesCount">0 episodios</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Banner de temporada (Detrás del app-wrapper y centrado) -->
+    <div class="season-banner-container" id="seasonBanner">
+        <div class="season-banner-viewport">
+            <!-- Imagen desenfocada de fondo (Llena el app-wrapper, alto 720px) -->
+            <img src="../../Media/Img/seasons/season1/img.banner1.png" alt="" class="season-banner-bg-blur">
+                
+            <!-- Imagen principal nítida (Relación 16:9, centrada, máx 1280x720) -->
+            <img src="../../Media/Img/seasons/season1/img.banner1.png" alt="Banner Temporada 1" class="season-banner-img-main">
+        </div>
+        <div class="diamond-line"></div>
+    </div>
+
+    <div class="app-wrapper typeSeason">
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <div class="episodes-header">
+                <h2 class="section-title txtRule-3dot">Episodios</h2>
+            </div>
+
+            <!-- Contenedor dinámico de tarjetas -->
+            <div class="episodes-grid" id="episodesGrid">
+            <!-- Inyección dinámicamente mediante JS o Empty State -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Emergente de Episodio -->
+    <div class="modal-overlay hidden" id="episodeModal">
+        <div class="modal-card">
+            <div class="modal-grid">
+            
+                <!-- Columna 1 / Fila 1: Miniatura -->
+                <div class="modal-cell" id="modalThumbContainer">
+                    <div class="modal-thumb-box">
+                        <img id="modalThumb" src="../../Media/Img/img.default.png" alt="Thumbnail">
+                        <p id="modalThumbFallback" class="thumb-fallback-text hidden">No hay miniatura disponible.</p>
+                    </div>
+                </div>
+
+                <!-- Columna 2 / Fila 1: Detalles de Título y Sinopsis -->
+                <div class="modal-cell cell-info">
+                    <div class="modal-ep-code txtRule-3dot">
+                    <span>TEMPORADA <span id="modalSeasonNum">1</span> </span>
+                    <span id="modalEpNum" class="ep-num-tag">EPISODIO 1</span>
+                    </div>
+                    <div class="modal-title txtRule-3dot" id="modalTitle">Nombre del Episodio</div>
+                    <div class="modal-synopsis" id="modalSynopsis">Sinopsis aquí...</div>
+                </div>
+
+                <!-- Columna 1 / Fila 2: Créditos y Duración -->
+                <div class="modal-cell cell-meta">
+                    <div class="meta-grid">
+                    <span class="meta-label txtRule-3dot">ESCRITO POR:</span>
+                    <span class="meta-value txtRule-3dot" id="modalWriter">-</span>
+                    
+                    <span class="meta-label txtRule-3dot">DURACIÓN:</span>
+                    <span class="meta-value txtRule-3dot" id="modalDuration">-</span>
+                    
+                    <span class="meta-label txtRule-3dot">ACTORES:</span>
+                    <div class="meta-value txtRule-3dot" id="modalCast">-</div>
+                    </div>
+                </div>
+
+                <!-- Columna 2 / Fila 2: Botones de Acción -->
+                <div class="modal-cell cell-actions">
+                    <button id="btnTrailer" class="btn-mc btnRule-compact hidden">
+                        <img src="../../Media/Img/icon.clock-white.png" class="btn-icon hidden" alt="time">
+                        <span class="btn-text txtRule-3dot">Watch Trailer</span>
+                    </button>
+
+                    <button id="btnWatch" class="btn-mc btnRule-compact">
+                        <img src="../../Media/Img/icon.clock-white.png" class="btn-icon hidden" alt="time">
+                        <span class="btn-text txtRule-3dot">Ver Episodio</span>
+                    </button>
+
+                    <button id="btnScript" class="btn-mc btnRule-compact">
+                        <img src="../../Media/Img/icon.season.png" class="btn-icon hidden" alt="Bloqueado">
+                        <span class="btn-text">Leer Guion</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

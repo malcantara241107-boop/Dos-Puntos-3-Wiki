@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../../../Media/Img/icon.web.webp" sizes="32x32">
+    <title>Episodio 3-01 - :3 Wiki</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../../../CSS/style.css">
+    <link rel="stylesheet" href="../../../CSS/componentes.css">
+    <link rel="stylesheet" href="../../../CSS/episode-script.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../../../JS/script.js" defer></script>
+    <script src="../../../JS/sfx.button.js" defer></script>
+    <script src="../../../JS/episode-script.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.2</span>
+        </div>
+        <nav class="header-nav">
+            <a href="../../seasons.html" class="nav-link active">TEMPORADAS</a>
+            <a href="../../characters.html" class="nav-link">PERSONAJES</a>
+            <a href="../../locations.html" class="nav-link">UBICACIONES</a>
+            <a href="../../items.html" class="nav-link">ARTÍCULOS</a>
+            <a href="../../../index.html" class="nav-icon-home">
+                <img src="../../../Media/Img/icon.home.png" alt="Inicio">
+            </a>
+        </nav>
+    </header>
+
+    <!-- ENCABEZADO DEL EPISODIO (STICKY OVERLAY + BARRA DE LECTURA) -->
+    <div class="script-header-overlay">
+        <div class="app-wrapper no-top no-gap">
+            
+            <!-- Fila Superior: Botones de Acción + Barra de Progreso de Lectura -->
+            <div class="script-controls-bar">
+                <div class="script-action-buttons">
+                    <a class="btn-mc btnRule-compact btnVFX-1 btnSFX-click" href="../season3-episodeList.html" id="btnBack">
+                        <span class="txtRule-3dot">&lt; Regresar</span>
+                    </a>
+
+                    <a class="btn-mc btnRule-compact btnVFX-1 btnSFX-click btn-download-pdf" href="../../../Media/PDF/episode3-1.pdf" download="episode3-1.pdf" id="btnDownloadPdf">
+                        <img src="../../../Media/Img/icon.download(white).png" alt="Descargar" class="btn-pdf-icon">
+                        <span class="txtRule-3dot">Descargar PDF</span>
+                    </a>
+                </div>
+
+                <!-- Indicador de Progreso de Lectura -->
+                <div class="reading-progress-wrapper" id="readingProgressBar">
+                    <div class="reading-track">
+                        <div class="reading-progress-fill" id="readingProgressFill"></div>
+                    </div>
+                    <span class="stat-value-num reading-percentage" id="readingProgressNum">0%</span>
+                </div>
+            </div>
+
+            <!-- Sub-encabezado del Episodio -->
+            <section class="page-subheader script-episode-header">
+                <img src="../../../Media/Img/icon.season.png" alt="Icono Guion" class="subheader-icon">
+                <div class="subheader-text">
+                    <h1 class="subheader-title txtRule-3dot">MISIONES Y TERMINALES!</h1>
+                    <p class="subheader-count txtVFX-glow txtRule-3dot">EPISODIO 3-01</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- BANNER DE FONDO DEL EPISODIO -->
+    <div class="script-banner-container" id="episodeBanner">
+        <div class="script-banner-viewport">
+            <img src="../../../Media/Img/seasons/season3/img.banner.png" alt="" class="script-banner-bg-blur">
+            <img src="../../../Media/Img/seasons/season3/img.banner.png" alt="Banner Episodio 3-01" class="script-banner-img-main">
+        </div>
+        <div class="diamond-line"></div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DE LECTURA -->
+    <main class="app-wrapper typeScript">
+        
+        <!-- Metadatos del Episodio -->
+        <section class="script-meta-section">
+            <div class="script-meta-grid">
+                <span class="meta-label">EDICIÓN:</span>
+                <span class="meta-value">1</span>
+
+                <span class="meta-label">FECHA DE ESCRITURA:</span>
+                <span class="meta-value">16/11/2026</span>
+                
+                <span class="meta-label">ESCRITO POR:</span>
+                <span class="meta-value">TheBlueHatUser</span>
+
+                <span class="meta-label">CARACTERES:</span>
+                <span class="meta-value" id="scriptCharCount">42,905</span>
+
+                <span class="meta-label">DURACIÓN ESTIMADA:</span>
+                <span class="meta-value" id="scriptReadTime">26 minutos</span>
+            </div>
+        </section>
+
+        <!-- Contenedor Principal del Libro / Guion -->
+        <article class="script-reader-container">
+            <p class="script-paragraph">
+                Episodio
+            </p>
+
+            <!-- Caja de Escena / Diálogo Destacado -->
+            <div class="script-scene-box">
+                <p class="script-scene-text narration">
+                    Habían pasado algunos meses desde que Rob fue proclamado líder de Glowstone, la cueva donde descansaban aquellas ruinas y telarañas ahora era un lugar mucho más vívido y brillante, como si aquello que faltara hubiera regresado después de tanto tiempo de ser sepultado años atrás.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Aquellas almas atrapadas en esa lúgubre prisión llamada “Black Sword”, eran seres libres que por fin, tuvieron una segunda oportunidad luego de atravesar una tragedia por el Demonio Rojo. Los aldeanos golemificados, los Allays golemificados y los golems reanimados parecían haberse finalmente acoplado a vivir en una cueva, y bajo algunas reglas de Rob, habían aprendido a llevarse con la flora y fauna del lugar, pudiendo coexistir en un mismo entorno.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob caminaba por los prados internos de Glowstone, siempre teniendo a Elfilin, Zapper y Piercelem detrás suyo y ayudándolo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">— ¿Has sabido algo de Hope? — preguntó el Allay con una lista y pluma en sus manos mientras volteaba a ver a Rob al ojo.</span>
+                    <br>
+                    <span class="scene-character rob">—Nada, supongo que sigue buscando “eso” para hacer a K.M. corpóreo— dijo Rob con una expresión algo preocupada mientras caminaba.</span>
+                    <br>
+                    <span class="scene-character elfilin">—Pero me preocupa un poco su ausencia– dijo mientras mostraba una expresión más preocupada.</span>
+                    <br>
+                    <span class="scene-character piercelem">—¿Tu qué créeme que busca Papá? — dijo Piercelem mientras caminaba al lado de Rob</span>
+                    <br>
+                    <span class="scene-character rob">— ¡Quien sabe… pero confío en ella! — expresó Rob con seguridad y emoción.</span>
+                    <br>
+                    <span class="scene-character rob">— No puedo esperar para presentarles a K.M. y ahora en persona — dijo el Golem con una clara sonrisa en su ojo/visor.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Luego de eso, Elfilin y K.M. dieron una risa tenue e incómoda, como si no estuvieran igual de entusiasmados que Rob.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras caminaban, un grupo de aldeanos golemificados se les acercaron, expresando que están en busca de ayuda, Rob claramente accede a ayudarlos. Pasa el tiempo, y Rob regresa con sus amigos al templo de Glowstone.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">—Bueno papá, ya estamos llegadan… do? — dijo el gran golem de hierro al notar que su papá había caído dormido en sus brazos.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Parece que Rob quedó cansado después de tal día que Piercelem lo tuvo que llevar cargando de vuelta.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—Aw, es igual de tierno que tu cuando duermes Pierce! — dijo Zapper con una voz entre ternura y bromista hacia Piercelem.</span>
+                    <br>
+                    <span class="scene-character elfilin">— Ah jaja, dimelo a mi, he cuidado de esta bola de energía durante 17 años! — complemento Elfilin con una risa</span>
+                    <br>
+                    <span class="scene-character elfilin">— Bueno, K.M. y yo, el ha hecho gran parte de esto posible</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    K.M., dentro del cuerpo de Rob, en el propio entorno dentro del cuerpo, parece estar indiferente, pero tanto él y Elfilin sabe que él está feliz de oír eso.
+                </p>
+
+                <p class="script-scene-text narration">
+                    De pronto llega Hope, se ve muy emocionada, y llega diciendo-
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— ¡Finalmente! ¡Finalmente encontré lo que estaba buscando! Rob! Quizá hacer a K.M. corpóreo sea posible después de todo-! —dijo la búho alegremente hasta notar que Rob estaba dormido entre los brazos de Piercelem</span>
+                    <br>
+                    <span class="scene-character hope">— Oh por dios… que cosa mas hermosa… —añadió Hope con un tono cálido y maternal.</span>
+                    <br>
+                    <span class="scene-character piercelem">— Si verdad? ¡Usualmente no lo veo dormido, es algo raro! — dijo Piercelem entusiasmado.</span>
+                    <br>
+                    <span class="scene-character hope">— (suelta una pequeña risa con la boca cerrada y continua diciendo) Ya lo creo, te importaría si me lo llevo a su cama? Mañana puedo compartir con él todo lo que tengo que decirle</span>
+                    <br>
+                    <span class="scene-character piercelem">— ¡Claro! De mientras iré a cuidar a mis hermanos</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Pero dentro de Rob, en ese entorno donde tanto Rob cómo K.M. coexisten, esa habitación oscura con una gran vista al exterior, K.M. no se muestra muy cómodo respecto a esto.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— Puedo caminar por él… — dijo K.M. repentinamente mientras tomaba control del cuerpo de Rob.</span>
+                    <br>
+                    <span class="scene-character hope">— ¡Oh! K.M., tú también estás despierto! — dijo Hope con alegría</span>
+                    <br>
+                    <span class="scene-character hope">— ¿Cómo fue tu día?</span>
+                    <br>
+                    <span class="scene-character km">— Bien — dijo K.M. de manera cortante.</span>
+                    <br>
+                    <span class="scene-character hope">— Ah… me alegra oírlo — respondió Hope con una risa algo incómoda.</span>
+                    <br>
+                    <span class="scene-character hope">— Ahm, ¿quieres que te ayude?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    K.M. se detuvo y se quedó pensando un rato.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— Patrullo durante la noche solo, gracias — respondió luego de un breve silencio.</span>
+                    <br>
+                    <span class="scene-character hope">— Oh… pero no Rob necesita descansar?</span>
+                    <br>
+                    <span class="scene-character km">— Puedo tomar control por el mientras el descansa, no te preocupes por eso</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    En eso, Elfilin le colocó la mano sobre el hombro, y lo miró al ojo. K.M. se quedó reflexionando un breve momento.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— ¿Quieres que te ayude a encontrar un lugar donde dormir?</span>
+                    <br>
+                    <span class="scene-character hope">— Oh… ¡Claro! ¡Me gustaría mucho! — dijo Hope algo entusiasmada.</span>
+                    <br>
+                    <span class="scene-character elfilin">— ¡Hasta noche chicos! — dijo Elfilin mientras saludaba a Piercelem y a Zapper.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras caminaban buscando un lugar para que Hope pudiera dormir, esta empieza a hacer preguntas a K.M.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Entonces… ¿Qué cosas te gusta hacer K.M.? — preguntó Hope con curiosidad a K.M.</span>
+                    <br>
+                    <span class="scene-character km">— Hmph… patrullar cuenta?</span>
+                    <br>
+                    <span class="scene-character hope">— Ahm… además? — respondió Hope de forma ligeramente nerviosa</span>
+                    <br>
+                    <span class="scene-character km">— Me gustan los lugares tranquilos, aunque también a veces me gusta pelear, en combates amistosos, claramente.</span>
+                    <br>
+                    <span class="scene-character hope">— Ah ya veo… bueno por lo menos de lo que vi desde Herrah, te gusta usar esa espada tuya no?</span>
+                    <br>
+                    <span class="scene-character km">— Ah, esto? — dijo K.M. mientras materializaba su espada.</span>
+                    <br>
+                    <span class="scene-character hope">— Vaya, que hermosa espada, ¿cómo haces eso?</span>
+                    <br>
+                    <span class="scene-character km">— Está ligada mágicamente a mi, puedo almacenarla dentro de my ser con mi propia magia y materializarla mediante esa cada que lo necesite.</span>
+                    <br>
+                    <span class="scene-character hope">—  ¡Vaya! ¡Eso suena fascinante! ¿Cómo la fabricaste?</span>
+                    <br>
+                    <span class="scene-character elfilin">— Ahm… ¡Ey Hope! ¿No habías dicho que tenías algo que decirle a Rob? — interrumpio Elfilin.</span>
+                    <br>
+                    <span class="scene-character hope">— Ah si, mis disculpas, claro que sí, pero no quiero arruinar la sorpresa — dijo Hope algo entusiasmada y risueña</span>
+                    <br>
+                    <span class="scene-character hope">— Mañana en la mañana se los cuento!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    K.M. y Elfilin se miraron entre sí confundidos antes de que ambos voltearon a ver a Hope para responder.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— De acuerdo — respondió K.M.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    En eso, llegaron a la habitación de Rob, y sería lo que te esperarías de alguien como él, tenía bayas luminosas por doquier, parece que no le gusta la oscuridad, en su escritorio de piedra tenía su diario, el cual tenía un candado de cobre y muchas plumas que usaba para escribir con tinta sobre él, algunas de esas plumas siendo de Hope. Y sobre ese escritorio, en su pared, tenía varios dibujos que sus hijos aldeanos le habían hecho, incluso uno que Piercelem trató de hacer, aunque se nota que dibujar con esas grandes manos no le es fácil del todo. En su cama, hecha de lana blanca de oveja, usaba como cobija una capa de nubes con un cielo celeste claro, y sobre esta se encontraba un peluche de lobo, mientras que al costado de esta, reposaba una espada de madera con garabatos algo borrosos, probablemente hechos años atrás. En el cuarto no había mucho ruido más que grillos lejanos, y el fluido del agua atravesando algunos pasajes fuera del cuarto.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— Bueno, este es el cuarto de- — dijo K.M. antes de ser interrumpido por Hope</span>
+                    <br>
+                    <span class="scene-character hope">— Oh por dios que hermoso lugar!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope se la pasa viendo el lugar, pero sin tocar nada ya que respeta la privacidad de Rob. Mientras tanto K.M. y Elfilin preparan la cama un poco, sacando el peluche y la capa de la cama.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Que bonita capa, quien se la dio a Rob? — preguntó Hope curiosa.</span>
+                    <br>
+                    <span class="scene-character elfilin">— ¿Esto? Oh, es de un amigo que Rob tiene, se llama Gabriel — respondió Elfilin</span>
+                    <br>
+                    <span class="scene-character hope">— Ah… si… lamento sobre eso</span>
+                    <br>
+                    <span class="scene-character km">— Tu no tienes la culpa de lo que ese monstruo de Herrah fue, no tienes de que disculparte — dijo K.M.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras K.M. dijo eso, Hope lo miró y sus ojos brillaban un poco más de lo normal.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">— ¡Todo listo Hope! Ya puedes acostarte aquí — dijo Elfilin amablemente</span>
+                    <br>
+                    <span class="scene-character km">— Solo al despertar, asegúrate de limpiar de plumas el lugar — añadió K.M.</span>
+                    <br>
+                    <span class="scene-character elfilin">— Ahora que lo pienso, ¿no debería ser nocturna? – preguntó Elfilin.</span>
+                    <br>
+                    <span class="scene-character hope">— Si lo soy, solo que ese largo vuelo me canso un poco, además tengo que descansar para ir en la mañana con Rob y ustedes a lo que quiero mostrarles! Y no te preocupes, dejaré todo libre de plumas! — dijo Hope entusiasmada</span>
+                    <br>
+                    <span class="scene-character km">— Ah, de acuerdo… — respondió K.M.</span>
+                    <br>
+                    <span class="scene-character hope">— No crees que a Rob le moleste que me quede a descansar un rato aquí, cierto?</span>
+                    <br>
+                    <span class="scene-character km">— No creo, después de todo él te quiere- mucho…</span>
+                    <br>
+                    <span class="scene-character hope">— Aww me alegro de oír eso!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hubo un breve silencio mientras Hope se acomodaba, hasta que Hope dijo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— ¡Tienes mucha suerte de tener un hijo como Rob! — dijo Hope con muy buena intención.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Pero K.M. se quedó pensando en ello, quizá más de lo que él mismo pensó que lo hacía, dentro del entorno del cuerpo de Rob, solo permaneció viendo la pantalla con una expresión algo pensativa, hasta que respondió.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— No es mi hijo</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    A eso llegó otro silencio algo incómodo, de todas las respuestas posibles, esa era la que menos esperaba recibir de K.M., Hope no sabia que decir que no fuera incomodo, y quiza solo respondio para evitar alargar ese silencio tan incómodo que había creado accidentalmente.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Ahm… oh… pero pensé que…</span>
+                    <br>
+                    <span class="scene-character km">— Solo soy su tutor, o como yo me considero, su hermano — aclaro K.M. algo más seco de lo normal.</span>
+                    <br>
+                    <span class="scene-character hope">— Disculpa… me había confundido con eso… — dijo Hope, algo incómoda.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin noto esta incomodidad y dijo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">— Ah no te preocupes Hope! Bueno, espero que duermas bien! Iré con K.M. a acompañarlo un rato, cualquier cosa que necesites avisame, ¿sale? — dijo Elfilin, amablemente.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope respondió accediendo, por lo que Elfilin y K.M. abandonaron el lugar mientras Hope se quedaba pensando dentro del cuarto de Rob.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Durante la noche, cuando todos están dormidos bajo la luz de las glowberries, K.M. vaga por Glowstone, topándose con uno que otro golem que hace guardia al igual que él, y algo pensativo, no intercambia muchos diálogos con Elfilin, hasta que este cae dormido, y K.M. lo recoge y se sienta sobre una piedra mientras tiene a Elfilin sobre sus piernas dormido. Hope sale ligeramente del templo y los ve a lo lejos, reposando sobre un pilar del templo mientras pensamientos vagan por su mente.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Al amanecer, Rob despertaba empezando a ver donde había caído dormido. Parece que K.M. terminó dormido recostado sobre una piedra mientras tenía a Elfilin descansando en sus piernas, al abrir los ojos, se topó con eso y con una Hope muy alegre al verlo despertar.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— ¡Buen día Rob! — dijo Hope emocionada.</span>
+                    <br>
+                    <span class="scene-character rob">— HOPE!! — respondió Rob emocionado</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin asustado del ruido repentino, saltó de las piernas de Rob y empezó a volar por impulso. Rob procedió a saltar abrazando a Hope, parece que ambos armaron un lazo durante los últimos meses, bueno, por lo menos antes de que Hope desapareciera.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">— ¡Me tenías preocupado! ¿Dónde estuviste?! ¿Ya encontraste lo que tanto buscabas?</span>
+                    <br>
+                    <span class="scene-character hope">— ¡Si Rob! ¡Lo tengo! Pero primero tenemos que ir a ese lugar, necesito la ayuda de ustedes para encontrar lo que necesitamos para hacer a K.M. corpóreo! O bueno, la ayuda de la cual estábamos hablando.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob naturalmente, emocionado de que su gran compañero finalmente será corpóreo, despierta a K.M., aunque esté despierta y reacciona de forma algo protectiva.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— ¿Qué?! Que paso!? ¿Estás bien Rob?! Quién te… oh — dijo K.M. de forma alertada hasta darse cuenta de lo que estaba pasando.</span>
+                    <br>
+                    <span class="scene-character hope">— Una… disculpa por eso.</span>
+                    <br>
+                    <span class="scene-character km">— No te preocupes — dijo Hope entre risas ligeras.</span>
+                    <br>
+                    <span class="scene-character km">— Disculpen, ¿les importaría decirme qué está pasando? — pregunto K.M.</span>
+                    <br>
+                    <span class="scene-character elfilin">— Si… a mí tampoco me vendría mal un poco de contexto… — dijo Elfilin mientras se sobaba un poco la cabeza y descendía luego de echar su gran brinco.</span>
+                    <br>
+                    <span class="scene-character rob">— Hope encontró como obtener la ayuda para hacerse corpóreo K.M.! — dijo Rob emocionado.</span>
+                    <br>
+                    <span class="scene-character hope">— Bueno, aún falta encontrarla! Pero si! Ya se donde buscar! Solo necesito que ustedes me acompañen a buscar!</span>
+                    <br>
+                    <span class="scene-character km">— E- espera de verdad?? — dijo K.M., algo sorprendido</span>
+                    <br>
+                    <span class="scene-character elfilin">— Buscar a donde exactamente? — respondió Elfilin.</span>
+                    <br>
+                    <span class="scene-character hope">— Ah no está muy lejos de aquí, pero si nos vamos de aquí rápidamente, lograremos llegar antes del atardecer!</span>
+                    <br>
+                    <span class="scene-character rob">— ¡Siii! ¡Vamos!</span>
+                    <br>
+                    <span class="scene-character km">— E- espera… ¿Qué tan seguro es? — cuestiono K.M. a Hope.</span>
+                    <br>
+                    <span class="scene-character hope">— No te preocupes, tendremos cuidado, solo es un paseo por el bosque.</span>
+                    <br>
+                    <span class="scene-character km">— Un rasguño y me llevó a Rob de ahí — dijo K.M. de manera algo defensiva.</span>
+                    <br>
+                    <span class="scene-character rob">— ¡Pa- digo digo K.M.! — dijo Rob algo de malagana.</span>
+                    <br>
+                    <span class="scene-character hope">— No hay de qué preocuparse caballero, no le pasara nada a Rob — dijo Hope mientras puso su mano sobre la cabeza de Rob para acariciarlo.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    K.M. no parecía muy convencido, pero no podía negarse y arruinarle la felicidad a Rob.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— Está bien…  Pero tienes que poner a alguien responsable a cargo de Glowstone mientras nos vamos!</span>
+                    <br>
+                    <span class="scene-character hope">— ¡Tengo los candidatos perfectos!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rápidamente, nos damos cuenta de quienes son esos candidatos al regresar al templo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">— ¿Quieres que cuide Glowstone?!  — exclamó Piercelem algo nervioso.</span>
+                    <br>
+                    <span class="scene-character hope">— Solo será un ratito, ¡lo prometo!</span>
+                    <br>
+                    <span class="scene-character piercelem">— Ahm… no lo se Pa, asistirte es una cosa… pero no se si yo- —aclaraba el golem antes de ser interrumpido.</span>
+                    <br>
+                    <span class="scene-character zapper">— ¡Yo te ayudaré grandulón! — dijo Zapper con ganas de animarlo y apoyaba su mano sobre la pierna de Piercelem.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem miro a Zapper desde arriba con una expresión alegre.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— ¡Perfecto! Muchas gracias Piercelem, no se como recompensarte!</span>
+                    <br>
+                    <span class="scene-character piercelem">— No es nada, solo… ahm no tardes mucho, no me gusta dejar todo el tiempo a mis hermanos con Rocky y Pale, se vuelven muy traviesos…</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky los observa, y ladra unas cuantas veces tratando de comunicarse.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">— ¡Oh! Espera, ahora creo saber que dijo! Dijo que le gustaría ayudar! — exclamó Piercelem en un intento de entender a Rocky.</span>
+                    <br>
+                    <span class="scene-character elfilin">— Ahm, cerca cerca — respondió Rob mientras movía su mano girándola de horizontal a vertical.</span>
+                    <br>
+                    <span class="scene-character elfilin">— De hecho dijo que los aldeanos bebés están usando a Pale como si fuera un caballo peludo- oh… — aclaró Elfilin, antes de darse cuenta de que la situación era algo graciosa, pero terminó aguantando la risa.</span>
+                    <br>
+                    <span class="scene-character zapper">— ¡Oh jajaja tengo que ver eso! Iré yo, de mientras adelantate tu Pierce, te alcanzaré luego — dijo Zapper emocionada.</span>
+                    <br>
+                    <span class="scene-character piercelem">— ¡De acuerdo Zap!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Entonces ahí Piercelem levantó a su papá y lo abrazó.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">— Ten cuidado por favor Pa!</span>
+                    <br>
+                    <span class="scene-character rob">— Ah jajaja, claro Pierce, no te preocupes por mi jajaja, cualquier cosa, puedes usar la amatista que te regalo Hope y que K.M. encanto para llamarme si algo muy serio ocurre, de acuerdo?</span>
+                    <br>
+                    <span class="scene-character piercelem">— ¡De acuerdo!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem bajo a Rob, y salió afuera donde se encontraba la villa de Glowstone, mientras Rob (y K.M.), Hope y Elfilin procedían a dirigirse a la salida de la caverna.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Una vez afuera, Rob trataba un poco de acostumbrarse a la luz del exterior, tenía tiempo que no salía afuera, quizá días pero para él eso era demasiado considerando que antes solía pasar todo el tiempo en la superficie del Overworld, aunque también Elfilin y K.M. tardaron un poco acostumbrarse.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Ambos caminaban por bosques, era algo extrañamente liberador finalmente caminar en un tramo de bosque sin estar escapando de un monstruo o estando en contrarreloj por algo, ahora solo habían pajarillos cantando, algunas mariposas, y pasto verde y frondoso, aunque Rob sentía que algo no estaba bien, se sentía raro finalmente estar tranquilo, quizá los últimos meses antes de ser líder de Glowstone lo habían vuelto algo paranoico? Pero no! Un líder no debe de ser tan inestable, se dijo Rob a sí mismo en la cabeza, quizá solo era que le faltaba compañía… compañía de su amigo Gabriel, de quien no había sabido nada hace meses, y en eso, le llegó una memoria mientras caminaban. Parecía ser una memoria de él bajando escalones de piedra, exactamente como si fuera un calabozo, pero aun se nota que rastros de que estaba ubicado en Glowstone.
+                </p>
+
+                <p class="script-scene-text narration">
+                    El silencio de las ruinas era interrumpido ocasionalmente por el sonido de las gotas que caían desde el techo. Glowstone había recuperado parte de su tranquilidad, pero sus profundidades todavía conservaban los rastros de su estado meses atrás.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob descendió por los escalones de piedra hasta llegar a la cámara donde Herrah permanecía encerrada. El enorme End Crystal que la contenía emitía un tenue resplandor, iluminando las paredes de aquella habitación.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Se detuvo frente a ella.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">—Hola, Herrah.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La criatura levantó lentamente la cabeza. Su mirada parecía perdida, como si necesitara unos segundos para reconocer a quien tenía delante.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">—Ah... Eres tú.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob inclinó ligeramente la cabeza. No esperaba una bienvenida agradable, pero aquella respuesta le produjo cierta inquietud.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">—Quería preguntarte algo…</span>
+                    <br>
+                    <span class="scene-character rob">— Tú fuiste el último ser que estuvo con Gabriel… ¿Dónde está Gabriel? Dime por favor… — suplico Rob.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Herrah permaneció callada. Por un momento, Rob pensó que no había escuchado la pregunta.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">—Hmph ¿Todavía lo buscas? —respondió finalmente.</span>
+                    <br>
+                    <span class="scene-character rob">—¡Claro que sí! No he podido encontrarlo desde hace mucho tiempo.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Herrah dejó escapar una pequeña risa. No parecía burlarse de él; más bien, daba la impresión de que estaba recordando algo que Rob desconocía.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">— No tengo ni idea, golem.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Esa respuesta había puesto fuera de lugar a Rob, no sabía si decía la verdad o si simplemente no le importaba en lo absoluto.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">— A- a qué te refieres con que no sabes dónde está? — expreso algo preocupado y desesperado.</span>
+                    <br>
+                    <span class="scene-character desconocidos">— Tu amigo… se escabullo de mi y huyo, o al menos eso creo porque no se como alguien tan débil pudo haber logrado escapar de mi en tan poco tiempo sin que me diera cuenta…</span>
+                    <br>
+                    <span class="scene-character rob">— P- pero eso no es posible! Si no, eso quiere decir que sigue vivo! Pero no ha.. vuelto aca?... a hormone mas podria haber ido?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Herrah veía como Rob se negaba a admitir una posibilidad, una posibilidad que a él no le gustaría imaginar que pudiera ser posible, y como si fuera instinto, Herrah sintió la necesidad de empujar a Rob a creerla, quizá como forma de desquitarse con él por haberla encerrado en esa prisión de cristal.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">— Ah jajaja, ay joven golem, es que no lo ves?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob miró a Herrah con una mirada algo asustada.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">— Quizá te abandono… o quizá…</span>
+                    <br>
+                    <span class="scene-character desconocidos">— Hmph…</span>
+                    <br>
+                    <span class="scene-character rob">— ¿Qué sucede?</span>
+                    <br>
+                    <span class="scene-character desconocidos">— Te daré un consejo pequeño…</span>
+                    <br>
+                    <span class="scene-character desconocidos">—A veces... es mejor aceptar cuando alguien simplemente deja de estar aquí.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob não respondió inmediatamente, se había quedado congelado de miedo luego de esa última frase.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— Herrah… — dijo K.M. algo enfadado</span>
+                    <br>
+                    <span class="scene-character desconocidos">— Que paso querido? No te gusta que ahora diga la verdad? Quien te entiende…</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Sus manos se cerraron ligeramente. Había escuchado muchas cosas durante aquellos meses, pero ninguna le había dado una respuesta definitiva. ¿Y si Herrah tenía razón? ¿Y si realmente había algo que él se negaba a aceptar?
+                </p>
+
+                <p class="script-scene-text narration">
+                    Apartó esos pensamientos y dio un pequeño paso hacia atrás, mientras con voz algo temblorosa decía.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">—T- tengo que irme...</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Herrah no hizo ningún intento por detenerlo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">— Hasta luego pequeñín</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Y mientras Rob abandonaba la cámara sin mirar atrás, mientras Herrah soltaba una pequeña risa siniestra.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Esas palabras resonaban en la mente de Rob mientras caminaban, quería olvidarlas pero al mismo tiempo para él, era olvidarse de Gabriel, sentía como su ritmo del núcleo aumentaba, aunque había una voz exterior que parecía tratar de interrumpirlo, una voz materna… entonces Rob reaccionó…
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Rob? — dijo Hope mientras trataba de hablar con un Rob algo disociado.</span>
+                    <br>
+                    <span class="scene-character rob">— Ah?! Q- que es? — dijo Rob algo repentinamente</span>
+                    <br>
+                    <span class="scene-character hope">— ¿Estás bien?</span>
+                    <br>
+                    <span class="scene-character rob">— Si, solo… me distraje.</span>
+                    <br>
+                    <span class="scene-character hope">— Lo extrañas a él, cierto?</span>
+                    <br>
+                    <span class="scene-character rob">— Si! Y es sumamente difícil tratar con eso, es como si me faltara algo, ¡pero no puedo hacer nada para encontrarlo! Y es… frustrante…</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras Rob dice eso, Hope lo levanta y lo pone sobre sus hombros. Y empieza a hablarle con una melodía.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Cuandoo tu…</span>
+                    <br>
+                    <span class="scene-character hope">— Quieras- tu…</span>
+                    <br>
+                    <span class="scene-character hope">— Poder mirar con al- ti- tud</span>
+                    <br>
+                    <span class="scene-character hope">— Mírame…. te miraré…</span>
+                    <br>
+                    <span class="scene-character hope">— Seré tu luz- y te alzaré!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    En eso Hope comienza a aletear ligeramente, levantando a Rob del suelo. K.M. no le está gustando esto pero no dice nada.Y Elfilin los sigue solo para cuidar a Rob de cerca.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Volaaarr… en este cielo azul~ uul</span>
+                    <br>
+                    <span class="scene-character hope">— Miraaaar… a la lejani- tud</span>
+                    <br>
+                    <span class="scene-character hope">— Cuando en problemas estés…</span>
+                    <br>
+                    <span class="scene-character hope">— Aquí estaré y te ayu… da… re…</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope termina de recitar su pequeña melodía con ellos viendo al horizonte.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Les debo mi libertad, cuenta conmigo para ayudarte a buscarlo, aunque primero tengo que saber como se ve — añade Hope con una risa algo incomoda.</span>
+                    <br>
+                    <span class="scene-character rob">— Gracias!!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob abraza del cuello a Hope, expresando su gratitud. Sus palabras parecieron tranquilizarlo poco a poco. Incluso consiguió arrancarle una pequeña sonrisa. K.M. observó la escena desde el interior de Rob.
+                </p>
+
+                <p class="script-scene-text narration">
+                    No dijo nada.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Había algo en la manera en que Hope se dirigía a él que le resultaba difícil de ignorar. No era solamente su amabilidad, sino aquella facilidad con la que conseguía acercarse a Rob, consolarlo y hacerle sentir que todo estaría bien. Una cercanía que K.M. nunca había sabido ofrecer de la misma manera.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Apartó la mirada.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Sabía que no tenía motivos para sentirse molesto. Hope no estaba haciendo nada malo y Rob parecía agradecer sinceramente su compañía. De hecho, debería alegrarse de que alguien más pudiera ayudarlo cuando él no sabía cómo hacerlo.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Pero no podía evitarlo.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Por un instante, se preguntó si Rob llegaría a preferir aquella clase de afecto. Si algún día encontraría en Hope algo que nunca podría encontrar en él.
+                </p>
+
+                <p class="script-scene-text narration">
+                    La idea le desagradó tanto como el sentimiento que la había provocado.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— “Qué pensamiento tan absurdo…”</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Se reprendió en silencio. No tenía sentido sentirse así, mucho menos por algo que debería hacerlo feliz. Sin embargo, tampoco podía admitir lo que realmente le preocupaba. Para él, reconocer aquella inseguridad significaba aceptar una debilidad que prefería no tener.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Así que guardó silencio durante el resto del trayecto y solo intervino cuando Hope o Rob le dirigieron la palabra, respondiendo con frases breves antes de volver a quedarse callado.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin, que había estado atento a la situación, no necesitó preguntarle qué ocurría. Conocía demasiado bien a K.M. como para no notar que algo le incomodaba.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Y, por el momento, decidió no insistir.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras tanto… de regreso en Glowstone. Piercelem caminaba junto a Zapper por los alrededores de Glowstone. Desde hacía un tiempo, algunas preguntas rondaban su cabeza, aunque todavía no encontraba la manera de expresarlas.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Miraba sus propias manos, pecho… y pies. Eran distintas a las que recordaba, o al menos eso creía. Su cuerpo estaba compuesto por hierro y roca deepslate, una combinación que no terminaba de reconocer como propia.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Zapper... ¿Tú sabes qué soy?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La pequeña gólem de cobre volvió la mirada hacia él.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—¿A qué te refieres?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem observó sus brazos antes de responder.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Sé que soy un gólem. Pero... ¿soy realmente uno de hierro?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper guardó silencio durante un instante. Trato de comprender a lo que Piercelem se refería, para ella, Piercelem siempre lo fue, pero que puede estar haciendo que el no se considere como uno? De pronto comenzó a ver lo que él estaba viendo, sus brazos… su pecho, sus piernas… y quizá otras cosas que aun no había dicho, ella necesitaba responder algo con lo que Piercelem recuperara confianza en sí mismo, y verse como ella lo veía, un golem de hierro.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—¡Claro que sí! —contestó finalmente, intentando mantener un tono despreocupado—. No tienes que preocuparte tanto por eso.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem no pareció convencido.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Pero no estoy hecho completamente de hierro. Además... hay cosas que recuerdo, pero no entiendo cómo las recuerdo.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper lo escuchó con atención. Piercelem hablaba de Rob, de ella y de algunos momentos que habían compartido. Los recordaba con cariño, como si hubieran pasado mucho tiempo juntos. Sin embargo, había algo que no encajaba.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper sabía que aquellos recuerdos no correspondían a una vida larga junto a ellos. Sabía cómo Rob lo había creado y por qué había decidido hacerlo. También sabía lo que había ocurrido después y que ese desenlace fue uno que no quisiera volver a recordar.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Pero no podía explicárselo. No hasta que lograra encontrar las palabras.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—Bueno, ¡notodos los gólems tienen que ser iguales! —dijo, buscando cambiar un poco el rumbo de la conversación—. Mira a Rob. ¿Acaso conoces a otro como él?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem bajó la mirada.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Pero Rob es diferente porque puede hacer muchas cosas... Ni siquiera pude protegerlo, Zap.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper dejó de sonreír.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem apretó ligeramente sus manos, como si intentara encontrar alguna respuesta observando su propio cuerpo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Quizá por eso no soy un verdadero gólem de hierro.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper se quedó mirándolo. No sabía cómo responder a eso.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Quiso responder de inmediato para no mostrarse demasiado preocupada y no transmitirle eso a Piercelem, decirle que no tenía que demostrar nada, que no debía juzgarse por algo que ni siquiera comprendía. Pero también sabía que no podía resolver sus dudas con unas cuantas palabras.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—Piercelem... —comenzó, antes de detenerse—. ¿Te gustaría que habláramos de esto con Rob.</span>
+                    <br>
+                    <span class="scene-character piercelem">—¿Por qué con Rob?</span>
+                    <br>
+                    <span class="scene-character zapper">—Porque hay algunas cosas que él debería contarte.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem levantó la cabeza, intrigado. Zapper, por su parte, desvió la mirada y trató de recuperar su habitual entusiasmo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—¡Pero no tienes que preocuparte por eso ahora! ¿Qué tal si hacemos algo mientras esperamos?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper comenzó a mirar a los alrededores en busca de algo que pudiera distraerlos. Y parece que luego encontro algo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">— Como ayudar a ese aldeano que tiene su gato sobre ese árbol del Lush…</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem aceptó acompañarla, aunque las preguntas seguían rondando su cabeza.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper caminó a su lado, procurando mantener la conversación animada. No quería que Piercelem continuará culpándose por algo que todavía no comprendía.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Y, sobre todo, quería que Rob estuviera presente cuando llegara el momento de contarle la verdad.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Regresando con Rob y compañía, el grupo caminaba (y volaba) hacia algún lugar dentro del bosque, pero no sabían que. De pronto, grandes construcciones comenzaron a elevarse detrás de los árboles en lejanía. Parecía que el sendero tranquilo de bosque estaba desembocando en algo más… interesante.
+                </p>
+
+                <p class="script-scene-text narration">
+                    El camino terminó conduciéndolos hasta lo que alguna vez debió ser una ciudad próspera.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Ante ellos se extendían las ruinas de una antigua población medieval. Las construcciones de piedra permanecían en pie de manera irregular, algunas todavía conservaban parte de sus muros, mientras que otras habían cedido al paso del tiempo y descansaban bajo montones de escombros. Entre las estructuras derrumbadas podían distinguirse antiguos caminos, restos de edificaciones y espacios que alguna vez debieron estar llenos de actividad. Y mientras caminaban, Rob se topó con un cartel, cuya inscripción estaba algo dañada y rota por el desgaste en el tiempo y de lluvias del lugar, también tenía moho que dificultaba la lectura de dicho cartel, pero Rob pudo rescatar el nombre de “Travelers Citadel”.
+                </p>
+
+                <p class="script-scene-text narration">
+                    El silencio del lugar contrastaba con la imagen que Rob se había formado durante el viaje. No parecía haber nadie esperándolos, ni señales evidentes de que aquel sitio hubiera sido habitado recientemente.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope, sin embargo, no parecía sorprendida.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Se había detenido unos pasos delante de ellos. Su mirada recorría las ruinas con una expresión difícil de interpretar. Por un momento, su habitual entusiasmo pareció desaparecer, dejando paso a una tristeza que no había mostrado durante el trayecto.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">—¿Hope? ¿Te encuentras bien? —preguntó Rob, acercándose un poco.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin también se fijó en ella.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">—Pareces... algo preocupada.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope tardó en responder. Abrió ligeramente el pico, como si estuviera a punto de explicarles algo, pero terminó desviando la mirada.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">—No es nada. Vamos, tengo algo que mostrarles.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob y Elfilin intercambiaron una mirada de confusión. Ninguno insistió, aunque ambos notaron que Hope había preferido guardar silencio.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras caminaban por las ruinas del lugar, Hope llegó a pisar algo húmedo, miró hacia abajo, y había unos pequeños rastros de Sculk.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Ew ew que asco, que rayos?!</span>
+                    <br>
+                    <span class="scene-character km">— Oh no esta PLAGA está tratando de rascar comida como siempre…</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Naturalmente, y por instinto adquirido en la aventura anterior que tuvieron con Herrah, K.M. asqueado del Sculk, le dijo a Hope que se apartara, y ella volteo a verlo confundido, mientras K.M. materializaba su espada y la apuntaba hacia el charco de Sculk donde Hope estaba parada. Hope reaccionó volando fuera del lugar rápidamente al ver una espada apuntando hacia ella, y K.M. prosiguió lanzando una llamarada de fuego morado hacia el charco, quemando todo rastro de Sculk, mientras Elfilin, Rob y Hope miraban algo asustados por lo repentino del momento. Una vez K.M. se detuvo y desmaterializaba su espada, solo quedó una gran fogata de fuego morado que lentamente se apagaba. Todos quedaron viendo a K.M. algo sorprendidos mezclado con incomodidad.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character km">— … Que? — preguntó un K.M. confundido como si esto fuera de rutina hasta darse cuenta cuando miro la gran bola de fuego morado que dejó.</span>
+                    <br>
+                    <span class="scene-character hope">— Oh, ¿demasiado? Uhm, disculpa…</span>
+                    <br>
+                    <span class="scene-character hope">— Últimamente he tratado de limpiar cada resto de Sculk que me encuentro — dijo Hope.</span>
+                    <br>
+                    <span class="scene-character hope">— Bueno ya conoces una manera efectiva de deshacerte de eso</span>
+                    <br>
+                    <span class="scene-character hope">— Si aunque no se ve muy segura — añade Hope mientras se ríe ligeramente, como si le estuviera gustando estar cerca de K.M.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La gran ave comenzó a recorrer los alrededores, observando con atención los restos de las construcciones. No tardó demasiado en detenerse frente a una acumulación de escombros.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">—¡Aquí!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob y Elfilin se acercaron. Dentro de una estructura algo deteriorada por el tiempo pero aún en pie a pesar de todo, Hope les invitaba a ver algo, algo que estaba debajo de una manta de lana, que ella posteriormente levantaría. A primera vista, apenas podían reconocerse como robots de asistencia: sus cuerpos estaban considerablemente dañados y varias partes parecían haber quedado atrapadas bajo los escombros, una de ellas tenía una forma muy peculiar, y media como algo por ahi de 1 metro y medio, la otra era mas alta, parecía asemejarse al diseño de una hormiga, pero era mucho más alta.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope se aproximó con cuidado.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">—Son ellas...</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Su voz sonó mucho más baja que antes.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— La razón por la que estuve mucho tiempo lejos fue porque tenía que encontrarlas, y luego encontrar una forma de activarlas, y finalmente traerlas aquí para que no tuvieran que ir a ese… lugar más lejano donde las encontré…</span>
+                    <br>
+                    <span class="scene-character hope">— ¡Ahora me gustaría compartir este momento con ustedes! Creo que si hice todo bien, todo debería funcionar ahora!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope parecía conocerlas, o al menos sabía qué debía buscar para ayudarlas. Rob observaba cada reacción con expectación, mientras Elfilin ayudaba en lo que podía. Hope, por su parte, no apartaba demasiado la atención de las dos robots. Cada pequeño indicio de actividad parecía devolverle algo de esperanza.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hasta que, finalmente Hope las activo...
+                </p>
+
+                <p class="script-scene-text narration">
+                    Un débil sonido interrumpió el silencio.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Una de las figuras reaccionó. Sus sistemas comenzaron a responder poco a poco, y la segunda no tardó en hacer lo mismo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character kelsi">—...¿Hola?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La voz metálica tomó por sorpresa a los presentes.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Ambos robots comenzaron a recuperar la consciencia, aunque sus primeras palabras estuvieron acompañadas de evidente confusión.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character kelsi">—¿Dónde estamos?</span>
+                    <br>
+                    <span class="scene-character katherite">—¿Qué ha ocurrido?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope se acercó inmediatamente, visiblemente aliviada.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">—¡Están bien! ¡Por fin...!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Las dos máquinas observaron a su alrededor, intentando comprender la situación. Después de una larga conversación, durante la cual pudieron aclarar lo ocurrido y reconocer a quienes tenían delante, ambas terminaron por presentarse.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character kelsi">—Mi nombre es Kelsi.</span>
+                    <br>
+                    <span class="scene-character katherite">—Y yo soy Katherine.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob escuchaba con curiosidad. No sabía demasiado sobre ellas, pero le alegraba ver que Hope había conseguido recuperar a dos personas que parecían significar tanto para ella.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Kelsi y Katherine terminaron de comprender lo que había sucedido. Al saber que aquellos desconocidos las habían rescatado de entre los escombros, ambas reaccionaron con gratitud.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character kelsi">—¡Les debemos muchísimo!</span>
+                    <br>
+                    <span class="scene-character katherite">—¡Haremos lo que sea necesario para agradecerles! — añadió Katherine</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope las escuchó con una sonrisa. Parecía que, después de todo aquel tiempo, finalmente había encontrado aquello que tanto buscaba.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">—En realidad... —comenzó, mientras dirigía la mirada hacia Rob—, si no fuera mucha molestia, tengo algo en mente.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin siguió la dirección de sus ojos y comprendió inmediatamente.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">—Ah... Para eso vinimos.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob tardó apenas un instante en procesarlo. Entonces, su expresión cambió por completo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">—¡¿En serio?! ¡¿Saben cómo hacerlo?!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Miró a Hope con una emoción difícil de contener. Después de tanto tiempo, la posibilidad de que K.M. pudiera tener un cuerpo propio parecía estar finalmente al alcance de sus manos.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Hope asintió.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Y, por primera vez desde que habían llegado a aquellas ruinas, Rob sintió que el viaje estaba a punto de dar sus frutos.
+                </p>
+
+                <p class="script-scene-text narration">
+                    De regreso a Glowstone, ya con 2 nuevas compañeras, Rob y compañia caminaban por el sendero, ya estaba por atardecer, y Rob había prometido apurarse lo mas posible, quizá este paseo había servido para distraerse un poco de la falta que le hace Gabriel, y lo mejor es que no tuvo que olvidarlo, simplemente buscar ayuda, ahora Hope podria ayudar con eso mientras Rob permanencia en Glowstone liderando. Todo parecía yendo de 10 hasta que, a lo lejos, Rob vio, algo raro, parecía un tubo cilíndrico clavado en la tierra, y al lado de esta, una especie de artefacto.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">— ¿Qué es eso? — dijo Rob de la nada al ver eso a lo lejos.</span>
+                    <br>
+                    <span class="scene-character elfilin">— ¿Qué cosa? — respondió Elfilin con curiosidad.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob camino hacia ese extraño lugar, como si algo lo estuviera llamando, sentía la necesidad de ir hacia ahí, quizá la curiosidad que lo caracterizaba.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— ¡Espera Rob! — en voz alta dijo Hope al ver como Rob se alejaba repentinamente.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Todos procedieron a ir a aquel lugar, y al llegar, se dieron cuenta. Hope fue la primera en decir algo de forma confundida.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Un… misil?</span>
+                    <br>
+                    <span class="scene-character rob">— ¿Sabes sobre esto, Hope?</span>
+                    <br>
+                    <span class="scene-character hope">— No, se que es porque me recuerda a algunas cosas que he leído, pero no… desconozco que hace esto en medio del bosque…</span>
+                    <br>
+                    <span class="scene-character katherite">— Que cosa mas curiosa — dijo Katherine mientras analizaba el artefacto</span>
+                    <br>
+                    <span class="scene-character kelsi">— Si! Totalmente, mira estas extrañas ranuras — respondió Kelsi.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rob observa esas extrañas ranuras, y sobre eso, puso un bloque que andaba tirado por ahí en la ranura. Luego de eso pareció haber activado algo, el artefacto comenzó a encender y una caja a la que estaba conectada comenzó a hacer ruido como de ventilador.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">— Uh oh, qué hiciste Rob? — dijo Elfilin algo preocupado</span>
+                    <br>
+                    <span class="scene-character rob">— S- solo puse un bloque dentro de la ranura!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    De pronto, comenzó a reproducirse lo que parecía ser un registro antiguo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">"Tras la nueva dirección, se ha decretado la eliminación de todos los modelos de robots: Servants, War Maker y Test Subjects."</span>
+                    <br>
+                    <span class="scene-character desconocidos">"Debe desplegarse bombas por el área para inmovilizar a los modelos fuertes que protegen el resto, Equipo 47, tengan cuidado con la bomba."</span>
+                    <br>
+                    <span class="scene-character desconocidos">"Hemos detectado 2 modelos en los pinos del sur-oeste, eliminenlos y recolecten los restos, debemos reciclar piezas para la guerra contra el Axis"</span>
+                    <br>
+                    <span class="scene-character terminales">"Niño máquina, no se si eres tu quien me activo, yo soy la terminal, debemos advertirte algo, sigue el rastro a el bosque más al norte."</span>
+                    <br>
+                    <span class="scene-character rob">— ¿Qué? ¿Puedes hablar?! — expresó Rob con sorpresa.</span>
+                    <br>
+                    <span class="scene-character terminales">— Yo y mis hermanas, pero tenemos que decirte algo, mi hermana tiene más información, sigue el rastro del bosque más al norte, es importante no me queda mucho t- tiempo por favor ve-</span>
+                    <br>
+                    <span class="scene-character rob">— E- espera pero que es?!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Y de ahí, la Terminal se apagó. Rob trató de volver a colocar el bloque, pero esta vez no volvió a funcionar. Rob sintió la necesidad de continuar.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character elfilin">— E- espera no planeas ir, verdad?</span>
+                    <br>
+                    <span class="scene-character rob">— Siento que necesito saber esto Elfilin</span>
+                    <br>
+                    <span class="scene-character elfilin">— P- pero no sabes a que podría llevarte!</span>
+                    <br>
+                    <span class="scene-character rob">— Solo necesito s- saber, porfavor!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin y K.M. se quedaron pensando, mientras Hope dijo con voz firme.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character hope">— Te acompañare</span>
+                    <br>
+                    <span class="scene-character rob">— ¡Gracias!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Elfilin y K.M. siguieron la corriente, aunque seguían en desacuerdo con la idea, pero preferían cuidar a Rob.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Mientras tanto, en Glowstone, Zapper y Piercelem estaban regresando a Glowstone, y Zapper parecia querer mostrarle algo a Piercelem.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">— ¡Hey! Mira Pierce, durante meses armé un pequeño artefacto que gracias a la magia de K.M., debería permitirnos poder entender mejor a los lobos, ellos nos tienden, ahora es momento de que nosotros los entendamos! — expreso Zapper de forma emocionada.</span>
+                    <br>
+                    <span class="scene-character piercelem">— ¡Eso suena genial! Ya hasta estaba empezando a poder interpretar sus ladridos luego de escucharlos 24/7!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Al regresar al templo, vieron que Pale y Rocky parecían haber encontrado una nueva forma de entretenerse: discutir.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character pale">—¡Te digo que es verdad! —insistió Pale, levantando ligeramente la cabeza con aire orgulloso—. No cualquiera puede presumir de ver… a un Vex!.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky soltó un resoplido.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rocky">—Sí, claro. Seguro que todo lo que cuentas son puras falacias.</span>
+                    <br>
+                    <span class="scene-character pale">—¡¿Cómo te atreves?!</span>
+                    <br>
+                    <span class="scene-character rocky">—¿Qué? ¡Solo digo lo que pienso!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La discusión continuó entre protestas y comentarios burlones. Pale intentaba defender su imagen con toda la dignidad que podía reunir, mientras Rocky parecía disfrutar cada vez más de conseguir que perdiera la paciencia. Al poco tiempo, ambos habían pasado de intercambiar comentarios a empujarse y perseguirse como dos cachorros.
+                </p>
+
+                <p class="script-scene-text narration">
+                    A cierta distancia, Delta observaba la escena con una expresión de cansancio. No parecía especialmente sorprendido por el comportamiento de su hermana.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Fue entonces cuando Piercelem y Zapper se acercaron. Ambos se acomodaron junto a él y siguieron con la mirada a los dos lobos.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">— ¡Mira Delta, Zap construyó este dispositivo que nos ayudará a entenderlos!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta, algo curioso, olfateaba el artefacto
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character delta">— Huele a rastros del señor K.M.</span>
+                    <br>
+                    <span class="scene-character zapper">— ¡Precisamente! Gracias a su magia, creemos haber creado algo para poder entenderlos perfectamente, ¡y veo que funciona muy bien!</span>
+                    <br>
+                    <span class="scene-character delta">— Me alegra oír eso, no soportaba que este grandulón pensaba que me gustaba el merequetengue!</span>
+                    <br>
+                    <span class="scene-character piercelem">— Ah jajaja, perdona — respondió Piercelem entre risas nerviosas y con vergüenza, acompañado por Zapper.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta se quedó algo pensativo sobre eso de usar la magia de K.M.
+                </p>
+
+                <p class="script-scene-text narration">
+                    En eso, los tres se quedarían viendo a los lobos perseguirse la cola como si fueran cachorros correteandose.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—¿No vas a hacer nada? —preguntó Piercelem.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta suspiró antes de responder. Después, alzó la voz para hacerse escuchar.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character delta">—¡Pale! ¡No muerdas a los demás!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La loba se detuvo inmediatamente y miró hacia su hermano. Con las orejas ligeramente bajas y una expresión de evidente disgusto, se apartó de Rocky.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character pale">—Está bien, está bien...</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky soltó una pequeña risa mientras Pale se acercaba al grupo, todavía algo molesta.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Una vez reunidos, Delta volvió a dirigir su atención hacia los demás.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character delta">—Hay algo que quería preguntarles. ¿Qué piensan de K.M.? ¿Tienen alguna idea de qué es lo que ocurre con él?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Los demás intercambiaron miradas.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—¿Por qué lo preguntas? —respondió Zapper.</span>
+                    <br>
+                    <span class="scene-character delta">—Nunca había visto a alguien con una cantidad de magia semejante. Me cuesta imaginar cómo alguien puede llegar a tener tanto poder.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem fue el primero en contestar.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—No recuerdo mucho de aquella vez que lo conocimos, pero cualquier amigo de mi papá y salvador de nosotros es mi amigo también.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper asintió con entusiasmo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—¡Sí! Te puedo asegurar que K.M. parece ser un tipo muy protector.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky se quedó pensativo durante unos segundos antes de intervenir.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rocky">—Sí... No por nada alguien accedería a proteger un reino entero. ¡No sé a qué tipo de loco le gustaría ponerse esa presión sobre sí mismo por cuenta propia!</span>
+                    <br>
+                    <span class="scene-character pale">—Heh. Mira quién habla —comentó Pale.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky giró los ojos.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rocky">—Ay, aquí vamos de nuevo, ridícula… Yo no tomo responsabilidades así, que para ti los aldeanos pequeños sean gnomos traviesos no es mi problema!</span>
+                    <br>
+                    <span class="scene-character pale">— Aja si como no, y qué hay de embarrarte de lodo? ¿No has pensado en los gérmenes? Ew, qué rustico eres, hasta me recuerdas a alguien.</span>
+                    <br>
+                    <span class="scene-character rocky">— Ah disculpe señorita “Me da asco todo”, pero usted no puede hablar cuando nunca lo ha hecho y no sabe lo REALMENTE refrescante que es, además! ¡Yo me ducho!</span>
+                    <br>
+                    <span class="scene-character pale">—Hmph, por lo menos.</span>
+                    <br>
+                    <span class="scene-character delta">—Antes pensaba que Rob estaba loco y era bipolar… — mencionó Delta—, aunque parece que no tanto como creí.</span>
+                    <br>
+                    <span class="scene-character pale">—¡O que como tú Rocky! —replicó Pale entre risas.</span>
+                    <br>
+                    <span class="scene-character rocky">—Sí, sí. Seguro que eres graciosa.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem observó a los tres, intentando seguir el intercambio. Aunque ya comenzaba a acostumbrarse a conversar con ellos, todavía había expresiones y ciertos matices que se le escapaban. Zapper tampoco parecía captar siempre todas las bromas, por lo que ambos solían apoyarse en el tono de voz y los gestos para comprender lo que ocurría.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Sin embargo, una palabra había llamado su atención de algo que dijo K.M. durante esos meses en los que accedió a ser general de la guardia de golems de Glowstone.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Había dicho que era un caballero, ¿no?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta volvió la mirada hacia él.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character delta">—¿Quién?</span>
+                    <br>
+                    <span class="scene-character piercelem">—K.M., según algunos cuentos que mi papá me lee a mí y a mis hermanos, ese es un título que alguien solo se gana a través del esfuerzo y el honor, ¿no?</span>
+                    <br>
+                    <span class="scene-character delta">—¿Y qué tiene que ver eso?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem se llevó una mano a la barbilla, pensativo.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—No lo sé... ¿Nunca se han preguntado quién será su rey original, si no fue Rob?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta guardó silencio.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character delta">—Huh... Nunca me lo había puesto a pensar, Piercelem.</span>
+                    <br>
+                    <span class="scene-character pale">— Quizá es como de esas personas a las que le dicen doctor sin tener un certificado de ello! — mencionó Pale</span>
+                    <br>
+                    <span class="scene-character rocky">— Algo así como cuando tu dices estar certificada en cuidado de niños? — añadió Rocky</span>
+                    <br>
+                    <span class="scene-character pale">— Jaja que gracioso eres bola de pelos.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    La pregunta pareció despertar su curiosidad. Hasta entonces había estado más interesado en la inmensa magia de K.M., pero aquella observación abría otra posibilidad: si realmente era un caballero, ¿a quién había servido antes de conocer a Rob?
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem giró entonces hacia Zapper.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Oye, Zapper, ¿no decías que tú habías estado más tiempo con ellos?</span>
+                    <br>
+                    <span class="scene-character zapper">—Ahm... Bueno, sí, pero no mucho antes de que iniciáramos aquel viaje. Elfilin sabe más que yo. ¡Solo fui creada por Vendel, nuestro tutor!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Su voz perdió un poco de entusiasmo al mencionar aquel nombre.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—Ah... Lo extraño.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Piercelem la miró por un momento. Después, se inclinó ligeramente hacia ella.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character piercelem">—Mientras él no esté aquí, ¡yo te haré compañía, amiga mía!</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Zapper soltó una risita.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character zapper">—¡Jajaja! Eres un grandulón relleno de amor.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Ambos se acercaron y se dieron un abrazo. Piercelem parecía bastante satisfecho con su gesto, mientras Zapper correspondía con la misma alegría.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character pale">—¡Oh no, ew, se pusieron curis de nuevo! —se burló Pale.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky ladeó la cabeza, observándola con una sonrisa traviesa.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rocky">—¿Celosa, Pale?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Pero, a diferencia de lo que esperaba, la loba no respondió con otra burla.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Su expresión cambió. Las orejas descendieron y su mirada se apartó del grupo. Durante unos instantes pareció buscar algo que decir, aunque finalmente no encontró las palabras.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character pale">—Olvídalo...</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Se dio la vuelta y comenzó a alejarse, con la cola recogida entre las patas.
+                </p>
+
+                <p class="script-scene-text narration">
+                    Rocky dejó de sonreír.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rocky">—Ahm... ¿Hice algo mal?</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta miró primero a su hermana y después a Rocky.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character delta">—Ahm... Sí. No te preocupes, hablaré con ella.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Pero Rocky negó con la cabeza.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rocky">—No. Quiero hacerlo yo.</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Delta lo observó durante un momento. Después, asintió y dejó que el lobo se marchara tras Pale.
+                </p>
+
+                <p class="script-scene-text narration">
+                    De ahí, regresamos con Rob y compañía, que parecían aproximarse a otra Terminal, esta vez, que estaba al lado de un tanque, y al activarla, obtuvieron otro registro y un mensaje… algo más… revelador…
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character desconocidos">"Informe de avance #2. Hemos ido bastante bien, 9 cazados los últimos 4 días y eso que ya son menos del 10%."</span>
+                    <br>
+                    <span class="scene-character desconocidos">"Pero, hay un par de ellos, un robot de guerra y un sirviente, probablemente los mismos que menciono en su informe, se han escabullido y no los hemos podido cazar a pesar de que puedan ser bastante ominosos aquí."</span>
+                    <br>
+                    <span class="scene-character desconocidos">"Si dentro de la próxima semana no doy avance, solicitaremos una espera para usar la MoA, hasta entonces, seguiremos en contacto, jefe."</span>
+                    <br>
+                    <span class="scene-character terminales">"Hola a quien sea que esté ahí, seguro mi compañera ya te dijo, soy la terminal y sobre la advertencia, es sobre tu amigo, el peque de 1 metro, yo... hay otras 2 que deben dar información, por favor ten cuidado. La siguiente está en estas coordenadas, suerte." — dijo mientras mostraba unas coordenadas que Elfilin anotó rápidamente.</span>
+                    <br>
+                    <span class="scene-character hope">— Robot de 1 metro? — preguntó Hope hasta que algo resonó en su cabeza</span>
+                    <br>
+                    <span class="scene-character hope">— ¡Espera! Estará hablando de-</span>
+                </p>
+
+                <p class="script-scene-text narration">
+                    Diría Hope antes de ser interrumpida por Rob, quien complementaria muy adecuadamente lo que Hope estaba a punto de decir.
+                </p>
+
+                <p class="script-scene-text">
+                    <span class="scene-character rob">— Gabriel…</span>
+                </p>
+            </div>
+
+            <p class="script-paragraph">
+                <strong>Preguntas del Episodio: Responde las siguientes preguntas en el chat de Discord para obtener una recompensa:</strong>
+            </p>
+
+            <ol class="script-questions">
+                <li>¿Qué respuesta le da Herrah a Rob cuando este busca información sobre Gabriel?</li>
+                <li>¿Qué amenaza le hace K.M. a Hope antes de comenzar el viaje?</li>
+                <li>¿Por qué Zapper evita explicarle a Piercelem todo lo que sabe sobre su origen?</li>
+                <li>¿Cómo se llama el lugar donde Hope lleva a Rob y compañía?</li>
+                <li>¿Cómo se llaman los dos robots de asistencia que Hope encuentra entre los escombros?</li>
+                <li>¿Qué tres modelos de robots aparecen mencionados en los mensajes de la terminal como objetivos de eliminación?</li>
+                <li>¿Qué pregunta plantea Piercelem sobre K.M. que despierta la curiosidad de Delta?</li>
+                <li>¿Qué información recibe Rob en el último mensaje de la terminal y qué personaje identifica al escucharla?</li>
+            </ol>
+
+            <p class="script-paragraph">
+                <strong><span style="color: var(--color-text-special);">🎁 Recompensa: </span>Drop #2 de diseños de personajes: Elfilin, Piercelem y Zapper</strong>
+            </p>
+        </article>
+
+    </main>
+
+</body>
+</html>

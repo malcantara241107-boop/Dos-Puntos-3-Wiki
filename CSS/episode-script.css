@@ -1,0 +1,338 @@
+/* ==========================================================================
+   VARIABLES EXCLUSIVAS DEL HEADER DE GUION (episode-script.css)
+   ========================================================================== */
+:root {
+    --script-overlay-height: 168px; /* OLD: 166.4px */
+    --script-allHeader-height: calc(var(--header-height, 50px) + var(--script-overlay-height)); /* 216.4px */
+
+    --color-bg: #121212;
+            
+    --char-rob: #ffffff;
+    --char-elfilin: #a0e0ff;
+    --char-km: #ff00ff;
+    --char-hope: #d4a373;
+    --char-piercelem: #718355; /* Tono grisáceo/acero que asemeja al hierro */
+    --char-zapper: #ff9f1c;
+    --char-pale: #d3d3d3;
+    --char-delta: #1d4ed8;
+    --char-rocky: #b08968;
+    --char-katherite: #ffb703;
+    --char-kelsi: #8ecae6;
+    --char-desconocidos: #9ca3af;
+    --char-terminales: #e5e7eb;
+}
+
+/* ==========================================================================
+   ESTILOS DE LECTURA DE EPISODIO (episode-script.css)
+   ========================================================================== */
+
+/* 1. OVERLAY SUPERIOR Y CONTROLES */
+.script-header-overlay {
+    position: sticky;
+    top: var(--header-height, 50px);
+    z-index: 5;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+.script-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    /*
+    margin-bottom: 12px;
+    */
+}
+
+.script-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botón Descargar PDF (Estilo Verde Minecraft sobre clase base .btn-mc) */
+.btn-download-pdf {
+    background-color: #3c8527 !important;
+    border-color: #1e4d11 !important;
+    box-shadow: inset 0 -4px 0 #2a631c, inset 0 4px 0 #52a535 !important;
+    color: #ffffff !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-download-pdf:hover {
+    background-color: #499e30 !important;
+}
+
+.btn-pdf-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* 2. BARRA DE PROGRESO DE LECTURA */
+.reading-progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    max-width: 480px;
+    min-width: 220px;
+}
+
+.reading-track {
+    position: relative;
+    width: 100%;
+    height: 20px;
+    border: 3.5px solid #000400;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+.reading-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    z-index: 1;
+    transition: width 0.15s ease-out, background-color 0.3s ease;
+}
+
+/* Franjas divisorias en 20%, 40%, 60%, 80% */
+.reading-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        to right,
+        transparent 19.75%, #000400 19.75%, #000400 20.25%, transparent 20.25%,
+        transparent 39.75%, #000400 39.75%, #000400 40.25%, transparent 40.25%,
+        transparent 59.75%, #000400 59.75%, #000400 60.25%, transparent 60.25%,
+        transparent 79.75%, #000400 79.75%, #000400 80.25%, transparent 80.25%
+    );
+}
+
+.reading-percentage {
+    min-width: 48px;
+    font-weight: var(--weight-bold);
+}
+
+/* Estados de color heredados de StatBar */
+.stat-lvl-very-low  { color: #ff6b6b; }
+.stat-lvl-low       { color: #ffd166; }
+.stat-lvl-normal    { color: #06d6a0; }
+.stat-lvl-high      { color: #118ab2; }
+.stat-lvl-very-high { color: #9d4edd; }
+.stat-lvl-max       { color: #ffffff; }
+
+.stat-bg-very-low   { background-color: #4a1515; }
+.stat-bg-low        { background-color: #4a3b15; }
+.stat-bg-normal     { background-color: #04382a; }
+.stat-bg-high       { background-color: #082733; }
+.stat-bg-very-high  { background-color: #2c1240; }
+.stat-bg-max        { background-color: #333333; }
+
+.reading-progress-fill.stat-lvl-very-low  { background-color: #ff6b6b; }
+.reading-progress-fill.stat-lvl-low       { background-color: #ffd166; }
+.reading-progress-fill.stat-lvl-normal    { background-color: #06d6a0; }
+.reading-progress-fill.stat-lvl-high      { background-color: #118ab2; }
+.reading-progress-fill.stat-lvl-very-high { background-color: #9d4edd; }
+.reading-progress-fill.stat-lvl-max       { background-color: #ffffff; }
+
+/* 3. BANNER DE FONDO DEL EPISODIO */
+.script-banner-container {
+    position: sticky;
+    /* Se detiene exactamente en -233.6px (216.4px - 450px) */
+    top: calc(var(--script-allHeader-height) - 450px);
+    left: 0;
+    width: 100%;
+    height: 450px;
+
+    /* Sube el banner detrás del overlay usando su altura exacta (166.4px) */
+    margin-top: calc((-1 * var(--script-overlay-height)) + var(--header-height, 50px));
+
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.script-banner-viewport {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.script-banner-bg-blur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    filter: blur(12px);
+    transform: scale(1.05);
+}
+
+.script-banner-img-main {
+    position: relative;
+    width: 800px;
+    max-width: 100%;
+    height: 450px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* Línea de rombos dentro del banner, alineada al borde inferior */
+.script-banner-container .diamond-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 3;
+}
+
+/* 4. METADATOS DEL EPISODIO */
+.app-wrapper.typeScript {
+    margin-top: 40px;
+}
+
+.script-meta-section {
+    margin: 24px 0;
+}
+
+.script-meta-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 24px;
+    row-gap: 6px;
+    font-size: var(--size-text);
+    align-items: baseline;
+}
+
+.meta-label {
+    font-family: var(--font-title);
+    color: var(--color-text-light, #ffffff);
+    text-transform: uppercase;
+}
+
+.meta-value {
+    font-family: var(--font-text);
+    color: var(--color-text-light, #e0e0e0);
+}
+
+/* 5. CONTENEDOR PRINCIPAL DE LECTURA (LIBRO / GUION) */
+.script-reader-container {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    margin-bottom: 40px;
+    padding: 24px 28px;
+    background-color: #48494A;
+    border: 4px solid #1D1D1D;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.script-paragraph {
+    font-family: var(--font-text, 'MinecraftRegular', monospace, sans-serif);
+    font-size: var(--size-text);
+    color: #ffffff;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.script-questions {
+    font-family: var(--font-text, 'MinecraftRegular', monospace, sans-serif);
+    font-size: var(--size-text);
+    color: #ffffff;
+    line-height: 1.65;
+    margin: 0;
+    padding-left: 24px; /* Ajusta este valor (ej. 20px - 28px) para que el número quede al ras izquierdo del párrafo */
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Separación vertical limpia entre cada pregunta */
+}
+
+/* 6. SUBCONTENEDOR DE ESCENA / BLOQUE DE TEXTO DESTACADO */
+.script-scene-box {
+    font-family: var(--font-text, 'MinecraftRegular', monospace, sans-serif);
+    font-size: var(--size-text);
+    color: #ffffff;
+    text-align: left;
+    padding: 18px 20px;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    background-color: #313233;
+    border: 2px solid #000000;
+    box-shadow: inset 0 4px 0 0 #242425;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    line-height: 1.65;
+}
+
+.script-scene-text {
+    margin: 0;
+}
+
+.narration {
+            color: var(--color-text-light);
+        }
+
+        .scene-character {
+            display: inline-block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Clases de personajes asignadas con variables */
+        .scene-character.rob { color: var(--char-rob); }
+        .scene-character.elfilin { color: var(--char-elfilin); }
+        .scene-character.km { color: var(--char-km); }
+        .scene-character.hope { color: var(--char-hope); }
+        .scene-character.piercelem { color: var(--char-piercelem); }
+        .scene-character.zapper { color: var(--char-zapper); }
+        .scene-character.pale { color: var(--char-pale); }
+        .scene-character.delta { color: var(--char-delta); }
+        .scene-character.rocky { color: var(--char-rocky); }
+        .scene-character.katherite { color: var(--char-katherite); }
+        .scene-character.kelsi { color: var(--char-kelsi); }
+        .scene-character.desconocidos { color: var(--char-desconocidos); }
+        .scene-character.terminales { color: var(--char-terminales); }
+
+/* RESPONSIVO PARA MÓVILES (~720px) */
+@media screen and (max-width: 720px) {
+    .script-controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .reading-progress-wrapper {
+        max-width: 100%;
+    }
+
+    .script-reader-container {
+        padding: 16px;
+    }
+
+    .script-scene-box {
+        padding: 14px;
+    }
+}

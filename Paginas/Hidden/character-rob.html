@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../../Media/Img/icon.web.webp" sizes="32x32">
+    <title>Rob - :3 Wiki</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" href="../../CSS/componentes.css">
+    <link rel="stylesheet" href="../../CSS/character.doc.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../../JS/script.js" defer></script>
+    <script src="../../JS/sfx.button.js" defer></script>
+    <script src="../../JS/btnType-components.js" defer></script>
+    <script src="../../JS/character.doc.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.1</span>
+        </div>
+        <nav class="header-nav">
+            <a href="../seasons.html" class="nav-link">TEMPORADAS</a>
+            <a href="../characters.html" class="nav-link active">PERSONAJES</a>
+            <a href="../locations.html" class="nav-link">UBICACIONES</a>
+            <a href="../items.html" class="nav-link">ARTÍCULOS</a>
+            <a href="../../index.html" class="nav-icon-home">
+                <img src="../../Media/Img/icon.home.png" alt="Inicio">
+            </a>
+        </nav>
+    </header>
+
+    <!-- Fondo transparente oscuro detrás de controles superiores -->
+    <div class="header-overlay-bg"></div>
+
+    <!-- APP WRAPPER (Variante 95% de ancho) -->
+    <div class="app-wrapper app-wrapper-wide">
+
+        <!-- SUB-HEADER DE INDEX (COLOR NEÓN DESDE HTML) -->
+        <div class="index-sub-header">
+            <!-- Botón Salir / Regresar -->
+            <!-- Botón Regresar -->
+            <a class="btn-mc btnRule-compact btnVFX-1" href="../characters.html" id="btnBack">
+                <span class="txtRule-3dot">&lt; Regresar</span>
+            </a>
+
+            <section class="sub-header2">
+                <h1 class="txtRule-3dot">Rob</h1>
+                <h2 class="subHeader-subtitle txtVFX-glow txtRule-3dot" style="color: #FFFF00;">Supervisor Pacifico</h2>
+                <div class="diamond-line"></div>
+            </section>
+
+            <!-- Espaciador para equilibrar la alineación del botón Salir -->
+            <div class="header-spacer"></div>
+        </div>
+
+        <!-- GRID PRINCIPAL DE DOCUMENTACIÓN (2 COLUMNAS) -->
+        <div class="doc-grid-layout">
+
+            <!-- COLUMNA 1: MENÚ LATERAL (20% ANCHO, STICKY) -->
+            <aside class="doc-sidebar">
+
+                <!-- Acordeón / Sección Desplegable de Menú -->
+                <div class="doc-accordion-group">
+                    <!-- Cabecera del Acordeón -->
+                    <div class="doc-accordion-header">
+                        <span class="doc-accordion-title txtRule-3dot">CONTENIDOS</span>
+                        <button class="btn-mc btnRule-squareS btnSFX-click btnVFX-1 doc-accordion-toggle open">
+                            <span class="arrow-icon">&lt;</span>
+                        </button>
+                    </div>
+
+                    <!-- Contenido Desplegable (con H-Scroll automático) -->
+                    <div class="doc-accordion-content">
+                        <a href="#introduccion" class="doc-menu-item">Introducción</a>
+                        <a href="#apariencia" class="doc-menu-item">Apariencia</a>
+                        <a href="#estadisticas" class="doc-menu-item">Estadísticas</a>
+                        <a href="#atributos" class="doc-menu-item">Atributos</a>
+                        <a href="#historia" class="doc-menu-item">Historia</a>
+                        <a href="#temp1" class="doc-menu-item ident-class1">Temporada 1</a>
+                        <a href="#ep1" class="doc-menu-item ident-class2">Episodio 1</a>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- COLUMNA 2: CONTENIDO PRINCIPAL (80% ANCHO) -->
+            <main class="doc-main-content">
+
+                <!-- APARTADO 1: INTRODUCCIÓN -->
+                <section class="apart" id="introduccion">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Introducción</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+                    
+                    <div class="card-with-text-container">
+
+                        <div class="card-side-info">
+                            <div class="txt-field_noCursorText resizable">
+                                <p class="txt-field-label"> 
+                                “Hola! Soy Rob! Un gusto en conocerte nuevo amigo!”
+                                <br>
+                                <strong style="font-weight: var(--weight-bold);">- Rob, Temporada 1 Episodio 1</strong> 
+                                </p>
+                            </div>
+                            <p>Rob, titulado como "Supervisor Pacífico", es el protagonista de la serie, 
+                                siendo un robot con capa esponjosa y teniendo un solo ojo amarillo brillante.</p>
+                        </div>
+
+                        <div class="object-card card-float-right" id="card-rob">
+                            <div class="card-header-wrapper">
+                                <div class="card-img-container">
+                                    <!-- Cada imagen declara a qué versión pertenece -->
+                                    <img src="../../Media/Img/rob_temp1.png" data-version="alt0" alt="Rob T1">
+                                    <img src="../../Media/Img/rob_temp2.png" data-version="alt1" alt="Rob T2">
+                                    <img src="../../Media/Img/rob_temp3.png" data-version="alt2" alt="Rob T3">
+                                    <img src="../../Media/Img/rob_JE.png" data-version="alt3" alt="Rob JE">
+                                </div>
+                                
+                                <div class="card-controls-container">
+                                    <div class="combobox-container">
+                                        <label>Alternar:</label>
+                                        <div class="combobox-field-group">
+                                            <button class="btn-mc btnRule-square btnSFX-click combo-arrow-btn">
+                                                <span class="arrow-icon">&lt;</span>
+                                            </button>
+                                            <div class="txt-field_noCursorText">
+                                                <span class="txt-field-label">Temporada 1</span>
+                                            </div>
+                                        </div>
+                                        <div class="combobox-dropdown hidden">
+                                            <!-- Las opciones indican qué versión activar -->
+                                            <div class="combobox-option btnSFX-click" data-value="alt0">Temporada 1</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt1">Temporada 2</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt2">Temporada 3</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt3">Temporada 3 (Janeth's Alt)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabla de Datos -->
+                            <div class="card-grid-table">
+                                <div class="card-grid-cell-label">Tipo de Personaje</div>
+                                <div class="card-grid-cell-value">
+                                    <span data-version="alt0">Protagonista</span>
+                                    <span data-version="alt1">Protagonista</span>
+                                    <span data-version="alt2">Protagonista</span>
+                                    <span data-version="alt3">Protagonista</span>
+                                </div>
+                                
+                                <div class="card-grid-cell-label">Rol</div>
+                                <div class="card-grid-cell-value">
+                                    <span data-version="alt0">Redentor Pacifico</span>
+                                    <span data-version="alt1">Redentor y Aprendiz</span>
+                                    <span data-version="alt2">Redentor, Aprendiz y Líder de Aldea</span>
+                                    <span data-version="alt3">Redentor, Aprendiz y Líder de Aldea</span>
+                                </div>
+
+                                <div class="card-grid-cell-full">Datos de Entidad</div>
+
+                                <div class="card-grid-cell-label">Entidad</div>
+                                <div class="card-grid-cell-value">
+                                    <span>Golem</span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Variante ["Especie"]</div>
+                                <div class="card-grid-cell-value">
+                                    <span style="color: gray;">Desconocida</span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Genero</div>
+                                <div class="card-grid-cell-value">
+                                    <span style="color: aqua;">Masculino</span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Edad</div>
+                                <div class="card-grid-cell-value">
+                                    <span>17 años (estimado)</span>
+                                </div>
+
+                                <div class="card-grid-cell-full">Estadisticas de Entidad</div>
+
+                                <div class="card-grid-cell-label">Puntos de Salud</div>
+                                <div class="card-grid-cell-value">
+                                    <span data-version="alt0">
+                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        20
+                                    </span>
+                                    <span data-version="alt1">
+                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        20
+                                    </span>
+                                    <span data-version="alt2">
+                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        20
+                                    </span>
+                                    <span data-version="alt3">
+                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        30
+                                    </span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Puntos de Dureza</div>
+                                <div class="card-grid-cell-value">
+                                    <span data-version="alt0">
+                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        10 (-20% daño)
+                                    </span>
+                                    <span data-version="alt1">
+                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        5 (-10% daño)
+                                    </span>
+                                    <span data-version="alt2">
+                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        15 (-30% daño)
+                                    </span>
+                                    <span data-version="alt3">
+                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        20 (-40% daño)
+                                    </span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Fuerza</div>
+                                <div class="card-grid-cell-value">
+                                    <span data-version="alt0">
+                                        <p>Puño: 1</p>
+                                    </span>
+                                    <span data-version="alt1">
+                                        <p>Puño: 2</p>
+                                    </span>
+                                    <span data-version="alt2">
+                                        <p>Puño: 3</p>
+                                    </span>
+                                    <span data-version="alt3">
+                                        <p>Puño: 4 <br> Starcrusher: 7</p>
+                                    </span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Velocidad</div>
+                                <div class="card-grid-cell-value">
+                                    <span data-version="alt0">
+                                        <p>A Pie: 4.31m/s <br> Sprint: 6.61m/s</p>
+                                    </span>
+                                    <span data-version="alt1">
+                                        <p>A Pie: 4.31m/s <br> Sprint: 6.61m/s</p>
+                                    </span>
+                                    <span data-version="alt2">
+                                        <p>A Pie: 4.31m/s <br> Sprint: 6.61m/s</p>
+                                    </span>
+                                    <span data-version="alt3">
+                                        <p>A Pie: 4.31m/s <br> Sprint: 6.61m/s</p>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+
+                    </div>
+
+                </section>
+
+                <!-- APARTADO 2: ESTADÍSTICAS -->
+                <section class="apart" id="estadisticas">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Estadísticas y Posesiones</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+
+                    <p class="txtVFX-glow" style="color: #FF8180;">
+                        Estas estadisticas son comparando al personaje respecto a otros de su misma familia,
+                        variante/especie y edad.</p>
+
+                    <h2 class="apart1">Estadísticas Base</h2>
+
+                    <!-- Barra de Estadística (Salud) -->
+                    <div class="stat-bar" data-bar-id="bar-health" data-value="50">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <img src="../../Media/Img/icon.heart.png" class="stat-icon" alt="Salud">
+                                <span class="stat-title" style="color: #FF8180;">SALUD</span>
+                            </div>
+                            <span class="stat-value-num">0</span>
+                        </div>
+                        <div class="stat-track">
+                            <div class="stat-progress"></div>
+                        </div>
+                        <span class="stat-label-status"></span>
+                    </div>
+
+                    <!-- Barra de Estadística (Resistencia) -->
+                    <div class="stat-bar" data-bar-id="bar-resistance" data-value="60">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <img src="../../Media/Img/icon.armor.png" class="stat-icon" alt="Resistencia">
+                                <span class="stat-title" style="color: #828A9B;">RESISTENCIA</span>
+                            </div>
+                            <span class="stat-value-num">0</span>
+                        </div>
+                        <div class="stat-track">
+                            <div class="stat-progress"></div>
+                        </div>
+                        <span class="stat-label-status"></span>
+                    </div>
+
+                    <!-- Barra de Estadística (Fuerza) -->
+                    <div class="stat-bar" data-bar-id="bar-strength" data-value="10">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <img src="../../Media/Img/icon.strength.png" class="stat-icon" alt="Strength">
+                                <span class="stat-title" style="color: #E2E2E2;">FUERZA</span>
+                            </div>
+                            <span class="stat-value-num">0</span>
+                        </div>
+                        <div class="stat-track">
+                            <div class="stat-progress"></div>
+                        </div>
+                        <span class="stat-label-status"></span>
+                    </div>
+
+                    <!-- Barra de Estadística (Velocidad) -->
+                    <div class="stat-bar" data-bar-id="bar-speed" data-value="76">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <img src="../../Media/Img/icon.speed.png" class="stat-icon" alt="Velocidad">
+                                <span class="stat-title" style="color: #45A5FF;">VELOCIDAD</span>
+                            </div>
+                            <span class="stat-value-num">0</span>
+                        </div>
+                        <div class="stat-track">
+                            <div class="stat-progress"></div>
+                        </div>
+                        <span class="stat-label-status"></span>
+                    </div>
+
+                    <!-- Objeto Externo -->
+                    <h3 class="apart2">Objetos Vinculados</h3>
+
+                    <a href="stardust.html" class="object">
+                        <img src="../../Media/Img/icon.item.png" class="object-icon" alt="Stardust">
+                        <span class="object-title" style="color: #55FFFF;">STARDUST</span>
+                        <span class="object-description">Cetro místico con capacidad de canalización de energía.</span>
+                    </a>
+
+                    <!-- Nivel 3 (ident-class3) -->
+                    <h4 class="apart3">Encuentro con Nilismo 234</h4>
+                    <p>Texto o escena correspondiente...</p>
+                </section>
+
+                <!-- APARTADO 3: ESTADÍSTICAS -->
+                <section class="apart" id="historia">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Historia</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+
+                    <h2 class="apart1">Temporada 3</h2>
+
+                    <p>Desde hace un tiempo, Rob conocio el lado mas oscuro del mundo exterior, 
+                        el cual se habia visto reducido por K.M. y su sobreprotección con el, y 
+                        su proposito de “Mantener la paz y hacer del mundo un lugar mejor”, se ha 
+                        visto... fallido, asi que siguiendo un consejo que Nilismo le dio, Rob 
+                        quiere saber quién es, qué es, y para qué existe? Sabiendo que el mundo 
+                        exterior es un lugar cruel y frio, se propuso a si mismo un nuevo proposito, 
+                        crear un lugar seguro del mundo exterior, una villa escondida en las 
+                        profundidades de las cuevas. Ahora, luego de liberar las almas de la 
+                        Black Sword y de encerrar a Herrah, los aldeanos (ahora golems inactivos 
+                        poseidos por sus almas), lo nombraron su líder, por lo que Rob tiene una 
+                        gran responsabilidad bajo sus manos, aunque aún, en el fondo, quiere saber 
+                        donde esta su amigo perdido, Gabriel.
+                    </p>
+                </section>
+                
+                <!-- APARTADO DE GALERÍA DE IMÁGENES -->
+                <section class="apart" id="galeria">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Galería</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+
+                    <!-- GRID DE 3 COLUMNAS -->
+                    <div class="gallery-grid">
+
+                        <!-- Tarjeta 1 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/img.characters-rob.img0.webp" alt="Rob en guerra de miradas">
+                            </div>
+                            <p class="gallery-caption">
+                                Rob haciendo una guerra de miradas contra Nemesis.
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 2 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/img.characters-rob.img1.webp" alt="Rob viendo a Nemesis dentro de una capsula">
+                            </div>
+                            <p class="gallery-caption">
+                                Rob siendo manipulado por Hope para hacerle bullying a Nemesis (dios mio JAJAJAJA).
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 3 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/img.characters-rob.img2.webp" alt="404">
+                            </div>
+                            <p class="gallery-caption">
+                                fOuRzEr G OfOur LD.
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 4 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/img.characters-rob.img3.webp" alt="Rob vs Nemesis' size">
+                            </div>
+                            <p class="gallery-caption">
+                                Comparación de tramaño entre Nemesis y Rob (Janeth's ALT).
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 5 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/img.characters-rob.img4.webp" alt="Foto grupal">
+                            </div>
+                            <p class="gallery-caption">
+                                Rob captado en camara (y de paso con el desgraciado de Nemesis recargado sobre el).
+                            </p>
+                        </article>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+    </div>
+
+    
+</body>
+</html>

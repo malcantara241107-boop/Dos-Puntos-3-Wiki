@@ -1,0 +1,182 @@
+/* ==========================================================================
+   PANEL CONTENEDOR SECCIONES (Añade el fondo con marco gris/negro)
+   ========================================================================== */
+.section-selector {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #2b2b2b; /* Fondo gris oscuro del contenedor */
+    border: 2px solid #000000;   /* Borde exterior tipo Minecraft */
+    padding: 16px;              /* Margen interno para separarlo del borde */
+    height: fit-content;
+}
+
+.section-title-note {
+    font-size: var(--size-note);
+    color: var(--color-text-note);
+}
+
+.separator {
+    border: none;
+    border-top: 1px solid #4a4a4a;
+    width: 100%;
+}
+
+.section-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Espaciado constante entre cada botón */
+}
+
+/* CHANGELOG CONTAINER */
+.changelog-scroll-container {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Fuerza a que todo se apile arriba */
+    gap: 15px;
+    padding-right: 5px;
+}
+
+.changelog-card {
+    flex: 0 0 auto; /* Equivalente a: flex-grow: 0; flex-shrink: 0; flex-basis: auto; */
+    height: auto;   /* Anula cualquier altura fija heredada */
+    max-height: 1000px;
+    background-color: #2b2b2b;
+    border: 2px solid #000000;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.update-header {
+    display: flex;
+    height: 50px;
+    gap: 12px;
+}
+
+.update-icon-wrapper {
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    image-rendering: pixelated;
+}
+
+.update-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.update-meta {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.update-title {
+    height: 70%;
+    display: flex;
+    align-items: flex-start;
+    font-family: var(--font-title);
+    font-size: var(--size-subtitle);
+}
+
+.update-version {
+    height: 30%;
+    display: flex;
+    align-items: flex-end;
+    font-family: var(--font-body);
+    font-size: var(--size-note);
+    color: var(--color-text-note);
+}
+
+.changelog-body {
+    display: grid;
+    grid-template-rows: auto auto; /* Las filas miden solo lo que ocupe su contenido */
+    align-content: start;          /* Apila las filas arriba sin repartir espacio sobrante */
+    min-height: 260px;
+    gap: 8px;                      /* Ajusta el espacio entre subtítulo y caja a tu gusto */
+}
+
+.changelog-subtitle {
+    align-self: center;
+    font-family: var(--font-subtitle);
+    font-size: var(--size-note-standard);
+}
+
+.empty-changelog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;                  /* Evita que se estire */
+    gap: 12px;
+}
+
+.empty-changelog-img {
+    max-height: 120px;
+    align-self: center;
+    object-fit: contain;
+}
+
+/* SCROLLBARS */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #121212;
+}
+::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border: 1px solid #000000;
+}
+
+/* ------------------------- */
+
+.changelog-box {
+    height: auto;                  /* Se adapta al texto interno en lugar de estirarse */
+    max-height: 400px;             /* Opcional: pon un tope si quieres que active su propio scroll cuando haya mucho texto */
+    background-color: #1a1a1a;
+    border: 2px solid #000000;
+    padding: 8px 12px 12px 12px;
+    overflow-y: auto;
+    font-size: var(--size-text);
+
+    /* Ajustes para el contenedor y scroll vertical */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+/* Tarjetas individuales dentro del changelog-box */
+.changelog-item {
+    width: 100%;
+    height: fit-content;
+    background-color: #232323;
+    border: 1px solid #3a3a3a;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Estilos para títulos y listas dentro de las tarjetas */
+.changelog-item-title {
+    font-family: var(--font-subtitle);
+    font-size: var(--size-note-standard);
+    color: #ffffff;
+    margin: 0;
+}
+
+.changelog-item-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--color-text-note);
+    font-size: var(--size-text);
+}

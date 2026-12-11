@@ -1,0 +1,478 @@
+/* --- BANNER DE TEMPORADA --- */
+.season-banner-container {
+  position: sticky;
+  /* Se detendrá de subir cuando el top de la ventana toque los -235.8px
+     (214.2px de tu overlay - 450px de altura del banner) */
+  top: calc(var(--allHeader-height, 214.2px) - 450px);
+  left: 0;
+  width: 100%;
+  height: 450px;
+
+  /* 💥 SUBE EL BANNER DETRÁS DEL OVERLAY:
+     Restamos la altura del header-overlay-bg para que el banner 
+     comience exactamente debajo del main-header y no debajo del overlay. */
+  margin-top: calc((-1 * var(--headerOverlay-height, 162.4px)) + var(--header-height, 50px));
+
+  z-index: 2; /* Se desliza POR DEBAJO del header-overlay-bg */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.season-banner-viewport {
+  position: relative;
+  /*
+  width: 100%;
+  height: 50%;
+  */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Imagen desenfocada que cubre todo el ancho del app-wrapper */
+.season-banner-bg-blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  filter: blur(12px);
+  transform: scale(1.05); /* Evita bordes blancos del blur */
+  /*
+  z-index: -3;
+  */
+}
+
+/* Imagen nítida principal (Proporción 16:9, centrado, máx 1280x720) */
+.season-banner-img-main {
+  position: relative;
+  /*
+  z-index: -2;
+  */
+  width: 800px;
+  max-width: 100%;
+  height: 450px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Línea de rombos en el borde inferior del banner */
+.season-banner-container .diamond-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Asegurar posicionamiento relativo del wrapper */
+/*.app-wrapper {
+  position: relative;
+  z-index: 1;
+}
+*/
+
+/* 1. Overlay superior (Boton regresar + Título) */
+.header-overlay-bg {
+  position: sticky;
+  top: var(--header-height, 50px); /* Se fija pegado al header principal */
+  z-index: 5; /* Siempre por encima del banner */
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 15px 20px;
+  box-sizing: border-box;
+}
+
+.app-wrapper.typeSeason {
+	margin-top: 50px; /* Ajusta la altura del contenido principal para que no quede debajo del overlay */
+}
+
+/* Ajuste del contenido principal para que inicie a la altura correcta */
+.main-content {
+  position: relative;
+  z-index: 1;
+  /* 💥 SUBE LA TARJETA DE EPISODIOS:
+     Le restamos los 450px del banner para traerla hasta el tope absoluto, 
+     y le sumamos los 214.2px del sub-header para que quede perfectamente alineada 
+     debajo de los controles superiores al cargar la página (-235.8px). */
+  margin-top: 0;
+  margin-bottom: 40px;
+  padding: 20px;
+  background-size: cover;
+  background-color: #48494A;
+  border: 4px solid #1D1D1D;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: var(--size-text);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-light);
+  margin-bottom: 10px;
+}
+
+/* Layout del Grid de Episodios (2 por fila) */
+.episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 15px;
+  /*
+  z-index: 2;
+  */
+}
+
+/* Tarjeta de Episodio */
+.episode-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: #313233;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #1D1D1D;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  image-rendering: pixelated; /* Mantiene la nitidez de pixel art */
+}
+
+/* Capa oscura si NO está disponible */
+.episode-card.unavailable::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 1;
+}
+
+/* Franja inferior (20% del alto) */
+/* .episode-card .card-footer {
+  position: relative;
+  z-index: 2;
+  height: 20%;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+*/
+/* Franja inferior del footer */
+/*
+.episode-card .card-footer {
+  position: relative;
+  z-index: 2;
+  height: 20%;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+*/
+/* Franja inferior del footer */
+.episode-card .card-footer {
+  position: relative;
+  z-index: 2;
+  min-height: 22%; /* Un poco más flexible para pantallas pequeñas */
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 6px 10px;
+  box-sizing: border-box;
+
+  /* Flexbox para centrar y distribuir equilibradamente ambas hileras */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centrado vertical absoluto */
+  gap: 5px; /* Separación constante entre el título y la fecha */
+}
+
+.card-footer .card-title {
+  /* Eliminamos height: 50% y padding-top rígidos */
+  font-family: var(--font-title);
+  
+  /* 💥 FUENTE RESPONSIVA: 
+     Usa clamp() para que el texto escale suavemente con la pantalla (mín 0.75rem, ideal 1vw, máx 1.1rem) */
+  font-size: clamp(0.75rem, var(--font-text), 1.1rem);
+
+  color: #FFFFFF;
+  line-height: 1;
+  display: flex;
+  align-items: center; /* Centra el texto dentro de su espacio */
+}
+
+.card-footer .card-title.is-finale {
+  color: #F87676;
+}
+
+.card-footer .card-sub {
+  /* Eliminamos height: 50% fijo */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-text);
+  
+  /* 💥 FUENTE RESPONSIVA: 
+     Usa clamp() para que el texto escale suavemente con la pantalla (mín 0.75rem, ideal 1vw, máx 1.1rem) */
+  font-size: clamp(0.75rem, var(--font-text), 1.1rem);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #CCCCCC;
+}
+
+.card-footer .icon-time {
+  height: clamp(0.75em, 1em, 1.5em); /* Se adapta dinámicamente al tamaño del texto del subtítulo */
+  gap: 10px;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  image-rendering: pixelated; /* Mantiene la nitidez de pixel art */
+}
+
+/* Modal Emergente */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  top: var(--header-height, 60px);
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body.modal-open .app-wrapper {
+  filter: blur(5px);
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 85%;
+  max-width: 1000px;
+  background-color: rgba(53, 53, 53, 0.75);
+  border: 3px solid #1D1D1D;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  grid-template-rows: auto auto;
+  gap: 15px;
+}
+
+.modal-cell .modal-thumb-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #222;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- BOTON PARA CERRAR EL MODAL --- */
+/* Ajuste en la primera fila de la columna 2 para alinear el número de episodio y el botón X */
+/* ANTIGUO modal-ep-code (ahora reemplazado por modal-ep-info)
+.modal-ep-code {
+  height: 10%;
+  font-family: var(--font-title);
+  font-size: var(--size-note-standard);
+  column-gap: 5px;
+  💥 FLEXBOX DISTRIBUIDO:
+     Agrupa los textos a la izquierda y manda la X a la derecha 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+*/
+
+/* Cabecera (Temporada, Episodio y Botón Cierre) */
+.modal-ep-code {
+  font-family: var(--font-title);
+  font-size: var(--size-note-standard);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  flex-shrink: 0; /* Evita que la cabecera se reduzca de tamaño */
+}
+
+/* Estilos del botón de cierre */
+.modal-close-btn {
+  width: 28px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFF;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  padding: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: #FFF;
+}
+
+/* --- MINIATURA NORMAL (ESTADO POR DEFECTO) --- */
+.modal-cell .modal-thumb-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #222;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* --- ESTADO FALLBACK (SIN MINIATURA) --- */
+
+/* 1. Cambia el flujo del contenedor a flex-column */
+.modal-cell.fallback .modal-thumb-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px; /* Separación entre el icono y el texto */
+}
+
+/* 2. Ajusta el tamaño de la imagen de reemplazo */
+.modal-thumb-box img.fallback {
+  width: auto;
+  height: auto;
+  max-height: 55%; /* Limita la altura para dar espacio al texto */
+  object-fit: contain;
+  align-self: center;
+  image-rendering: pixelated;
+}
+
+/* 3. Quita el posicionamiento absoluto del texto en fallback */
+.modal-thumb-box .thumb-fallback-text {
+  position: static; /* 💥 Permite que Flexbox lo ordene debajo de la imagen */
+  color: #AAA;
+  font-size: var(--size-note-standard);
+  margin-top: 0;
+  text-align: center;
+}
+
+
+/* Contenedor principal de la columna de info */
+.cell-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Separación uniforme entre cabecera, título y sinopsis */
+  max-height: 250px; /* Define el alto máximo antes de activar el scroll */
+  overflow-y: auto;  /* Activa la barra de desplazamiento vertical si supera la altura */
+  padding-right: 5px; /* Espacio extra para que el scrollbar no tape el texto */
+  box-sizing: border-box;
+}
+/* ANTIGUO cell-info (ahora reemplazado por el contenedor principal con scroll)
+.cell-info {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow-wrap: break-word;
+}
+*/
+
+/*
+.modal-ep-code {
+  height: 10%;
+  font-family: var(--font-title);
+  font-size: var(--size-note-standard);
+}
+*/
+/* Sub-contenedor creado vía JS para agrupar TEMPORADA X y EPISODIO Y */
+.modal-ep-info {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Controla la separación exacta entre textos */
+}
+
+.modal-ep-code .ep-num-tag.is-finale {
+  color: #F87676;
+}
+
+/* ANTIGUO modal-ep-code (ahora reemplazado por modal-ep-info)
+.modal-title {
+  height: 20%;
+  font-family: var(--font-text);
+  font-size: calc(var(--size-title));
+  display: -webkit-box;
+  -webkit-line-clamp: 3;     Número máximo de líneas
+  -webkit-box-orient: vertical;
+  align-items: center;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  overflow-y: auto;
+}
+*/
+/* Título del episodio */
+.modal-title {
+  font-family: var(--font-text);
+  font-size: var(--size-title);
+  color: var(--color-text-light, #FFFFFF);
+  overflow-wrap: break-word; /* Rompe URLs o palabras largas */
+  flex-shrink: 0; /* Mantiene la altura natural según las líneas del título */
+}
+
+/* Sinopsis */
+.modal-synopsis {
+  font-family: var(--font-text);
+  font-size: var(--size-note-standard);
+  color: #CCCCCC;
+  overflow-wrap: break-word;
+}
+
+.cell-meta .meta-grid {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  grid-template-rows: 20% 20% 60%;
+  row-gap: 5px;
+  font-size: var(--size-note-standard);
+}
+
+.meta-label { font-family: var(--font-title); }
+.meta-value { font-family: var(--font-text); }
+
+.cell-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cell-actions .btn-disabled {
+  background-color: #818384 !important;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  height: 1em;
+  vertical-align: middle;
+  margin-right: 5px;
+  image-rendering: pixelated;
+}

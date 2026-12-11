@@ -1,0 +1,647 @@
+/* ==========================================================================
+   COMPONENTES UI (:3 WIKI)
+   --------------------------------------------------------------------------
+   ÍNDICE:
+   1. BOTONES (Base, Variantes, Modificadores de Tamaño y Elementos Internos)
+   2. CAMPOS DE TEXTO (TXT-FIELD)
+   3. COMBOBOX (SELECTOR DESPLEGABLE)
+   4. SEPARADORES (DIAMOND LINE)
+   5. EFECTOS VISUALES DE BOTONES (VFX)
+      5.1. Efectos Generales (btnVFX-1, btnVFX-2, Outline)
+      5.2. Variantes sobre Botón Transparente (.btn-transparent)
+      5.3. Variantes sobre Botón Oscuro (.btn-mc2)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. BOTONES
+   ========================================================================== */
+
+/* --- 1.1. Variantes Base --- */
+
+/* Botón Estándar (Gris claro con bisel inferior) */
+.btn-mc {
+    /* Tipografía y Alineación */
+    font-family: 'Minecraft', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: var(--color-text-dark);
+    text-align: center;
+    align-items: center;
+    
+    /* Espaciado y Dimensiones */
+    padding: 12px 1.5%; /* OLD PADDING: 2.1872% */
+    width: 100%;
+    height: 50px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+
+    /* Apariencia Base */
+    background-color: #d0d1d4;
+    border: 2px solid #000000;
+    box-shadow: inset 0 -4px 0 0 #9a9b9e;
+    transition: none; 
+}
+
+/* Botón Oscuro (Con biselado múltiple superior, lateral e inferior) */
+.btn-mc2 {
+    /* Tipografía y Alineación */
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+    text-align: center;
+    align-items: center;
+    
+    /* Espaciado y Dimensiones */
+    padding: 12px 1.5%;
+    width: 100%;
+    height: 50px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+
+    /* Apariencia Base */
+    background-color: #48494A;
+    border: 2px solid #000000;
+    box-shadow: 
+        inset 0 -4px 0 0 #313131,
+        inset 2px 2px 0 0 #5A5B5C,
+        inset -2px 0 0 0 #5A5B5C;
+    transition: none; 
+}
+
+/* Botón Transparente (Invisible en reposo) */
+.btn-transparent {
+    /* Tipografía y Alineación */
+    font-family: 'Minecraft', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+
+    /* Espaciado y Dimensiones */
+    width: 100%;
+    min-width: 200px;
+    height: 49.6px;
+    padding: 0 8px;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+
+    /* Apariencia Base */
+    background-color: transparent;
+    border: 2px solid transparent;
+    box-shadow: none;
+    transition: none;
+}
+
+/* --- 1.2. Modificadores de Forma y Tamaño (btnRule) --- */
+
+/* Compacto (Para botones de retorno / salir) */
+.btnRule-compact {
+    width: fit-content;
+    min-width: 120px;
+    height: 38px;
+    padding: 0 12px;
+    text-decoration: none;
+}
+
+/* Cuadrados (XS, S, Estándar) */
+.btnRule-squareXS {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.btnRule-squareS {
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+}
+
+.btnRule-square {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- 1.3. Elementos Internos de Botón (btnElement) --- */
+
+.btnRule-icon-wrapper {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.btnElement-iconXL,
+.btnElement-iconL,
+.btnElement-iconR,
+.btnElement-iconS,
+.btnElement-iconXS {
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.btnElement-iconXL { width: 100%; height: 100%; }
+.btnElement-iconL  { width: 85%;  height: 85%; }
+.btnElement-iconR  { width: 70%;  height: 70%; }
+.btnElement-iconS  { width: 55%;  height: 55%; }
+.btnElement-iconXS { width: 40%;  height: 40%; }
+
+.btnElement-label {
+    font-size: var(--size-text);
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    flex: 1;
+}
+
+.btn-transparent .btnElement-label {
+    color: var(--color-text-light);
+}
+
+
+/* ==========================================================================
+   2. CAMPOS DE TEXTO (TXT-FIELD)
+   ========================================================================== */
+
+/* 1. BASE: Apariencia visual, tipografía y dimensiones estándar */
+.txt-field {
+    /* Tipografía */
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: #242425;
+    text-align: left;
+
+    /* Layout base */
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 16px;
+    width: 256px;
+    height: var(--txt-field-height);
+    flex-shrink: 0;
+
+    /* Interacción por defecto (Editable) */
+    cursor: text;
+    user-select: none;
+
+    /* Estética */
+    background-color: #313233;
+    border: 2px solid #000000;
+    box-shadow: inset 0 4px 0 0 #242425;
+    transition: none;
+}
+
+/* 2. MODIFICADOR DE ESTADO: Solo cambia el cursor */
+.txt-field.noCursorText {
+    cursor: default; /* O 'none' si buscas ocultarlo por completo */
+}
+
+/* 3. MODIFICADOR DE TAMAÑO: Solo controla fluidez y altura automática */
+.txt-field.resizable {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: var(--txt-field-height);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+/* Etiqueta de Texto Interna */
+.txt-field-label {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: #ffffff;
+}
+
+
+/* ==========================================================================
+   3. COMBOBOX (SELECTOR DESPLEGABLE)
+   ========================================================================== */
+
+.combobox-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    flex-shrink: 0;
+    gap: 4px;
+}
+
+.combobox-field-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Icono de Flecha y Rotaciones */
+.combo-arrow-btn .arrow-icon {
+    display: inline-block;
+    transform: rotate(-90deg);
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: inherit;
+}
+
+.combo-arrow-btn.open .arrow-icon {
+    transform: rotate(90deg);
+}
+
+/* Etiqueta Inferior */
+.combobox-label {
+    height: var(--combobox-label-height);
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-note-standard);
+    color: var(--color-text-light);
+    text-align: left;
+}
+
+/* Menú Flotante Desplegable */
+.combobox-dropdown {
+    position: absolute;
+    top: calc(var(--txt-field-height) + var(--combobox-label-height));
+    left: 0;
+    width: 100%;
+    background-color: #313233;
+    border: 2px solid #000000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+.combobox-dropdown.hidden {
+    display: none !important;
+}
+
+/* Opciones del Menú */
+.combobox-option {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: #ffffff;
+    padding: 10px 16px;
+    cursor: pointer;
+    background-color: #313233;
+    border-bottom: 1px solid #242425;
+    user-select: none;
+    
+    /* Truncado de texto (txtRule-3dot) */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.combobox-option:last-child {
+    border-bottom: none;
+}
+
+.combobox-option:hover {
+    background-color: #3b8526;
+    color: #ffffff;
+}
+
+
+/* ==========================================================================
+   4. SEPARADORES (DIAMOND LINE)
+   ========================================================================== */
+
+.diamond-line {
+    width: calc(100% + 50px);
+    height: 2px;
+    background-color: var(--color-text-light);
+    position: relative;
+    margin-top: 8px;
+}
+
+.diamond-line.full {
+    width: 100%;
+}
+
+.diamond-line::before,
+.diamond-line::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-text-light);
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.diamond-line::before { left: -3px; }
+.diamond-line::after  { right: -3px; }
+
+/* ==========================================================================
+   ENCABEZADO DE SECCIÓN CON ICONO (.page-subheader)
+   ========================================================================== */
+.page-subheader {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.subheader-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.subheader-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.subheader-title {
+    font-family: var(--font-title);
+    font-size: var(--size-title);
+    color: var(--color-text-light);
+}
+
+.subheader-description {
+    font-family: var(--font-body);
+    font-size: var(--size-note-standard);
+    color: var(--color-text-light);
+}
+
+
+/* ==========================================================================
+   5. EFECTOS VISUALES DE BOTONES (VFX)
+   ========================================================================== */
+
+/* --- 5.1. Efectos Generales --- */
+
+/* btnVFX-1: Verde Minecraft */
+.btnVFX-1:hover,
+.btnVFX-1.active {
+    background-color: #3b8526;
+    box-shadow: inset 0 -4px 0 0 #1e4a13;
+    border-color: #ffffff;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #000000;
+}
+
+.btnVFX-1:active {
+    box-shadow: inset 0 4px 0 0 #1e4a13;
+    transform: translateY(2px);
+}
+
+/* btnVFX-2: Grisáceo con Bisel Blanco */
+.btnVFX-2:hover,
+.btnVFX-2.active {
+    background-color: #B1B2B5;
+    border-color: #000000;
+    color: #2b2b2b;
+    text-shadow: none; 
+    box-shadow: 
+        inset 2px -4px 0 0 #58585a,       
+        inset 2px 2px 0px 0px #ffffff, 
+        inset -2px 0 0 0 #ffffff;       
+}
+
+.btnVFX-2:active {
+    box-shadow: 
+        inset 0 4px 0 0 #58585a,
+        inset 2px 0 0 0 #ffffff,
+        inset -2px 0 0 0 #ffffff;
+    transform: translateY(2px);
+}
+
+/* Contorno Blanco Exterior */
+.btnVFX-outlineLight:hover,
+.btnVFX-outlineLight:active,
+.btnVFX-outlineLight.active {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* --- 5.2. Variantes sobre Botón Transparente (.btn-transparent) --- */
+
+/* Transparente + btnVFX-1 (Verde) */
+.btn-transparent.btnVFX-1:not(.active):hover {
+    background-color: #3b8526;
+    border-color: #000000;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #000000;
+    box-shadow: 
+        inset 0 -3px 0 0 #1e4a13,
+        inset 2px 2px 0 0 #52a838,
+        inset -2px 0 0 0 #52a838;
+}
+
+.btn-transparent.btnVFX-1:active,
+.btn-transparent.btnVFX-1.active {
+    background-color: #265918;
+    border-color: #000000;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #000000;
+    box-shadow: 
+        inset 0 3px 0 0 #12280a,
+        inset 2px 0 0 0 #337320,
+        inset -2px 0 0 0 #337320;
+    transform: translateY(1px);
+}
+
+.btn-transparent.btnVFX-1.active:hover {
+    background-color: #2d6b1d;
+    box-shadow: 
+        inset 0 3px 0 0 #12280a,
+        inset 2px 0 0 0 #337320,
+        inset -2px 0 0 0 #337320;
+}
+
+/* Transparente + btnVFX-2 (Gris Oscuro) */
+.btn-transparent.btnVFX-2:hover {
+    background-color: #4a4a4a;
+    border-color: #000000;
+    color: inherit;
+    box-shadow: 
+        inset 0 -2px 0 0 #222222,
+        inset 2px 2px 0 0 #6e6e6e,
+        inset -2px 0 0 0 #6e6e6e;
+}
+
+.btn-transparent.btnVFX-2:active,
+.btn-transparent.btnVFX-2.active {
+    background-color: #1e1e1e;
+    border-color: #000000;
+    box-shadow: 
+        inset 0 3px 0 0 #000000,
+        inset 2px 0 0 0 #3a3a3a,
+        inset -2px 0 0 0 #3a3a3a;
+    transform: translateY(1px);
+}
+
+/* --- 5.3. Variantes sobre Botón Oscuro (.btn-mc2) --- */
+
+.btn-mc2.btnVFX-2:hover {
+    background-color: #313233;
+    color: inherit;
+    box-shadow: inset 0 0 0 2px #58595A;
+}
+
+.btn-mc2.btnVFX-2:active,
+.btn-mc2.btnVFX-2.active {
+    background-color: #313233;
+    box-shadow: inset 0 0 0 2px #58595A;
+}
+
+/* Indicador blanco inferior (20% de ancho) al presionar o estar activo */
+.btn-mc2.btnVFX-2:active::after,
+.btn-mc2.btnVFX-2.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20%;
+    height: 2px;
+    background-color: #ffffff;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   EFECTO DE RESPLANDOR EN CAJAS (.hover-glow-box)
+   ========================================================================== */
+.hover-glow-box {
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+}
+
+.hover-glow-box:hover {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    border-color: #ffffff;
+}
+
+/* ==========================================================================
+   6. MENSAJES EMERGENTES (TOAST NOTIFICATIONS)
+   ========================================================================== */
+
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse; /* Apila de abajo hacia arriba: el más nuevo queda abajo */
+    gap: 10px;
+    width: 100%;
+    max-width: 560px;
+    pointer-events: none;
+}
+
+.toast-message {
+    position: relative;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px 16px 18px;
+    
+    /* 60% de opacidad solo en fondo y bordes, manteniendo el texto al 100% */
+    background-color: rgba(49, 50, 51, 0.6);
+    border-top: 2px solid rgba(0, 0, 0, 0.6);
+    border-right: 2px solid rgba(0, 0, 0, 0.6);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.6);
+    border-left: none;
+    box-shadow: inset 0 2px 0 0 rgba(72, 73, 74, 0.6);
+    backdrop-filter: blur(2px); /* Sutil desenfoque detrás del cristal oscuro */
+    
+    font-family: var(--font-body);
+    font-size: var(--size-note-standard);
+    color: var(--color-text-light);
+    line-height: 1.4;
+    word-wrap: break-word;
+
+    pointer-events: auto;
+    overflow: hidden;
+
+    /* Animación de entrada de izquierda a derecha */
+    animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease;
+}
+
+.toast-message:hover {
+    border-top-color: rgba(255, 255, 255, 0.5);
+    border-right-color: rgba(255, 255, 255, 0.5);
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Barra de progreso de tiempo restante (10s) también al 60% */
+.toast-message::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background-color: rgba(177, 178, 181, 0.6);
+    transform-origin: left center;
+    animation: toastProgress 10s linear forwards;
+}
+
+/* Variantes de tipo de mensaje (barra al 60% de opacidad) */
+.toast-message.toast--neutral::after {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.toast-message.toast--success::after {
+    background-color: rgba(59, 133, 38, 0.6);
+}
+
+.toast-message.toast--error::after {
+    background-color: rgba(255, 129, 128, 0.6);
+}
+
+/* Estado de salida (desvanecimiento) */
+.toast-message.toast--hiding {
+    animation: toastFadeOut 0.4s ease forwards;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastFadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+}
+
+@keyframes toastProgress {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}

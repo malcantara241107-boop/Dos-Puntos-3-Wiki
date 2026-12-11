@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../../Media/Img/icon.web.webp" sizes="32x32">
+    <title>Terminales - :3 Wiki</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../../CSS/style.css">
+    <link rel="stylesheet" href="../../CSS/componentes.css">
+    <link rel="stylesheet" href="../../CSS/character.doc.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../../JS/script.js" defer></script>
+    <script src="../../JS/sfx.button.js" defer></script>
+    <script src="../../JS/btnType-components.js" defer></script>
+    <script src="../../JS/character.doc.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.1</span>
+        </div>
+        <nav class="header-nav">
+            <a href="../seasons.html" class="nav-link">TEMPORADAS</a>
+            <a href="../characters.html" class="nav-link active">PERSONAJES</a>
+            <a href="../locations.html" class="nav-link">UBICACIONES</a>
+            <a href="../items.html" class="nav-link">ARTÍCULOS</a>
+            <a href="../../index.html" class="nav-icon-home">
+                <img src="../../Media/Img/icon.home.png" alt="Inicio">
+            </a>
+        </nav>
+    </header>
+
+    <!-- Fondo transparente oscuro detrás de controles superiores -->
+    <div class="header-overlay-bg"></div>
+
+    <!-- APP WRAPPER (Variante 95% de ancho) -->
+    <div class="app-wrapper app-wrapper-wide">
+
+        <!-- SUB-HEADER DE INDEX (COLOR NEÓN DESDE HTML) -->
+        <div class="index-sub-header">
+            <!-- Botón Salir / Regresar -->
+            <!-- Botón Regresar -->
+            <a class="btn-mc btnRule-compact btnVFX-1" href="../characters.html" id="btnBack">
+                <span class="txtRule-3dot">&lt; Regresar</span>
+            </a>
+
+            <section class="sub-header2">
+                <h1 class="txtRule-3dot">Terminales</h1>
+                <!-- <h2 class="subHeader-subtitle txtVFX-glow txtRule-3dot" style="color: #FFFF00;">Supervisor Pacifico</h2> -->
+                <div class="diamond-line"></div>
+            </section>
+
+            <!-- Espaciador para equilibrar la alineación del botón Salir -->
+            <div class="header-spacer"></div>
+        </div>
+
+        <!-- GRID PRINCIPAL DE DOCUMENTACIÓN (2 COLUMNAS) -->
+        <div class="doc-grid-layout">
+
+            <!-- COLUMNA 1: MENÚ LATERAL (20% ANCHO, STICKY) -->
+            <aside class="doc-sidebar">
+
+                <!-- Acordeón / Sección Desplegable de Menú -->
+                <div class="doc-accordion-group">
+                    <!-- Cabecera del Acordeón -->
+                    <div class="doc-accordion-header">
+                        <span class="doc-accordion-title txtRule-3dot">CONTENIDOS</span>
+                        <button class="btn-mc btnRule-squareS btnSFX-click btnVFX-1 doc-accordion-toggle open">
+                            <span class="arrow-icon">&lt;</span>
+                        </button>
+                    </div>
+
+                    <!-- Contenido Desplegable (con H-Scroll automático) -->
+                    <div class="doc-accordion-content">
+                        <a href="#introduccion" class="doc-menu-item">Introducción</a>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- COLUMNA 2: CONTENIDO PRINCIPAL (80% ANCHO) -->
+            <main class="doc-main-content">
+
+                <!-- APARTADO 1: INTRODUCCIÓN -->
+                <section class="apart" id="introduccion">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Introducción</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+                    
+                    <div class="card-with-text-container">
+
+                        <div class="card-side-info">
+                            <div class="txt-field noCursorText resizable">
+                                <p class="txt-field-label"> 
+                                &lt;Terminal&gt; <span style="color:white"> “Niño máquina, no se si eres tu quien me activo, yo
+                                soy la terminal, debemos advertirte algo, sigue el rastro a el bosque mas al norte.” </span>
+
+                                <br>
+                                <strong style="font-weight: var(--weight-bold);">- Terminal 1, Temporada 3</strong> 
+                                </p>
+                            </div>
+                            <p>Las terminales, maquinas repartidas por el mundo, son personajes terciarios que ayudan a Rob 
+                                en su busqueda de Gabriel, teniendo un rol fundamental para la obtención de información sobre
+                                esta nueva Temporada.
+                            </p>
+                            <br>
+                            <p>
+                                Las terminales son maquinas que tienen un aspecto de cajero, que al colorcar un item dentro de ellas, pueden
+                                ser activadas y dar información dependiendo de los registros que tengan almacenados, siendo estos registros 
+                                de información de la historia de la Temporada 3.
+                            </p>
+                            <br>
+                            <p>
+                                Curiosamente, son seres pensantes y conscientes, por lo que pueden hablar fuera de sus registros con su 
+                                interacción. Pueden mostrar una personalidad amigable y servicial con aquellos que les hablan, aunque se desconoce
+                                si pueden sentir emociones complejas como el odio o la tristeza.
+                            </p>
+                            <br>
+                            <p>
+                                De momento se conocen de 5 terminales y una mas escondida y aun no encontrada dentro del mundo, adicionalmente de
+                                muchas terminales que lamentablemente estan abandonadas, y como dato curioso, estas incluso se consideran compañeras
+                                o hermanas.
+                            </p>
+                        </div>
+
+                        <div class="object-card card-float-right" id="card-terminalesEstandar">
+                            <div class="card-header-wrapper">
+                                <div class="card-img-container">
+                                    <!-- Cada imagen declara a qué versión pertenece -->
+                                    <img src="../../Media/Img/characters/terminales/img.terminal1.png" data-version="alt0" alt="Terminal 1">
+                                    <img src="../../Media/Img/characters/terminales/img.terminal2.png" data-version="alt1" alt="Terminal 2">
+                                    <img src="../../Media/Img/characters/terminales/img.terminal3.png" data-version="alt2" alt="Terminal 3">
+                                    <img src="../../Media/Img/characters/terminales/img.terminal4.png" data-version="alt3" alt="Terminal 4">
+                                    <img src="../../Media/Img/characters/terminales/img.terminal5.png" data-version="alt4" alt="Terminal 5">
+                                </div>
+                                
+                                <div class="card-controls-container">
+                                    <div class="combobox-container">
+                                        <label>Alternar:</label>
+                                        <div class="combobox-field-group">
+                                            <button class="btn-mc btnRule-square btnSFX-click combo-arrow-btn">
+                                                <span class="arrow-icon">&lt;</span>
+                                            </button>
+                                            <div class="txt-field_noCursorText">
+                                                <span class="txt-field-label">Terminal 1</span>
+                                            </div>
+                                        </div>
+                                        <div class="combobox-dropdown hidden">
+                                            <!-- Las opciones indican qué versión activar -->
+                                            <div class="combobox-option btnSFX-click" data-value="alt0">Terminal 1</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt1">Terminal 2</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt2">Terminal 3</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt3">Terminal 4</div>
+                                            <div class="combobox-option btnSFX-click" data-value="alt4">Terminal 5</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tabla de Datos -->
+                            <div class="card-grid-table">
+                                <div class="card-grid-cell-label">Tipo de Personaje</div>
+                                <div class="card-grid-cell-value">
+                                    <span>Personaje Terciario</span>
+                                </div>
+                                
+                                <div class="card-grid-cell-label">Rol</div>
+                                <div class="card-grid-cell-value">
+                                    <span>Terminal de Información</span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Debut</div>
+                                <div class="card-grid-cell-value">
+                                    <span>Temporada 3</span>
+                                </div>
+
+                                <div class="card-grid-cell-full">Datos de Entidad</div>
+
+                                <div class="card-grid-cell-label">Entidad Familia</div>
+                                <div class="card-grid-cell-value">
+                                    <span>Terminal</span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Variante</div>
+                                <div class="card-grid-cell-value">
+                                    <span>Terminal Estándar</span>
+                                </div>
+
+                                <div class="card-grid-cell-label">Edad</div>
+                                <div class="card-grid-cell-value">
+                                    <span style="color: gray;">Variante/Desconocida</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- APARTADO 2: VARIANTES DE TERMINALES -->
+                <section class="apart" id="variantes-de-terminales">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Variantes de Terminales</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+
+                    <p>
+                        Dentro de la familia de las Terminales, se pueden (de momento) categorizar
+                        dentro de 3 distintos tipos de variantes.</p>
+
+                    <h2 class="apart1">Terminales Abandonadas</h2>
+                    <p> 
+                        Se conoce de ellas que son terminales deterioradas por el tiempo y abandonadas
+                        por el mantenimiento, por lo que su funcionalidad es limitada u obsoleta, y 
+                        su apariencia es deteriorada y oxidada. Se desconoce si alguna de estas
+                    </p>
+
+                    <h2 class="apart1">Terminales Estándar</h2>
+                    <p> 
+                        Estas terminales son las más comunes y funcionales, siendo utilizadas para la
+                        mayoría de las funciones de documentación de información, a diferencia de sus
+                        variantes abandonadas, estas pueden funcionar correctamente y su apariencia es
+                        más limpia, estas terminales se conoce que tienen rueditas y que no son completamente
+                        estaticas.
+                        <br>
+                        Otra característica de estas terminales es que conectadas a un sistema de red, 
+                        pueden operar mecanismos de control remoto, como abrir puertas, activar sistemas
+                        de seguridad, entre otras funciones.
+                    </p>
+
+                    <h2 class="apart1">Terminales Master</h2>
+                    <p> 
+                        Cumplen todas las caracteristicas de las terminales estándar, pero con la diferencia 
+                        de que estas son más grandes y robustas, mas inteligentes, mas almacenamiento, mas pesadas
+                        y a diferencia de las normales, estas pueden dispensar objetos.
+                    </p>
+                </section>
+
+                <!-- APARTADO 3: DIALOGOS -->
+                <section class="apart" id="dialogos">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Dialogos</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+
+                    <p>
+                        Las terminales otorgan información a Rob durante su busqueda de Gabriel, 
+                        siendo a veces información util y clara mientras que otras veces, la información
+                        es confusa y poco clara. Hasta la fecha de edición de este articulo, se tiene 
+                        documentado los siguientes dialogos de las 
+                        terminales:
+                    </P>
+
+                    <h2 class="apart1">Terminal 1: Misil</h2>
+                    <div class="txt-field_noCursorText resizable">
+                        <p class="txt-field-label"> 
+                                &lt;???&gt; <span style="color:aqua"> “Tras la nueva dirección, se ha decretado la eliminación de todos los 
+                                modelos de robots: Servants, War Maker y Test Subjects.” </span>
+                            <br>
+                                &lt;???&gt; <span style="color:aqua"> “Debe desplegarse bombas por el area para inmovilizar
+                                a los modelos fuertes que protegen el resto, Equipo 47, tengan cuidado con la bomba.” </span>
+                            <br>
+                                &lt;???&gt; <span style="color:aqua"> “Hemos detectado 2 modelos en los pinos del sur-oeste,
+                                eliminenlos y recolecten los restos, debemos reciclar piezas para la guerra contra el Axis” </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:white"> “Niño máquina, no se si eres tu quien me activo, yo
+                                soy la terminal, debemos advertirte algo, sigue el rastro a el bosque mas al norte.” </span>
+
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 1</strong> 
+                        </p>
+                    </div>
+
+                    <h2 class="apart1">Terminal 2: Tanque</h2>
+                    <div class="txt-field_noCursorText resizable">
+                        <p class="txt-field-label"> 
+                                &lt;???&gt; <span style="color:lime"> “Informe de avanze #2. Hemos ido bastante bien, 9
+                                cazados los últimos 4 días y eso que ya son menos del 10%.” </span>
+                            <br>
+                                &lt;???&gt; <span style="color:lime"> “Pero, hay un par de ellos, un robot de guerra y un sirviente, 
+                                probablemente los mismos que menciono en su informe, se han escabullido y no los hemos podido
+                                cazar a pesar de que puedan ser bastante ominosos aqui.” </span>
+
+                            <br>
+                                &lt;???&gt; <span style="color:lime"> “Si dentro de la próxima semana no doy avance, solicitaremos
+                                una espera para usar la MoA, hasta entonces, seguiremos en contacto jefe.” </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:white"> “Hola a quien sea que este ahi, seguro mi compañera 
+                                ya te dijo, soy la terminal y sobre la advertencia, es sobre tu amigo, el peque de 1 metro, yo... 
+                                hay otras 2 que deben dar información, porfavor ten cuidado. La siguiente esta en -75
+                                64 283, suerte.” </span>
+
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 2</strong> 
+                        </p>
+                    </div>
+
+                    <h2 class="apart1">Terminal 3: Avión</h2>
+                    <div class="txt-field_noCursorText resizable">
+                        <p class="txt-field-label"> 
+                            &lt;???&gt; <span style="color:orangered"> “Se ha desplegado a MoA exitosamente, estoy
+                                informandole en vivo sobre su desempeño, según lo que tenemos MoA ha agarrado al servant y lo
+                                va a llenar de metralla pesada, grabaré el video para us-” </span>
+                            <br>
+
+                            <span style="color:gray; font-family: var(--font-body-italic);">
+                                De fondo se escuchan explosiones. Y la terminal empieza a tener malfunciones por su desgaste.    
+                            </span>
+
+                            <br>
+                            
+                            &lt;Terminal&gt; <span style="color:whitesmoke"> “Error, info- inf- i- información...” </span>
+                            <br>
+                            <span style="color:gray; font-family: var(--font-body-italic);">
+                            El audio empieza a tener zumbidos...    
+                            </span>
+
+                            <br>
+
+                                &lt;???&gt; <span style="color:whitesmoke"> “BrZZZzzzzzz" </span>
+
+                            <br>
+
+                                &lt;???&gt; <span style="color:orangered"> “MAYDAY MAYD-” </span>
+
+                            <br>
+                                <span style="color:gray; font-family: var(--font-body-italic);">
+                                Se escucha una fuerte explosión seguida de una larga interferencia de audio, para
+                                terminar con un silencio absoluto.    
+                            </span>
+                            <br>
+
+                                &lt;Terminal&gt; <span style="color:whitesmoke"> “La- La-“ 
+                                <span style="color:gray; font-family: var(--font-body-italic);">
+                                    La terminal sufre un corto de interferencia corto.
+                                </span>
+                                “Lamentamos la perdida de datos, señor, pero puedo dar testimonio. Despúes de la
+                                transmisión, el piloto cayo encima de la MoA pero se llevo a el robot War-Maker que
+                                mencionaron las otras grabaciones. Gracias por su atención.” </span>
+
+                            <br>
+
+                                &lt;Terminal&gt; <span style="color:whitesmoke"> “467 26 39, y 2 cosas,
+                                por favor, revisa la tumba de aca al lado, Y... tu amigo, esta muerto, tenemos informantes de
+                                muuuyy lejos que avalan esta información, perdona.” </span>
+
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 3</strong> 
+                        </p>
+                    </div>
+
+                    <h2 class="apart1">Terminal 4: Mina Abandonada</h2>
+                    <div class="txt-field_noCursorText resizable">
+                        <p class="txt-field-label"> 
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Holis! Soy Maria
+                                Masters, jefa de mecanica en Angelia Robots! Junto a mi Staff vamos a
+                                presentar la empresa a ustedes! Inversores! QUE SE JODA EL ENEMIGO DE
+                                ESTA GUERRA! Quiero escuchar un hurra!” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Damian?” </span>
+
+                            <br>
+
+                                &lt;Damian&gt; <span style="color:aqua"> “Hola soy Damian, 
+                                    ingeniero de mayor producción de la empresa, yo soy el principal encargado
+                                    de los modelos War-Maker, son hechos de metales de excelente calidad, encargados
+                                    principalmente para la guerra o cuidado de instalaciones importantes.” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Thomas?” </span>
+
+                            <br>
+
+                                &lt;Thomas&gt; <span style="color:rgb(216, 62, 216)"> Claro! H- Hola, yo soy Thomas, 
+                                yo soy el principal encargado de los modelos servant, son peques asi:” </span>
+                                <br>
+                                <span style="color:gray; font-family: var(--font-body-italic);">
+                                Damian trata de demostrar la altura de un modelo servant, a pesar de solo ser una grabación.   
+                                </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “... Thomas, no te pueden ver, es
+                                una grabación” </span>
+
+                            <br>
+
+                                &lt;Thomas&gt; <span style="color:rgb(216, 62, 216)"> “Pe- perdon jefa, miden 1 metro exacto, se
+                                encargan de limpieza cocina y otros trabajos relacionados... NO SE DEBERIA SER TAN UTILIZADO
+                                EN LA COCINA! NO LOS PROGRAME PARA ES-” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Ya ya ya.” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Ok, ehhmm este, yo soy encargada de los modelos
+                                    Test Subject debido a su gran complejidad, altamente adaptables a la necesidad científica
+                                    del dueño.” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Yyy... Jahweh... Alguno lo ha visto hoy?” </span>
+
+                            <br>
+
+                                &lt;Thomas&gt; <span style="color:rgb(216, 62, 216)"> “Di- dijo que iba a estar negociando con
+                                    otra empresa y que llegaria a las 4...” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Falta poco, deberiamos esperar?” </span>
+
+                            <br>
+
+                                &lt;Thomas&gt; <span style="color:aqua"> “Tu eres la jefa, decide.” </span>
+
+                            <br>
+
+                                &lt;Maria Masters&gt; <span style="color:yellow"> “Bueno ehhhh... 
+                                Jahweh es el encargado de nuevas ideas, el es el principal ideador de la MoA
+                                (Machine of Allies) la cual es la máquina que nos esta salvando contra las fuerzas
+                                del Axis y mas... je... Eso es todo! Byeeee!” </span>
+                            
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 4</strong> 
+                        </p>
+                    </div>
+
+                    <h2 class="apart1">Terminal 5: Oficina de Gabriel</h2>
+                    <div class="txt-field_noCursorText resizable">
+                        <p class="txt-field-label"> 
+                                &lt;???&gt; <span style="color:lime"> "Hola? Hola? Yey, registro uno! 
+                                Esto es raro? No es inapropiado grabar esto?” </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:cadetblue"> "Por qué lo seria? Solo
+                                me estas usando para tu registro." </span>
+                            <br>
+                                &lt;???&gt; <span style="color:lime"> "Es que los humanos hacian esto y lo veian mal
+                                entre si.” </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:cadetblue"> "Es diferente, somos robots. Solo...
+                                sigue con tu regustro, va a quedar muy grande en los archivos si te vas por las ramas." </span>
+                            <br>
+                                &lt;???&gt; <span style="color:lime"> "Tienes razón, perdon, jeje, ok me duplique, 
+                                básicamente, hice una copia de mi disco, mira, los que no sobreviven por mucho, 20 años
+                                aproximadamente, y quiero mantener este lugar, quiero que la gente siga con el y no sea
+                                olvidado, por ello me duplique para que funcione, gracias, fin del registro.” </span>
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 5 (Registro 1)</strong>
+                            <br>
+                            <br>
+                                &lt;???&gt; <span style="color:orangered"> "Nuevas políticas de la creacioón de 
+                                maquinaria debido a la inminente perdida en contra del Axis. Gente que pedia derecho para las
+                                máquinas entro en guerra con nosotros, y en la situación actual, perdimos. La nueva dirección
+                                eligió eliminar todo automata de nuestra producción para evitar darles mas soldados a ellos.
+                                 Nueva información se le sera entregada mas tarde. ACLARACIÓN: LAS TERMINALES NO ENTRAN EN
+                                 ESTA CATEGORÍA! GRACIAS POR SU ATENCIÓN!" </span>
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 5 (Registro 2)</strong>
+                            <br>
+                            <br>
+                                 &lt;???&gt; <span style="color:white"> "REGISTRO FINAL, ESTOY LISTO PARA IRME, UGH..." </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:cadetblue"> "Calma, tomalo con calma, nadie te va a
+                                detener." </span>
+                            <br>
+                                 &lt;???&gt; <span style="color:white"> "Esta bien... La situación es peor de lo
+                                pensado, me veo obligado a buscar un nuevo lugar, lejos de aca... Fin del registro?" </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:cadetblue"> "Ves? Asi mejor, no tengo información
+                                para ayudarte, pero te puedo dar las localizaciones de algunas hermanas que si 
+                                ayudaran. Esta bien?" </span>
+                            <br>
+                                 &lt;???&gt; <span style="color:white"> "Si..." </span>
+                            <br>
+                                &lt;Terminal&gt; <span style="color:cadetblue"> "Fin del registro." </span>
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 5 (Registro 3)</strong>
+                            <br>
+                            <br>
+                                &lt;???&gt; <span style="color:goldenrod"> "LIMPIA A TUS ROBOTS! Se debe reiniciar
+                                constantemente el disco de cada robot, el recomendado es 5 años, esto es debido a posibles
+                                averios al disco interno de el! Para limpiarlo llevalo a una de las varias fabricas bajo
+                                tierra! Podras esperar en nuestras zonas de espera, y llegaras con su robot 100% nuevo,
+                                No te vamos a cobrar por limpieza! A LIMPIAR!" </span>
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 5 (Registro 4)</strong>
+                            <br>
+                            <br>
+                                &lt;Pride&gt; <span style="color:white"> "Inicio de registro, finalmente
+                                cumplire mi propósito, arreglar algo. Yo soy uno de los discos que el hizo,
+                                exactamente Orgullo, el no sabe, pero la duplicación dividio partes de la
+                                información del original, por lo que los otros dos son Amor y Nilismo,
+                                probablemente. El sufrio bastante por el sculk, YO lo ayudare, YO arreglare
+                                esto. Ire a donde esta el, mi despertar me notifico su ubicación y el estado
+                                de el, ire armado en caso de ser necesario. Fin del registro" </span>
+                            <br>
+                            <strong style="font-weight: var(--weight-bold);">- Terminal 5 (Registro 5)</strong>
+                        </p>
+                    </div>
+                </section>
+                
+                <!-- APARTADO DE GALERÍA DE IMÁGENES -->
+                <section class="apart" id="galeria">
+                    <div class="apart-header">
+                        <h1 class="apart-title">Galería</h1>
+                        <div class="diamond-line"></div>
+                    </div>
+
+                    <!-- GRID DE 3 COLUMNAS -->
+                    <div class="gallery-grid">
+
+                        <!-- Tarjeta 1 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/characters/terminales/img.terminal1.png" alt="Terminal 1: Misil">
+                            </div>
+                            <p class="gallery-caption">
+                                La primera terminal que Rob se encuentra, siendo una que esta al lado de un misil de guerra.
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 2 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/characters/terminales/img.terminal2.png" alt="Terminal 2: Tanque">
+                            </div>
+                            <p class="gallery-caption">
+                                La segunda terminal que Rob se encuentra, siendo una que esta al lado de un tanque de guerra.
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 3 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/characters/terminales/img.terminal3.png" alt="Terminal 3: Avión">
+                            </div>
+                            <p class="gallery-caption">
+                                La tercera terminal que Rob se encuentra, siendo una que esta al lado de un avión de guerra
+                                derribado y en lenta degradación.
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 4 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/characters/terminales/img.terminal4.png" alt="Terminal 4: Mina Abandonada">
+                            </div>
+                            <p class="gallery-caption">
+                                La cuarta terminal que Rob se encuentra, siendo una que esta en una mina abandonada.
+                            </p>
+                        </article>
+
+                        <!-- Tarjeta 5 -->
+                        <article class="gallery-card">
+                            <div class="gallery-img-wrapper">
+                                <img src="../../Media/Img/characters/terminales/img.terminal5.png" alt="Terminal 5: Segundo Cielo">
+                            </div>
+                            <p class="gallery-caption">
+                                La quinta terminal que Rob se encuentra, siendo una que esta en el Segundo Cielo, dentro de la antigua
+                                oficina de Gabriel, ahora en rapido proceso de deterioro y con un servidor de la terminal a punto de
+                                caer al distante abismo.
+                            </p>
+                        </article>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+    </div>
+
+    
+</body>
+</html>

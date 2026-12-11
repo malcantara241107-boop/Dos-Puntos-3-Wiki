@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="Media/Img/icon.web.webp" sizes="32x32">
+    <title>:3 Wiki</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/componentes.css">
+    <link rel="stylesheet" href="CSS/index.css">
+
+    <!-- 📑 Scripts -->
+    <script src="JS/script.js" defer></script>
+    <script src="JS/index.js" defer></script>
+    <script src="JS/btnType-switch.js" defer></script>
+    <script src="JS/sfx.button.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.1</span>
+        </div>
+    </header>
+
+    <!-- APP WRAPPER -->
+    <div class="app-wrapper">
+        
+        <!-- SUB-HEADER -->
+        <section class="sub-header">
+            <h1 class="txtRule-3dot">BIENVENIDO A LA WIKI DE ":3"</h1>
+            <h2 class="txtVFX-glow txtRule-3dot">¿POR DONDE EMPEZAMOS?</h2>
+            <div class="diamond-line"></div>
+        </section>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-layout">
+            
+        <!-- SELECTOR DE SECCIÓN -->
+        <aside class="section-selector">
+            <span class="section-title-note txtRule-3dot">Secciones</span>
+            <hr class="separator">
+            <nav class="section-buttons">
+                <a href="Paginas/seasons.html" class="btn-transparent btnVFX-2 btnType-classic btnSFX-click">
+                    <div class="btnRule-icon-wrapper">
+                        <img src="Media/Img/icon.season.png" alt="Icono" class="btnElement-iconXL">
+                    </div>
+                    <span class="btnElement-label txtRule-3dot">Temporadas</span>
+                </a>
+                <a href="Paginas/characters.html" class="btn-transparent btnVFX-2 btnType-classic btnSFX-click">
+                    <div class="btnRule-icon-wrapper">
+                        <img src="Media/Img/icon.character.png" alt="Icono" class="btnElement-iconXL">
+                    </div>
+                    <span class="btnElement-label txtRule-3dot">Personajes</span>
+                </a>
+                <a href="Paginas/locations.html" class="btn-transparent btnVFX-2 btnType-classic btnSFX-click">
+                    <div class="btnRule-icon-wrapper">
+                        <img src="Media/Img/icon.location.png" alt="Icono" class="btnElement-iconXL">
+                    </div>
+                    <span class="btnElement-label txtRule-3dot">Ubicaciones</span>
+                </a>
+                <a href="Paginas/items.html" class="btn-transparent btnVFX-2 btnType-classic btnSFX-click">
+                    <div class="btnRule-icon-wrapper">
+                        <img src="Media/Img/icon.item.png" alt="Icono" class="btnElement-iconXL">
+                    </div>
+                    <span class="btnElement-label txtRule-3dot">Artículos</span>
+                </a>
+            </nav>
+        </aside>
+
+            <!-- CHANGELOG CONTAINER -->
+            <section class="changelog-scroll-container">
+                
+                <article class="changelog-card">
+                    <div class="update-header">
+                        <div class="update-icon-wrapper">
+                            <img src="Media/Img/icon.setting.png" alt="Update Logo" class="update-icon">
+                        </div>
+                        <div class="update-meta">
+                            <h3 class="update-title txtRule-3dot">Bugfixes y algo mas?</h3>
+                            <span class="update-version txtRule-3dot">v0.4</span>
+                        </div>
+                    </div>
+
+                    <div class="changelog-body">
+                        <h4 class="changelog-subtitle txtRule-3dot">CHANGELOG</h4>
+                        <div class="changelog-box" id="changelogBox">
+                            <div class="changelog-item">
+                                <h5 class="changelog-item-title">v0.4: Bugfixes y algo mas?</h5>
+                                <time class="changelog-item-date">11/12/2026</time>
+                                <ul class="changelog-item-list">
+                                    <li><span style="color: var(--color-text-lightRed);">[fix] </span>Se arreglaron las vistas de "Personajes", "Ubicaciones" y "Articulos" cuando estas tenian poco espacio de ancho.</li>
+                                    <li><span style="color: var(--color-text-lightOrange);">[&lt;-&gt;] </span>Se habilito la sección de la Temporada 2.</li>
+                                    <li><span class="txtRule-3dot" style="color: var(--color-text-special)">Episodio 2-04 "Liberación" para MIRAR ya disponible!</span> (Temporadas > Temporada 2 > Episodio 2-04 > Ver Episodio en YouTube) </li>
+                                    <li><span style="color: var(--color-text-lightGreen);">[+] </span>Se agrego %!#$/$%/&#% a "Ubicaciones".</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-item">
+                                <h5 class="changelog-item-title">v0.3: Episodios con lectura y pulido de pagina!</h5>
+                                <ul class="changelog-item-list">
+                                    <li>Se añadio la posibilidad de leer episodios mediante un boton en el modal de un episodio.</li>
+                                    <li>Se rediseño el icono de "Ubicaciones".</li>
+                                    <li>Se añadieron banners a las Temporadas (gracias Gabo :3).</li>
+                                    <li> <span class="txtRule-3dot" style="color: var(--color-text-special)">Episodio 3-01 "Misiones y Terminales" para LECTURA ya disponible!</span> (Temporadas > Temporada 3 > Episodio 3-01 > Leer Guion) </li>
+                                    <li>Bug fixes.</li>
+                                    <li>El peso de la pagina deberia ser mas bajo.</li>
+                                </ul>
+                            </div>
+
+                            <div class="changelog-item">
+                                <h5 class="changelog-item-title">v0.2: Nuevos Modulos Restantes!</h5>
+                                <ul class="changelog-item-list">
+                                    <li>Se añadio el modulo de personajes.</li>
+                                    <li>Se añadio el modulo de ubicaciones.</li>
+                                    <li>Se añadio el modulo de artículos.</li>
+                                    <li>Se implementaron 4 tipos de elementos para usar en articulos:
+                                        <ol>
+                                            <li>Tarjeta de objeto: Muestra una imagen, y una tabla de datos que 
+                                                cambia dependiendo de la version seleccionada del personaje.
+                                            </li>
+                                            <li>Barra de Estadistica: Muestra una barra con valor modificable que 
+                                                cambia dependiendo de su valor.
+                                            </li>
+                                            <li>Objeto: Muestra una imagen de un objeto o concepto, su nombre y una breve 
+                                                descripción o simplemente muestra lo que es.
+                                            </li>
+                                            <li>Galería: Sirve para ordenar imagenes de forma ordenada.</li>
+                                        </ol>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <h5 class="changelog-item-title">v0.1: Cimientos.</h5>
+                                <p class="text">Se agrego la vista "index" y el modulo de Temporadas</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

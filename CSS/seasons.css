@@ -1,0 +1,106 @@
+/* ==========================================================================
+   GRID Y TARJETAS DE TEMPORADAS (16:9)
+   ========================================================================== */
+.seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-top: 20px;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.season-card {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background-color: #2b2b2b;
+    border: 2px solid #000000;
+    text-decoration: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-sizing: border-box;
+}
+
+/* Imagen de fondo de la tarjeta */
+.season-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    z-index: 1;
+}
+
+/* Footer / Franja inferior (30% de la tarjeta) */
+.season-card-footer {
+    position: relative;
+    z-index: 2;
+    height: 30%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.season-title-row {
+    height: 25%;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-subtitle);
+    font-size: var(--size-text);
+    color: #ff3333; /* O el color personalizado de temporada */
+}
+
+.season-card:nth-child(2) .season-title-row { color: #00aaff; }
+.season-card:nth-child(3) .season-title-row { color: #3b8526; }
+
+.season-desc-row {
+    height: 75%;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 4px;
+    font-family: var(--font-body);
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   ESTADO BLOQUEADO (.locked)
+   ========================================================================== */
+.season-card.locked {
+    cursor: not-allowed;
+}
+
+.season-card.locked::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 3;
+}
+
+.season-card.locked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 33%;
+    aspect-ratio: 1 / 1;
+    background-image: url('../Media/Img/icon.lock.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    z-index: 4;
+}

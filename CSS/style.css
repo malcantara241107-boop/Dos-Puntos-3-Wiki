@@ -1,0 +1,398 @@
+/* ==========================================================================
+   ESTILOS GLOBALES Y ESTRUCTURA BASE (:3 WIKI)
+   --------------------------------------------------------------------------
+   ÍNDICE:
+   1. FUENTES (@font-face)
+   2. VARIABLES GLOBALES (Design Tokens)
+   3. RESET Y ESTILOS BASE
+   4. UTILIDADES DE TEXTO (Reglas y Efectos)
+   5. NAVEGACIÓN GLOBAL (.main-header)
+   6. CONTENEDORES DE ESTRUCTURA (Layout y Wrappers)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. FUENTES (@font-face)
+   ========================================================================== */
+
+/* --- 1.1. Familia principal: Minecraft --- */
+@font-face {
+    font-family: 'MinecraftRegular';
+    src: url('../Fuentes/MinecraftRegular.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Minecraft-Bold';
+    src: url('../Fuentes/MinecraftBold.otf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Minecraft-Italic';
+    src: url('../Fuentes/MinecraftItalic.otf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Minecraft-BoldItalic';
+    src: url('../Fuentes/MinecraftBoldItalic.otf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* --- 1.2. Variantes de tamaño/estilo específicas --- */
+@font-face {
+    font-family: 'MinecraftEleven';
+    src: url('../Fuentes/MinecraftEleven.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MinecraftFive';
+    src: url('../Fuentes/MinecraftFive.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MinecraftFive-Bold';
+    src: url('../Fuentes/MinecraftFiveBold.otf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MinecraftTen';
+    src: url('../Fuentes/MinecraftTen.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* ==========================================================================
+   2. VARIABLES GLOBALES (Design Tokens)
+   ========================================================================== */
+:root {
+    /* Tipografía */
+    --font-title: 'MinecraftTen', monospace, sans-serif;
+    --font-subtitle: 'MinecraftFive', monospace, sans-serif;
+    --font-body: 'MinecraftRegular', monospace, sans-serif;
+    --font-body-italic: 'Minecraft-Italic', monospace, sans-serif;
+
+    /* Escala de tamaños */
+    --size-title: 28px;
+    --size-subtitle: 22px;
+    --size-text: 18px;
+    --size-note-standard: 14px;
+    --size-note: 14px;
+
+    /* Pesos tipográficos */
+    --weight-extraHeavy: 950;
+    --weight-heavy: 800;
+    --weight-bold: 700;
+    --weight-semiBold: 600;
+    --weight-medium: 500;
+    --weight-regular: 400;
+    --weight-light: 300;
+    --weight-extraLight: 200;
+    --weight-thin: 100;
+
+    /* Paleta de colores de texto */
+    --color-text-light: #ffffff;
+    --color-text-dark: #4a4a4a;
+    --color-text-note: #a0a0a0;
+    --color-text-lightRed: #FF8180;
+    --color-text-lightGreen: #90ee90;
+    --color-text-lightOrange: #ffb347;
+    --color-text-enchanted: rgb(255, 0, 255);
+    --color-text-special: rgb(255, 215, 0);
+
+    /* Colores temáticos / elementos */
+    --color-type-dark: #4a707e;
+    --color-type-fire: #ff9500;
+    --color-type-soul: #00ffc8;
+    --color-type-metal: #828A9B;
+
+    /* Medidas estructurales de layout */
+    --header-height: 50px;
+    --header-overlay-height: 162.2px;
+    --allHeader-height: 214.2px;
+    --footer-height: 50px;
+    --txt-field-height: 50px;
+    --combobox-label-height: 20px;
+}
+
+
+/* ==========================================================================
+   3. RESET Y ESTILOS BASE
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #121212;
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+}
+
+
+/* ==========================================================================
+   4. UTILIDADES DE TEXTO (Reglas y Efectos)
+   ========================================================================== */
+
+/* Truncado con puntos suspensivos (...) */
+.txtRule-3dot {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* Brillo dinámico según color de texto */
+.txtVFX-glow {
+    color: currentColor;
+    text-shadow: 
+        0 0 6px currentColor, 
+        0 0 12px currentColor;
+}
+
+/* Contorno claro sutil */
+.txtVFX-outlineLight {
+    text-shadow: 
+        -1px -1px 0 #ffffff7c,
+         1px -1px 0 #ffffff7c,
+        -1px  1px 0 #ffffff7c,
+         1px  1px 0 #ffffff7c;
+}
+
+
+/* ==========================================================================
+   5. NAVEGACIÓN GLOBAL (.main-header)
+   ========================================================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: #2b2b2b;
+    border-bottom: 3px solid #1a1a1a;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+}
+
+.header-title {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: var(--color-text-light);
+}
+
+.header-version {
+    font-family: var(--font-body);
+    font-size: var(--size-note);
+    color: var(--color-text-note);
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: var(--size-note-standard);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-light);
+    transition: none;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #3b8526;
+}
+
+.nav-icon-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.nav-icon-home img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+
+/* ==========================================================================
+   6. CONTENEDORES DE ESTRUCTURA (Layout y Wrappers)
+   ========================================================================== */
+
+/* Contenedor Principal */
+.app-wrapper,
+.app-wrapper-wide {
+    position: relative;
+    margin: 0 auto;
+    margin-top: 75px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 1;
+}
+
+.app-wrapper      { width: 90%; }
+.app-wrapper-wide { width: 95%; }
+
+/* Modificadores de espaciado para .app-wrapper */
+.app-wrapper.top-r  { margin-top: 50px; }
+.app-wrapper.top-s  { margin-top: 30px; }
+.app-wrapper.top-xs { margin-top: 10px; }
+.app-wrapper.no-top { margin-top: 0; }
+.app-wrapper.no-gap { gap: 0; }
+
+/* Contenedores de Encabezado Centrado */
+.subheader-wrapper {
+    position: relative;
+    width: 90%;
+    padding: 15px 20px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.subheader-wrapper.with-top {
+    margin-top: 50px;
+}
+
+.sub-header,
+.sub-header2 {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.sub-header h1 {
+    font-family: var(--font-title);
+    font-size: var(--size-title);
+    color: var(--color-text-light);
+}
+
+.sub-header h2 {
+    font-family: var(--font-subtitle);
+    font-size: var(--size-subtitle);
+    color: var(--color-text-light);
+}
+
+/* Distribución Principal de Dos Columnas */
+.main-layout {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    min-height: 480px;
+}
+
+/* ==========================================================================
+   7. FONDOS DE VISTA (ÚNICO Y APILADO)
+   ========================================================================== */
+
+/* --- 7.1. Fondo Único de Pantalla Completa (Ideal para vistas fijas) --- */
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* Detrás de absolutamente todo, incluso del body y app-wrapper */
+    pointer-events: none;
+    overflow: hidden;
+    background-color: #010203;
+}
+
+/* Si usas una etiqueta <img> dentro de .page-bg */
+.page-bg > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    opacity: 0.65; /* Oscurecimiento automático contra el fondo negro */
+}
+
+/* Si prefieres poner la imagen por CSS (background-image) directamente en .page-bg */
+.page-bg--cover {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Velo oscuro opcional sobre .page-bg--cover */
+.page-bg--cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(1, 2, 3, 0.45);
+}
+
+
+/* --- 7.2. Alternativa: Fondo Apilado Vertical (Para páginas largas / secciones) --- */
+.background-stack {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: none;
+    background: #010203;
+}
+
+/* Opción A: Etiquetas <img> apiladas directamente */
+.background-stack > img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    opacity: 0.65;
+}
+
+/* Opción B: Contenedores .background-panel (por CSS o JS) */
+.background-panel {
+    width: 100%;
+    min-height: 430px;
+    flex-shrink: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.background-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 30, 18, 0.35);
+}

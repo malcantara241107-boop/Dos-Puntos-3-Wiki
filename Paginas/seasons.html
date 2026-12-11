@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../Media/Img/icon.web.webp" sizes="32x32">
+    <title>:3 Wiki - Temporadas</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/componentes.css">
+    <link rel="stylesheet" href="../CSS/seasons.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../JS/script.js" defer></script>
+    <script src="../JS/seasons.js" defer></script>
+    <script src="../JS/sfx.button.js" defer></script>
+
+</head>
+<body>
+
+    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.1</span>
+        </div>
+        <nav class="header-nav">
+            <a href="seasons.html" class="nav-link active">TEMPORADAS</a>
+            <a href="characters.html" class="nav-link">PERSONAJES</a>
+            <a href="locations.html" class="nav-link">UBICACIONES</a>
+            <a href="items.html" class="nav-link">ARTÍCULOS</a>
+            <a href="../index.html" class="nav-icon-home">
+                <img src="../Media/Img/icon.home.png" alt="Inicio">
+            </a>
+        </nav>
+    </header>
+
+    <!-- SUBHEADER WRAPPER -->
+    <div class="subheader-wrapper with-top">
+        
+        <!-- BOTÓN DE RETORNO / SALIR COMPACTO -->
+        <a href="../index.html" class="btn-mc btnVFX-1 btnRule-compact btnType-classic btnSFX-click">
+            <div class="btnRule-icon-wrapper">
+                <img src="../Media/Img/icon.arrow-return(black).png" alt="Icono" class="btnElement-iconS">
+            </div>
+            <span class="btnElement-label txtRule-3dot">Salir</span>
+        </a>
+
+        <!-- SUB-HEADER CON ICONO Y METADATOS -->
+        <section class="page-subheader">
+            <img src="../Media/Img/icon.season.png" alt="Icono Temporadas" class="subheader-icon">
+            <div class="subheader-text">
+                <h1 class="subheader-title txtRule-3dot">TEMPORADAS</h1>
+                <p class="subheader-description txtVFX-glow txtRule-3dot">ORDEN CRONOLOGICO DE LA HISTORIA</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- APP WRAPPER -->
+    <div class="app-wrapper no-top">
+
+        <!-- GRID DE TEMPORADAS (16:9) -->
+        <main class="seasons-grid">
+            
+            <!-- TARJETA 1 -->
+            <a href="Temporadas/season1-episodeList.html" class="season-card btnVFX-outlineLight locked">
+                <img src="../Media/Img/seasons/season1/img.banner1.png" alt="Temporada 1" class="season-card-bg">
+                <div class="season-card-footer">
+                    <div class="season-title-row txtRule-3dot">TEMPORADA 1</div>
+                    <div class="season-desc-row txtRule-3dot">Proximamente...</div>
+                </div>
+            </a>
+
+            <!-- TARJETA 2 -->
+            <a href="Temporadas/season2-episodeList.html" class="season-card btnVFX-outlineLight">
+                <img src="../Media/Img/seasons/season2/img.banner.png" alt="Temporada 2" class="season-card-bg">
+                <div class="season-card-footer">
+                    <div class="season-title-row txtRule-3dot">TEMPORADA 2</div>
+                    <div class="season-desc-row txtRule-3dot">Sin descripción disponible de momento!</div>
+                </div>
+            </a>
+
+            <!-- TARJETA 3 (BLOQUEADA DE EJEMPLO) -->
+            <a href="Temporadas/season3-episodeList.html" class="season-card btnVFX-outlineLight">
+                <img src="../Media/Img/seasons/season3/img.banner.png" alt="Temporada 3" class="season-card-bg">
+                <div class="season-card-footer">
+                    <div class="season-title-row txtRule-3dot">TEMPORADA 3</div>
+                    <div class="season-desc-row txtRule-3dot">Sin descripción disponible de momento!</div>
+                </div>
+            </a>
+
+        </main>
+
+    </div>
+
+    <!-- AUDIO PARA EFECTO SOUND LOCK 
+    <audio id="sfxLocked" src="../Media/Audio/sfx.locked.ogg" preload="auto"></audio> -->
+</body>
+</html>

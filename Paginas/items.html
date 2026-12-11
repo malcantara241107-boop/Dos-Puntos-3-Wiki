@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../Media/Img/icon.web.webp" sizes="32x32">
+    <title>:3 Wiki - Artículos</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/componentes.css">
+    <link rel="stylesheet" href="../CSS/cards.doc.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../JS/script.js" defer></script>
+    <script src="../JS/items.js" defer></script>
+    <script src="../JS/sfx.button.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-content">
+            <span class="header-title txtRule-3dot">:3 WIKI</span>
+            <span class="header-version">v0.1</span>
+        </div>
+        <nav class="header-nav">
+            <a href="seasons.html" class="nav-link">TEMPORADAS</a>
+            <a href="characters.html" class="nav-link">PERSONAJES</a>
+            <a href="locations.html" class="nav-link">UBICACIONES</a>
+            <a href="items.html" class="nav-link active">ARTÍCULOS</a>
+            <a href="../index.html" class="nav-icon-home">
+                <img src="../Media/Img/icon.home.png" alt="Inicio">
+            </a>
+        </nav>
+    </header>
+
+    <!-- Fondo transparente oscuro detrás de controles superiores -->
+    <div class="header-overlay-bg">
+        <div class="subheader-wrapper with-top">
+            <!-- Botón Salir -->
+            <a class="btn-mc btnRule-compact btnVFX-1 btnSFX-click" href="../index.html" id="btnBack">
+                <div class="btnRule-icon-wrapper">
+                    <img src="../Media/Img/icon.arrow-return(black).png" alt="Icono" class="btnElement-iconS">
+                </div>
+                <span class="txtRule-3dot">Salir</span>
+            </a>
+
+            <!-- Sub-encabezado de Página -->
+            <section class="page-subheader">
+                <img src="../Media/Img/icon.item.png" alt="Icono Articulos" class="subheader-icon">
+                <div class="subheader-text">
+                    <h1 class="subheader-title txtRule-3dot">ARTICULOS</h1>
+                    <p class="subheader-description txtVFX-glow txtRule-3dot">INFORMACIÓN DE TODOS LOS ARTICULOS, ARTEFACTOS Y OBJETOS</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- APP WRAPPER -->
+    <div class="app-wrapper top-s">
+        
+        <!-- CONTENEDOR DE FILTROS Y ORDENAMIENTO -->
+        <div class="comboBoxes-bar">
+            <!-- COMBOBOX DE ORDENAMIENTO -->
+            <div class="combobox-container">
+                <label class="combobox-label">Ordenar por:</label>
+                <div class="combobox-field-group">
+                    <button class="btn-mc btnSFX-click btnRule-square combo-arrow-btn">
+                        <span class="arrow-icon">&lt;</span>
+                    </button>
+                    <div class="txt-field">
+                        <span class="txt-field-label txtRule-3dot">Primero al Último</span>
+                    </div>
+                </div>
+
+                <!-- Menú Desplegable -->
+                <div class="combobox-dropdown hidden">
+                    <div class="combobox-option btnSFX-click" data-sort="index-asc">Primero al Último</div>
+                    <div class="combobox-option btnSFX-click" data-sort="index-desc">Último al Primero</div>
+                    <div class="combobox-option btnSFX-click" data-sort="name-asc">Nombre (A-Z)</div>
+                    <div class="combobox-option btnSFX-click" data-sort="name-desc">Nombre (Z-A)</div>
+                    <div class="combobox-option btnSFX-click" data-sort="season-asc">Debut (T1 a T3)</div>
+                    <div class="combobox-option btnSFX-click" data-sort="season-desc">Debut (T3 a T1)</div>
+                </div>  
+            </div>
+
+            <!-- COMBOBOX 2: FILTRO POR CREADOR -->
+            <div class="combobox-container">
+                <label class="combobox-label">Filtrar por creador:</label>
+                <div class="combobox-field-group">
+                    <button class="btn-mc btnSFX-click btnRule-square combo-arrow-btn">
+                        <span class="arrow-icon">&lt;</span>
+                    </button>
+                    <div class="txt-field">
+                        <span class="txt-field-label">Todos</span>
+                    </div>
+                </div>
+
+                <div class="combobox-dropdown hidden">
+                    <div class="combobox-option btnSFX-click" data-filter="all">Todos</div>
+                    <div class="combobox-option btnSFX-click" data-filter="TheBlueHatUser">TheBlueHatUser</div>
+                    <div class="combobox-option btnSFX-click" data-filter="AnonimoFan">AnonimoFan</div>
+                    <div class="combobox-option btnSFX-click" data-filter="MrRedMan">MrRedMan</div>
+                    <div class="combobox-option btnSFX-click" data-filter="Rama2D">Rama2D</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- GRID DE TARJETAS DE PERSONAJES -->
+        <div class="cards-scroll-wrapper">
+            <main class="cards-grid" id="itemsGrid">
+            <!-- Inyección dinámica mediante JS -->
+            </main>
+        </div> 
+
+    </div>
+
+</body>
+</html>
