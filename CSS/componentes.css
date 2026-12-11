@@ -22,7 +22,7 @@
 /* Botón Estándar (Gris claro con bisel inferior) */
 .btn-mc {
     /* Tipografía y Alineación */
-    font-family: 'Minecraft', monospace, sans-serif;
+    font-family: 'MinecraftRegular', monospace, sans-serif;
     font-size: var(--size-text);
     color: var(--color-text-dark);
     text-align: center;
@@ -73,7 +73,7 @@
 /* Botón Transparente (Invisible en reposo) */
 .btn-transparent {
     /* Tipografía y Alineación */
-    font-family: 'Minecraft', monospace, sans-serif;
+    font-family: 'MinecraftRegular', monospace, sans-serif;
     font-size: var(--size-text);
     color: var(--color-text-light);
     display: flex;
@@ -562,7 +562,7 @@
     backdrop-filter: blur(2px); /* Sutil desenfoque detrás del cristal oscuro */
     
     font-family: var(--font-body);
-    font-size: var(--size-note-standard);
+    font-size: var(--size-text);
     color: var(--color-text-light);
     line-height: 1.4;
     word-wrap: break-word;

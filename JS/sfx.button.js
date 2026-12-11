@@ -1,8 +1,8 @@
 // Detecta la ruta relativa dinámica contando las profundidades
-const pathSegments = window.location.pathname.split('/').filter(p => p.length > 0);
-// Si estamos dentro de subcarpetas, ajusta los ../ según sea necesario
-const isDeepSubfolder = window.location.pathname.includes('/Paginas/Personajes/') || window.location.pathname.includes('/Paginas/Subfolder/');
-const basePath = isDeepSubfolder ? '../../' : (window.location.pathname.includes('/Paginas/') ? '../' : './');
+const path = window.location.pathname;
+// Si hay una subcarpeta dentro de /Paginas/ (ej. /Paginas/Ubicaciones/archivo.html), sube 2 niveles (../../)
+const isDeepSubfolder = /\/Paginas\/[^/]+\//i.test(path);
+const basePath = isDeepSubfolder ? '../../' : (path.includes('/Paginas/') ? '../' : './');
 
 // 1. Cargar los archivos de sonido utilizando la ruta dinámica correcta
 const soundHover = new Audio(`${basePath}Media/Audio/sfx.hover.mp3`);

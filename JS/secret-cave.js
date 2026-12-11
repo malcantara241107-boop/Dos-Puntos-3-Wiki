@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const MAX_TOASTS = 5;
     const TOAST_DURATION = 10000; // 10 segundos
     const AUDIO_BASE_PATH = '../../Media/Audio/';
+    const IMG_BASE_PATH = '../../Media/Img/';
     const SESSION_KEY = 'wiki_secret_cave_visited';
 
     // Almacena los temporizadores de una cadena activa por si el usuario ingresa otro código antes de terminar
@@ -77,7 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         "HEROBRINE": {
             type: "neutral",
-            sound: "SFX/ambient.cave.cave1.ogg",
+            sound: ["SFX/ambient.cave.cave1.ogg", "SFX/ambient.cave.cave2.ogg", "SFX/ambient.cave.cave3.ogg",
+                "SFX/ambient.cave.cave4.ogg", "SFX/ambient.cave.cave5.ogg", "SFX/ambient.cave.cave6.ogg",
+                "SFX/ambient.cave.cave7.ogg", "SFX/ambient.cave.cave8.ogg", "SFX/ambient.cave.cave9.ogg",
+                "SFX/ambient.cave.cave10.ogg", "SFX/ambient.cave.cave11.ogg", "SFX/ambient.cave.cave12.ogg",
+                "SFX/ambient.cave.cave13.ogg", "SFX/ambient.cave.cave14.ogg", "SFX/ambient.cave.cave15.ogg",
+                "SFX/ambient.cave.cave16.ogg", "SFX/ambient.cave.cave17.ogg", "SFX/ambient.cave.cave18.ogg",
+                "SFX/ambient.cave.cave19.ogg", "SFX/ambient.cave.cave20.ogg", "SFX/ambient.cave.cave21.ogg",
+                "SFX/ambient.cave.cave22.ogg", "SFX/ambient.cave.cave23.ogg"
+            ],
             messages: [
                 "Herobrine ha sido removido.",
                 [
@@ -132,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { text: "Ah son 5...", delay: 4000 },
                     { text: "Estaba muy oscuro para saberlo con exatictud.", delay: 2000 }
                 ],
-                "Creo que mi creador ha solado muchas pistas que aun no has visto, quiza mirar recuerdos antiguos?",
+                "Creo que mi creador ha soltado muchas pistas que aun no has visto, quiza mirar recuerdos antiguos?",
                 "Me encanta el dia 28 de cada mes, es un dia especial para mi, aunque no se porque.",
                 "Pista... pista... hmm... no se que decirte, no soy muy bueno con las pistas, pero si quieres puedo darte un consejo: No te rindas.",
                 [
@@ -155,15 +164,29 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         "404": {
             type: "neutral",
-            sound: false,
+            sound: ["SFX/ambient.cave.cave1.ogg", "SFX/ambient.cave.cave2.ogg", "SFX/ambient.cave.cave3.ogg",
+                "SFX/ambient.cave.cave4.ogg", "SFX/ambient.cave.cave5.ogg", "SFX/ambient.cave.cave6.ogg",
+                "SFX/ambient.cave.cave7.ogg", "SFX/ambient.cave.cave8.ogg", "SFX/ambient.cave.cave9.ogg",
+                "SFX/ambient.cave.cave10.ogg", "SFX/ambient.cave.cave11.ogg", "SFX/ambient.cave.cave12.ogg",
+                "SFX/ambient.cave.cave13.ogg", "SFX/ambient.cave.cave14.ogg", "SFX/ambient.cave.cave15.ogg",
+                "SFX/ambient.cave.cave16.ogg", "SFX/ambient.cave.cave17.ogg", "SFX/ambient.cave.cave18.ogg",
+                "SFX/ambient.cave.cave19.ogg", "SFX/ambient.cave.cave20.ogg", "SFX/ambient.cave.cave21.ogg",
+                "SFX/ambient.cave.cave22.ogg", "SFX/ambient.cave.cave23.ogg"
+            ],
             messages: [
                 [
-                    { text: "La respuesta que estabas buscando no existe, pero no te preocupes, no es tu culpa.", delay: 0, type: "neutral", sound: "SFX/ambient.cave.cave1.ogg" }
+                    { text: "La respuesta que estabas buscando no existe, pero no te preocupes, no es tu culpa.", delay: 0, type: "neutral"}
                 ],
                 [
-                    { text: "...", delay: 0, type: "error", sound: "SFX/ambient.cave.cave1.ogg" }
+                    { text: "[color=var(--color-text-lightRed)]...[/color]", delay: 0, type: "error"}
                 ],
             ],
+            action: {
+                type: "background", // internal / external / background
+                url: "img.secret-cave2.png",
+                delay: 0,
+                newTab: false
+            }
         },
         "RICK": {
             type: "neutral",
@@ -219,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { text: "¿Hola?... ¿Y tu quién eres?", delay: 1200 },
                     { text: "¿Como lograste llegar hasta aqui abajo?", delay: 2800 },
                     { text: "Nadie deberia conocer este lugar...", delay: 3200 },
-                    { text: "Aunque...", delay: 3200 },
+                    { text: "Aunque...", delay: 2000 },
                     { text: "Un poco de compañia no vendria mal... quieres hablar?", delay: 3200 },
                     { text: "Prefiero si solo usas una palabra, o dos.", delay: 3200 }
                 ]
@@ -243,17 +266,49 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     /* ----------------------------------------------------------------------
-       4. UTILIDADES (ALEATORIO, AUDIO Y REDIRECCIÓN)
+       4. UTILIDADES (ALEATORIO, FORMATO DE COLOR, AUDIO Y REDIRECCIÓN)
        ---------------------------------------------------------------------- */
     function getRandomItem(array) {
         return array[Math.floor(Math.random() * array.length)];
     }
 
-    function playSound(soundFile) {
-        if (!soundFile || typeof soundFile !== 'string') return;
+    /**
+     * Convierte etiquetas [color=VALOR]texto[/color] (y [b]...[/b], [i]...[/i])
+     * en HTML seguro para los toasts.
+     */
+    function formatToastText(rawText) {
+        // 1. Escapar caracteres HTML básicos para evitar inyecciones accidentales
+        let safeText = String(rawText)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
 
-        const isFullOrRelativePath = /^(https?:\/\/|\.\.?\/|\/)/.test(soundFile);
-        const src = isFullOrRelativePath ? soundFile : `${AUDIO_BASE_PATH}${soundFile}`;
+        // 2. Reemplazar etiquetas [color=...]...[/color] (soporta hex, rgb y nombres CSS)
+        safeText = safeText.replace(
+            /\[color=([#a-zA-Z0-9(),.\s-]+)\](.*?)\[\/color\]/gi,
+            (_, color, content) => `<span style="color: ${color.trim()};">${content}</span>`
+        );
+
+        // Opcional: soporte extra por si quieres resaltar en negrita o cursiva
+        safeText = safeText
+            .replace(/\[b\](.*?)\[\/b\]/gi, '<strong>$1</strong>')
+            .replace(/\[i\](.*?)\[\/i\]/gi, '<em>$1</em>');
+
+        return safeText;
+    }
+
+    function playSound(soundConfig) {
+        if (!soundConfig) return;
+
+        // Si es un array, elige uno al azar; si es string, lo usa directamente
+        const selectedSound = Array.isArray(soundConfig)
+            ? getRandomItem(soundConfig)
+            : soundConfig;
+
+        if (!selectedSound || typeof selectedSound !== 'string') return;
+
+        const isFullOrRelativePath = /^(https?:\/\/|\.\.?\/|\/)/.test(selectedSound);
+        const src = isFullOrRelativePath ? selectedSound : `${AUDIO_BASE_PATH}${selectedSound}`;
 
         const audio = new Audio(src);
         audio.volume = 0.7;
@@ -262,18 +317,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function executeAction(action) {
-        if (!action || !action.url) return;
+    function resolveAssetPath(rawPath, defaultBasePath) {
+        if (!rawPath || typeof rawPath !== 'string') return '';
+        const isFullOrRelative = /^(https?:\/\/|\.\.?\/|\/)/.test(rawPath);
+        return isFullOrRelative ? rawPath : `${defaultBasePath}${rawPath}`;
+    }
 
-        const delay = action.delay ?? 1500;
+    function executeAction(actionConfig) {
+        if (!actionConfig) return;
 
-        setTimeout(() => {
-            if (action.newTab) {
-                window.open(action.url, '_blank', 'noopener,noreferrer');
-            } else {
-                window.location.href = action.url;
-            }
-        }, delay);
+        // Permite pasar una sola acción {} o un array de acciones [{}, {}]
+        const actions = Array.isArray(actionConfig) ? actionConfig : [actionConfig];
+
+        actions.forEach((action) => {
+            if (!action || !action.type) return;
+
+            const delay = action.delay ?? 1500;
+            const target = action.src || action.url; // Acepta tanto 'src' como 'url'
+            if (!target) return;
+
+            setTimeout(() => {
+                switch (action.type) {
+                    case 'external':
+                        if (action.newTab !== false) {
+                            window.open(target, '_blank', 'noopener,noreferrer');
+                        } else {
+                            window.location.href = target;
+                        }
+                        break;
+
+                    case 'internal':
+                        if (action.newTab) {
+                            window.open(target, '_blank', 'noopener,noreferrer');
+                        } else {
+                            window.location.href = target;
+                        }
+                        break;
+
+                    case 'background': {
+                        const bgImg = document.querySelector('.page-bg img');
+                        if (!bgImg) return;
+
+                        const resolvedSrc = resolveAssetPath(target, IMG_BASE_PATH);
+
+                        // Precarga la imagen antes de cambiarla para evitar parpadeos
+                        const preloader = new Image();
+                        preloader.onload = () => {
+                            bgImg.src = resolvedSrc;
+                        };
+                        preloader.src = resolvedSrc;
+                        break;
+                    }
+                }
+            }, delay);
+        });
     }
 
     /* ----------------------------------------------------------------------
@@ -317,7 +414,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (type === 'success') toast.classList.add('toast--success');
         if (type === 'error')   toast.classList.add('toast--error');
 
-        toast.textContent = text;
+        // Usamos innerHTML con nuestro formateador seguro en lugar de textContent
+        toast.innerHTML = formatToastText(text);
 
         // Cerrar al hacer clic sobre el mensaje
         toast.addEventListener('click', () => {

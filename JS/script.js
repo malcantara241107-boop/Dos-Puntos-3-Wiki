@@ -4,7 +4,7 @@
 const version = {
     version: 0,
     subversion: 4,
-    subsubversion: 0 // Cambia esto a > 0 (ej. 4) para que aparezca como v0.2.4
+    subsubversion: 1 // Cambia esto a > 0 (ej. 4) para que aparezca como v0.2.4
 };
 
 function actualizarVersionWeb() {

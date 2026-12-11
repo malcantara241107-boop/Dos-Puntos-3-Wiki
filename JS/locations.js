@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sfxLocked.volume = 0.5; // 50% de volumen
 
     const locations = [
+        // 0 = Oculto, 1 = Disponible, 2 = Deshabilitado, 3 = Bloqueado
         {
             index: 0,
             locationName: "Villa Frondosa",
@@ -14,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             seasonDebut: 1,
             creator: "TheBlueHatUser",
             "hmtl-href": "Ubicaciones/location-leafyVillage.html",
-            status: 1
+            status: 2
         },
         {
             index: 1,
@@ -23,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             seasonDebut: 1,
             creator: "None",
             "hmtl-href": "Ubicaciones/location-spawncore.html",
-            status: 1
+            status: 2
         },
         {
             index: 2,
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
             seasonDebut: 1,
             creator: "TheBlueHatUser",
             "hmtl-href": "Ubicaciones/location-finalBarks.html",
-            status: 1
+            status: 2
         },
         {
             index: 3,
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
             seasonDebut: 2,
             creator: "TheBlueHatUser",
             "hmtl-href": "Ubicaciones/location-gabriel.html",
-            status: 3
+            status: 2
         },
         {
             index: 4,
@@ -50,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
             seasonDebut: 2,
             creator: "TheBlueHatUser",
             "hmtl-href": "Ubicaciones/location-ancientLushCaveTemple.html",
-            status: 2
+            status: 3
         },
         {
             index: 5,
@@ -117,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             index: 101,
-            locationName: "Cueva Secreta",
+            locationName: "[color=var(--color-text-note)]Cueva Secreta[/color]",
             "img-profile": "../Media/Img/img.secret-cave.png",
             seasonDebut: 3,
             creator: "AnonimoFan",
@@ -140,6 +141,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- ESTADO ACTUAL DE FILTROS ---
     let currentSort = 'index-asc';
     let currentFilter = 'all';
+
+    // --- FORMATEO Y LIMPIEZA DE ETIQUETAS DE COLOR ---
+    function formatRichText(rawText) {
+        let safeText = String(rawText)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+        safeText = safeText.replace(
+            /\[color=([#a-zA-Z0-9(),.\s-]+)\](.*?)\[\/color\]/gi,
+            (_, color, content) => `<span style="color: ${color.trim()};">${content}</span>`
+        );
+
+        return safeText
+            .replace(/\[b\](.*?)\[\/b\]/gi, '<strong>$1</strong>')
+            .replace(/\[i\](.*?)\[\/i\]/gi, '<em>$1</em>');
+    }
+
+    function stripRichTags(rawText) {
+        return String(rawText)
+            .replace(/\[color=[^\]]+\](.*?)\[\/color\]/gi, '$1')
+            .replace(/\[\/?(b|i)\]/gi, '');
+    }
 
     // --- RENDERIZADO DE TARJETAS ---
     function renderLocations(data) {
@@ -170,10 +195,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
+            const plainName = stripRichTags(char.locationName);
+            const formattedName = formatRichText(char.locationName);
+
             card.innerHTML = `
-                <img src="${imgSrc}" alt="${char.locationName}" class="card-img" onerror="this.src='../Media/Img/img.default.png'">
+                <img src="${imgSrc}" alt="${plainName}" class="card-img" onerror="this.src='../Media/Img/img.default.png'">
                 <div class="card-footer">
-                    <span class="card-name txtRule-3dot">${char.locationName}</span>
+                    <span class="card-name txtRule-3dot">${formattedName}</span>
                 </div>
             `;
 
@@ -199,10 +227,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 result.sort((a, b) => b.index - a.index);
                 break;
             case 'name-asc':
-                result.sort((a, b) => a.locationName.localeCompare(b.locationName));
+                result.sort((a, b) => stripRichTags(a.locationName).localeCompare(stripRichTags(b.locationName)));
                 break;
             case 'name-desc':
-                result.sort((a, b) => b.locationName.localeCompare(a.locationName));
+                result.sort((a, b) => stripRichTags(b.locationName).localeCompare(stripRichTags(a.locationName)));
                 break;
             case 'season-asc':
                 result.sort((a, b) => a.seasonDebut - b.seasonDebut);

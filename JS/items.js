@@ -143,6 +143,30 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentSort = 'index-asc';
     let currentFilter = 'all';
 
+    // --- FORMATEO Y LIMPIEZA DE ETIQUETAS DE COLOR ---
+    function formatRichText(rawText) {
+        let safeText = String(rawText)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+        safeText = safeText.replace(
+            /\[color=([#a-zA-Z0-9(),.\s-]+)\](.*?)\[\/color\]/gi,
+            (_, color, content) => `<span style="color: ${color.trim()};">${content}</span>`
+        );
+
+        return safeText
+            .replace(/\[b\](.*?)\[\/b\]/gi, '<strong>$1</strong>')
+            .replace(/\[i\](.*?)\[\/i\]/gi, '<em>$1</em>');
+    }
+
+    function stripRichTags(rawText) {
+        return String(rawText)
+            .replace(/\[color=[^\]]+\](.*?)\[\/color\]/gi, '$1')
+            .replace(/\[\/?(b|i)\]/gi, '');
+    }
+
     // --- RENDERIZADO DE TARJETAS ---
     function renderItems(data) {
         if (!itemsGrid) return;
@@ -172,10 +196,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
+            const plainName = stripRichTags(char.itemName);
+            const formattedName = formatRichText(char.itemName);
+
             card.innerHTML = `
-                <img src="${imgSrc}" alt="${char.itemName}" class="card-img" onerror="this.src='../Media/Img/img.default.png'">
+                <img src="${imgSrc}" alt="${plainName}" class="card-img" onerror="this.src='../Media/Img/img.default.png'">
                 <div class="card-footer">
-                    <span class="card-name txtRule-3dot">${char.itemName}</span>
+                    <span class="card-name txtRule-3dot">${formattedName}</span>
                 </div>
             `;
 
@@ -201,10 +228,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 result.sort((a, b) => b.index - a.index);
                 break;
             case 'name-asc':
-                result.sort((a, b) => a.itemName.localeCompare(b.itemName));
+                result.sort((a, b) => stripRichTags(a.itemName).localeCompare(stripRichTags(b.itemName)));
                 break;
             case 'name-desc':
-                result.sort((a, b) => b.itemName.localeCompare(a.itemName));
+                result.sort((a, b) => stripRichTags(b.itemName).localeCompare(stripRichTags(a.itemName)));
                 break;
             case 'season-asc':
                 result.sort((a, b) => a.seasonDebut - b.seasonDebut);
