@@ -9,34 +9,20 @@
     <title>:3 Wiki - Temporadas</title>
 
     <!-- 🖌️ Stylesheets -->
-    <link rel="stylesheet" href="../CSS/style.css">
-    <link rel="stylesheet" href="../CSS/componentes.css">
-    <link rel="stylesheet" href="../CSS/seasons.css">
+    <link rel="stylesheet" href="../CSS/Core/style.css">
+    <link rel="stylesheet" href="../CSS/Core/components.css">
+    <link rel="stylesheet" href="../CSS/Seasons/seasons.css">
 
     <!-- 📑 Scripts -->
-    <script src="../JS/script.js" defer></script>
-    <script src="../JS/seasons.js" defer></script>
-    <script src="../JS/sfx.button.js" defer></script>
+    <script src="../JS/Core/script.js" defer></script>
+    <script src="../JS/Seasons/seasons.js" defer></script>
+    <script src="../JS/Core/audio-manager.js" defer></script>
 
 </head>
 <body>
 
-    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
-    <header class="main-header">
-        <div class="header-content">
-            <span class="header-title txtRule-3dot">:3 WIKI</span>
-            <span class="header-version">v0.1</span>
-        </div>
-        <nav class="header-nav">
-            <a href="seasons.html" class="nav-link active">TEMPORADAS</a>
-            <a href="characters.html" class="nav-link">PERSONAJES</a>
-            <a href="locations.html" class="nav-link">UBICACIONES</a>
-            <a href="items.html" class="nav-link">ARTÍCULOS</a>
-            <a href="../index.html" class="nav-icon-home">
-                <img src="../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-        </nav>
-    </header>
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
 
     <!-- SUBHEADER WRAPPER -->
     <div class="subheader-wrapper with-top">
@@ -67,7 +53,7 @@
         <main class="seasons-grid">
             
             <!-- TARJETA 1 -->
-            <a href="Temporadas/season1-episodeList.html" class="season-card btnVFX-outlineLight locked">
+            <a href="Temporadas/season1-episodeList.html" class="season-card btnVFX-outlineLight btnSFX-click locked">
                 <img src="../Media/Img/seasons/season1/img.banner1.png" alt="Temporada 1" class="season-card-bg">
                 <div class="season-card-footer">
                     <div class="season-title-row txtRule-3dot">TEMPORADA 1</div>
@@ -76,7 +62,7 @@
             </a>
 
             <!-- TARJETA 2 -->
-            <a href="Temporadas/season2-episodeList.html" class="season-card btnVFX-outlineLight">
+            <a href="Temporadas/season2-episodeList.html" class="season-card btnSFX-click btnVFX-outlineLight">
                 <img src="../Media/Img/seasons/season2/img.banner.png" alt="Temporada 2" class="season-card-bg">
                 <div class="season-card-footer">
                     <div class="season-title-row txtRule-3dot">TEMPORADA 2</div>
@@ -85,7 +71,7 @@
             </a>
 
             <!-- TARJETA 3 (BLOQUEADA DE EJEMPLO) -->
-            <a href="Temporadas/season3-episodeList.html" class="season-card btnVFX-outlineLight">
+            <a href="Temporadas/season3-episodeList.html" class="season-card btnSFX-click btnVFX-outlineLight">
                 <img src="../Media/Img/seasons/season3/img.banner.png" alt="Temporada 3" class="season-card-bg">
                 <div class="season-card-footer">
                     <div class="season-title-row txtRule-3dot">TEMPORADA 3</div>

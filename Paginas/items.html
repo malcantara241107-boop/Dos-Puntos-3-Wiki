@@ -9,33 +9,19 @@
     <title>:3 Wiki - Artículos</title>
 
     <!-- 🖌️ Stylesheets -->
-    <link rel="stylesheet" href="../CSS/style.css">
-    <link rel="stylesheet" href="../CSS/componentes.css">
-    <link rel="stylesheet" href="../CSS/cards.doc.css">
+    <link rel="stylesheet" href="../CSS/Core/style.css">
+    <link rel="stylesheet" href="../CSS/Core/components.css">
+    <link rel="stylesheet" href="../CSS/Docs/cards.doc.css">
 
     <!-- 📑 Scripts -->
-    <script src="../JS/script.js" defer></script>
-    <script src="../JS/items.js" defer></script>
-    <script src="../JS/sfx.button.js" defer></script>
+    <script src="../JS/Core/script.js" defer></script>
+    <script src="../JS/Docs/items.js" defer></script>
+    <script src="../JS/Core/audio-manager.js" defer></script>
 </head>
 <body>
 
-    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
-    <header class="main-header">
-        <div class="header-content">
-            <span class="header-title txtRule-3dot">:3 WIKI</span>
-            <span class="header-version">v0.1</span>
-        </div>
-        <nav class="header-nav">
-            <a href="seasons.html" class="nav-link">TEMPORADAS</a>
-            <a href="characters.html" class="nav-link">PERSONAJES</a>
-            <a href="locations.html" class="nav-link">UBICACIONES</a>
-            <a href="items.html" class="nav-link active">ARTÍCULOS</a>
-            <a href="../index.html" class="nav-icon-home">
-                <img src="../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-        </nav>
-    </header>
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
 
     <!-- Fondo transparente oscuro detrás de controles superiores -->
     <div class="header-overlay-bg">

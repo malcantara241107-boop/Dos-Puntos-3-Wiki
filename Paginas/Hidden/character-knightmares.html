@@ -9,34 +9,20 @@
     <title>Knightmares - :3 Wiki</title>
 
     <!-- 🖌️ Stylesheets -->
-    <link rel="stylesheet" href="../../CSS/style.css">
-    <link rel="stylesheet" href="../../CSS/componentes.css">
-    <link rel="stylesheet" href="../../CSS/character.doc.css">
+    <link rel="stylesheet" href="../../CSS/Core/style.css">
+    <link rel="stylesheet" href="../../CSS/Core/components.css">
+    <link rel="stylesheet" href="../../CSS/Docs/entry.doc.css">
 
     <!-- 📑 Scripts -->
-    <script src="../../JS/script.js" defer></script>
-    <script src="../../JS/sfx.button.js" defer></script>
-    <script src="../../JS/btnType-components.js" defer></script>
-    <script src="../../JS/character.doc.js" defer></script>
+    <script src="../../JS/Core/script.js" defer></script>
+    <script src="../../JS/Core/audio-manager.js" defer></script>
+    <script src="../../JS/Core/btnType-components.js" defer></script>
+    <script src="../../JS/Docs/character.doc.js" defer></script>
 </head>
 <body>
 
-    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
-    <header class="main-header">
-        <div class="header-content">
-            <span class="header-title txtRule-3dot">:3 WIKI</span>
-            <span class="header-version">v0.1</span>
-        </div>
-        <nav class="header-nav">
-            <a href="../seasons.html" class="nav-link">TEMPORADAS</a>
-            <a href="../characters.html" class="nav-link active">PERSONAJES</a>
-            <a href="../locations.html" class="nav-link">UBICACIONES</a>
-            <a href="../items.html" class="nav-link">ARTÍCULOS</a>
-            <a href="../../index.html" class="nav-icon-home">
-                <img src="../../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-        </nav>
-    </header>
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
 
     <!-- Fondo transparente oscuro detrás de controles superiores -->
     <div class="header-overlay-bg"></div>
@@ -101,7 +87,7 @@
                     <div class="card-with-text-container">
 
                         <div class="card-side-info">
-                            <div class="txt-field_noCursorText resizable">
+                            <div class="txt-field noCursorText resizable">
                                 <p class="txt-field-label"> 
                                 “Porque tenerle miedo a tus pesadillas? cuando puedes usarlas para acabar con ellas...”
                                 <br>
@@ -154,7 +140,7 @@
                                             <button class="btn-mc btnRule-square btnSFX-click combo-arrow-btn">
                                                 <span class="arrow-icon">&lt;</span>
                                             </button>
-                                            <div class="txt-field_noCursorText">
+                                            <div class="txt-field noCursorText">
                                                 <span class="txt-field-label">Penumbra Hounds</span>
                                             </div>
                                         </div>
@@ -240,27 +226,27 @@
                                 <div class="card-grid-cell-label">Puntos de Salud</div>
                                 <div class="card-grid-cell-value">
                                     <span data-version="alt0">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         15-40
                                     </span>
                                     <span data-version="alt1">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         10-30
                                     </span>
                                     <span data-version="alt2">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         20-60
                                     </span>
                                     <span data-version="alt3">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         10-30
                                     </span>
                                     <span data-version="alt4">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         20-80
                                     </span>
                                     <span data-version="alt5">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         100-400
                                     </span>
                                 </div>
@@ -268,27 +254,27 @@
                                 <div class="card-grid-cell-label">Puntos de Dureza</div>
                                 <div class="card-grid-cell-value">
                                     <span data-version="alt0">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         5-10 (-10:20% daño)
                                     </span>
                                     <span data-version="alt1">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         0-5 (-0:10% daño)
                                     </span>
                                     <span data-version="alt2">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         0
                                     </span>
                                     <span data-version="alt3">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         0
                                     </span>
                                     <span data-version="alt4">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         5-15 (-10:30% daño)
                                     </span>
                                     <span data-version="alt5">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         10-24 (-20:48% daño)
                                     </span>
                                 </div>

@@ -9,33 +9,20 @@
     <title>Episodio 3-01 - :3 Wiki</title>
 
     <!-- 🖌️ Stylesheets -->
-    <link rel="stylesheet" href="../../../CSS/style.css">
-    <link rel="stylesheet" href="../../../CSS/componentes.css">
-    <link rel="stylesheet" href="../../../CSS/episode-script.css">
+    <link rel="stylesheet" href="../../../CSS/Core/style.css">
+    <link rel="stylesheet" href="../../../CSS/Core/components.css">
+    <link rel="stylesheet" href="../../../CSS/Seasons/episode-script.css">
 
     <!-- 📑 Scripts -->
-    <script src="../../../JS/script.js" defer></script>
-    <script src="../../../JS/sfx.button.js" defer></script>
-    <script src="../../../JS/episode-script.js" defer></script>
+    <script src="../../../JS/Core/script.js" defer></script>
+    <script src="../../../JS/Core/audio-manager.js" defer></script>
+    <script src="../../../JS/Seasons/episode-script.js" defer></script>
+    <script src="../../../JS/Core/btnType-components.js" defer></script>
 </head>
 <body>
 
-    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
-    <header class="main-header">
-        <div class="header-content">
-            <span class="header-title txtRule-3dot">:3 WIKI</span>
-            <span class="header-version">v0.2</span>
-        </div>
-        <nav class="header-nav">
-            <a href="../../seasons.html" class="nav-link active">TEMPORADAS</a>
-            <a href="../../characters.html" class="nav-link">PERSONAJES</a>
-            <a href="../../locations.html" class="nav-link">UBICACIONES</a>
-            <a href="../../items.html" class="nav-link">ARTÍCULOS</a>
-            <a href="../../../index.html" class="nav-icon-home">
-                <img src="../../../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-        </nav>
-    </header>
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
 
     <!-- ENCABEZADO DEL EPISODIO (STICKY OVERLAY + BARRA DE LECTURA) -->
     <div class="script-header-overlay">
@@ -67,7 +54,7 @@
             <section class="page-subheader script-episode-header">
                 <img src="../../../Media/Img/icon.season.png" alt="Icono Guion" class="subheader-icon">
                 <div class="subheader-text">
-                    <h1 class="subheader-title txtRule-3dot">MISIONES Y TERMINALES!</h1>
+                    <h1 class="subheader-title txtRule-marquee">MISIONES Y TERMINALES!</h1>
                     <p class="subheader-count txtVFX-glow txtRule-3dot">EPISODIO 3-01</p>
                 </div>
             </section>

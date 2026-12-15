@@ -1,0 +1,257 @@
+/* ==========================================================================
+   BARRA DE COMBOBOXES Y GRID DE TARJETAS (cards.doc.css)
+   ========================================================================== */
+
+.comboBoxes-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Contenedor exterior que maneja el scroll horizontal */
+.cards-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 2px;
+    margin-bottom: 42px;
+    padding-bottom: 4px;
+    box-sizing: border-box;
+}
+
+/* Cuadrícula interna (5 columnas por defecto en escritorio) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 256px);
+    gap: 20px;
+    width: max-content;
+    margin: 0 auto;
+    padding: 4px 4px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   TARJETA INDIVIDUAL BASE (<a> o <button>)
+   ========================================================================== */
+.card {
+    width: 250px;
+    height: 250px;
+    background-color: #313233;
+    border: 2px solid #252626;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.card-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%;
+    background-color: rgba(38, 36, 35, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.card-name {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text);
+    color: var(--color-text-light);
+    text-align: center;
+    width: 100%;
+}
+
+/* ==========================================================================
+   ESTADOS DE TARJETA (status)
+   ========================================================================== */
+.card.status-hidden {
+    display: none !important;
+}
+
+.card.status-disabled {
+    cursor: not-allowed;
+}
+
+.card.status-disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 2;
+}
+
+.card.status-locked {
+    cursor: not-allowed;
+}
+
+.card.status-locked::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 2;
+}
+
+.card.status-locked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 256px;
+    height: 256px;
+    background-image: url('../../Media/Img/img.lock.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    z-index: 3;
+}
+
+/* ==========================================================================
+   TARJETA DE FOLDER EN GALERÍA
+   ========================================================================== */
+.card.card-folder {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.card.card-folder:hover,
+.card.card-folder:focus-visible {
+    outline: none;
+    transform: translateY(-2px);
+}
+
+.card-folder-icon {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.card.card-folder:hover .card-folder-icon {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.28));
+}
+
+.card-folder-name {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text, 14px);
+    color: var(--color-text-light, #ffffff);
+    text-align: center;
+    line-height: 1.3;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (SIEMPRE AL FINAL PARA RESPETAR LA CASCADA)
+   ========================================================================== */
+
+/* 4 columnas */
+@media screen and (max-width: 1400px) {
+    .cards-grid {
+        grid-template-columns: repeat(4, 256px);
+    }
+}
+
+/* 3 columnas */
+@media screen and (max-width: 1140px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 256px);
+    }
+}
+
+/* 2 columnas fijas en tablet (601px - 860px) */
+@media screen and (max-width: 860px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 256px);
+    }
+}
+
+/* 2 columnas fluidas adaptadas a pantalla móvil (<= 600px) */
+@media screen and (max-width: 600px) {
+    .comboBoxes-bar {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .cards-scroll-wrapper {
+        overflow-x: visible;
+    }
+
+    .cards-grid {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 4px 2px;
+    }
+
+    .card {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .card.status-locked::after {
+        width: 65%;
+        height: 65%;
+    }
+
+    .card-folder-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .card-folder-name {
+        font-size: 12px;
+    }
+
+    .card-footer {
+        height: 24%;
+        padding: 0 6px;
+    }
+
+    .card-name {
+        font-size: 12px;
+    }
+}

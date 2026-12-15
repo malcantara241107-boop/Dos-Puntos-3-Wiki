@@ -9,34 +9,20 @@
     <title>K.M. - :3 Wiki</title>
 
     <!-- 🖌️ Stylesheets -->
-    <link rel="stylesheet" href="../../CSS/style.css">
-    <link rel="stylesheet" href="../../CSS/componentes.css">
-    <link rel="stylesheet" href="../../CSS/character.doc.css">
+    <link rel="stylesheet" href="../../CSS/Core/style.css">
+    <link rel="stylesheet" href="../../CSS/Core/components.css">
+    <link rel="stylesheet" href="../../CSS/Docs/entry.doc.css">
 
     <!-- 📑 Scripts -->
-    <script src="../../JS/script.js" defer></script>
-    <script src="../../JS/sfx.button.js" defer></script>
-    <script src="../../JS/btnType-components.js" defer></script>
-    <script src="../../JS/character.doc.js" defer></script>
+    <script src="../../JS/Core/script.js" defer></script>
+    <script src="../../JS/Core/audio-manager.js" defer></script>
+    <script src="../../JS/Core/btnType-components.js" defer></script>
+    <script src="../../JS/Docs/character.doc.js" defer></script>
 </head>
 <body>
 
-    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
-    <header class="main-header">
-        <div class="header-content">
-            <span class="header-title txtRule-3dot">:3 WIKI</span>
-            <span class="header-version">v0.1</span>
-        </div>
-        <nav class="header-nav">
-            <a href="../seasons.html" class="nav-link">TEMPORADAS</a>
-            <a href="../characters.html" class="nav-link active">PERSONAJES</a>
-            <a href="../locations.html" class="nav-link">UBICACIONES</a>
-            <a href="../items.html" class="nav-link">ARTÍCULOS</a>
-            <a href="../../index.html" class="nav-icon-home">
-                <img src="../../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-        </nav>
-    </header>
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
 
     <!-- Fondo transparente oscuro detrás de controles superiores -->
     <div class="header-overlay-bg"></div>
@@ -222,11 +208,11 @@
                                 <div class="card-grid-cell-label">Puntos de Salud</div>
                                 <div class="card-grid-cell-value">
                                     <span data-version="alt0">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         0 (No corporeo)
                                     </span>
                                     <span data-version="alt1">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon"> 
                                         45
                                     </span>
                                 </div>
@@ -234,11 +220,11 @@
                                 <div class="card-grid-cell-label">Puntos de Dureza</div>
                                 <div class="card-grid-cell-value">
                                     <span data-version="alt0">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         0 (No corporeo)
                                     </span>
                                     <span data-version="alt1">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon"> 
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="heart icon"> 
                                         18 (-36% daño)
                                     </span>
                                 </div>
@@ -402,43 +388,43 @@
                             </p>
                             
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">DAÑO</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">20</span>
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">RANGO</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">5 bloques</span>
+                                        <span class="stat-value">5 bloques</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DELAY</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">4s</span>
+                                        <span class="stat-value">4s</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">EFECTOS</p>
+                            <h4 class="action-card-subtitle">EFECTOS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Lentitud I</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">10s</span>
+                                        <span class="stat-value">10s</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Nausea I</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">10s</span>
+                                        <span class="stat-value">10s</span>
                                     </div>
                                 </div>
                             </div>
@@ -453,7 +439,7 @@
                             <div class="action-card-info">
                                 <h3 class="action-card-title">NIGROMANCIA</h3>
                                 <div class="action-card-tags">
-                                    <span>Tipo: 
+                                    <span class="action-card-type">Tipo: 
                                         <span style="color: #00ffc8;">Alma</span>.
                                     </span>
                                     <span class="action-card-tag">Rango</span>
@@ -473,175 +459,172 @@
                             <p>Para realizar este ataque, necesita:</p>
                             <a href="wrecker-of-sinners.html" class="object">
                                 <img src="../../Media/Img/articulos/wrecker-of-sinners/img.wrecker-of-sinners.png" class="object-icon" alt="Wrecker of Sinners">
-                                <span class="object-title" style="color: #F6BDFD; font-weight: var(--weight-bold);">Wrecker of Sinners
-                                    <br>
-                                    <span style="color: #bababa; font-size: var(--size-text); font-weight: var(--weight-regular)">Espada</span>
+                                <span class="object-title">
+                                    <span class="object-title-name" style="color: #F6BDFD;">Wrecker of Sinners</span>
+                                    <span class="object-title-sub">Espada</span>
                                 </span>
                                 <span class="object-description"></span>
                             </a>
                             
-                            <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <!-- Estadísticas principales de la habilidad -->
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">ORBES</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">4</span>
+                                        <span class="stat-value">4</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DAÑO</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">20</span>
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">VELOCIDAD</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">1 metro/s</span>
+                                        <span class="stat-value">1 metro/s</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ENTIDADES</p>
-                            <p>1. Bachelor</p>
+                            <!-- Entidades invocadas -->
+                            <h4 class="action-card-subtitle">ENTIDADES</h4>
+
+                            <p class="action-card-substat-title">1. Bachelor</p>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">40%</span>
+                                        <span class="stat-value">40%</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">20</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">7</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">7</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">ARMA</span>
-                                    <div class="stat-box">
-                                        <span>Espada de Piedra 
-                                            <span style="color: var(--color-text-note)"> 
-                                                (Daño:
-                                                <span style="color: var(--color-text-lightRed);">+5</span>, Melee)
-                                            </span>
+                                    <div class="stat-box stat-box--wide">
+                                        <span class="stat-value">
+                                            Espada de Piedra 
+                                            <span class="stat-note">(Daño: <span class="stat-highlight-red">+5</span>, Melee)</span>
                                         </span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p>2. Arquero Errante</p>
+                            <p class="action-card-substat-title">2. Arquero Errante</p>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">40%</span>
+                                        <span class="stat-value">40%</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">20</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">7</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">7</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">ARMA</span>
-                                    <div class="stat-box">
-                                        <span>Arco
-                                            <br>
-                                            <span style="color: var(--color-text-note)"> 
-                                                (Daño:
-                                                <span style="color: var(--color-text-lightRed);">Variable</span>, Rango)
-                                            </span>
+                                    <div class="stat-box stat-box--wide">
+                                        <span class="stat-value">
+                                            Arco
+                                            <span class="stat-note">(Daño: <span class="stat-highlight-red">Variable</span>, Rango)</span>
                                         </span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p>3. Alma Conjuradora</p>
+                            <p class="action-card-substat-title">3. Alma Conjuradora</p>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">20%</span>
+                                        <span class="stat-value">20%</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">20</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">6</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">6</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">ARMA</span>
                                     <div class="stat-box">
-                                        <span>Ninguna
-                                        </span>
+                                        <span class="stat-value">Ninguna</span>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Radio de Conjuro</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">4 bloques</span>
+                                        <span class="stat-value">4 bloques</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Cadencia</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16s</span>
+                                        <span class="stat-value">16s</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Velocidad I</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">8s</span>
+                                        <span class="stat-value">8s</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Absorpción I</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16s</span>
+                                        <span class="stat-value">16s</span>
                                     </div>
                                 </div>
                             </div>
@@ -675,12 +658,12 @@
                             </p>
                             
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Reducción de Daño</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">20%</span>
+                                        <span class="stat-value">20%</span>
                                     </div>
                                 </div>
 
@@ -694,35 +677,35 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Capacidad de Materialización</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">70</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">70</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">Entidades Posibles</p>
+                            <h4 class="action-card-subtitle">Entidades Posibles</h4>
                             <p>1. Phantom Vex</p>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">50%</span>
+                                        <span class="stat-value">50%</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">20</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">0</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">0</span>
                                     </div>
                                 </div>
 
@@ -742,29 +725,29 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Velocidad</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Alta</span>
+                                        <span class="stat-value">Alta</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Vuela?</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Si</span>
+                                        <span class="stat-value">Si</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label" style="color: var(--color-text-lightRed);">Debilidad I</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Inf</span>
+                                        <span class="stat-value">Inf</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Trait</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.star-sparkles.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="trait icon">
-                                        <span class="txtRule-3dot">Flicker</span>
+                                        <img src="../../Media/Img/icon.star-sparkles.png" class="stat-box-icon" alt="trait icon">
+                                        <span class="stat-value">Flicker</span>
                                     </div>
                                 </div>
 
@@ -791,30 +774,30 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">20%</span>
+                                        <span class="stat-value">20%</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">40</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">40</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">0</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">0</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Velocidad</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Alta</span>
+                                        <span class="stat-value">Alta</span>
                                     </div>
                                 </div>
 
@@ -836,22 +819,22 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Vuela?</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">No</span>
+                                        <span class="stat-value">No</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label" style="color: var(--color-text-lightGreen);">Velocidad II</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Inf</span>
+                                        <span class="stat-value">Inf</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Trait</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.star-sparkles.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="trait icon">
-                                        <span class="txtRule-3dot">Fiery</span>
+                                        <img src="../../Media/Img/icon.star-sparkles.png" class="stat-box-icon" alt="trait icon">
+                                        <span class="stat-value">Fiery</span>
                                     </div>
                                 </div>
 
@@ -878,23 +861,23 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">20%</span>
+                                        <span class="stat-value">20%</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">2/8/20</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">2/8/20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">0</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">0</span>
                                     </div>
                                 </div>
 
@@ -915,14 +898,14 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Velocidad</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Normal</span>
+                                        <span class="stat-value">Normal</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Decay Time</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">6s</span>
+                                        <span class="stat-value">6s</span>
                                     </div>
                                 </div>
                             </div>
@@ -932,7 +915,7 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Spawn-Rate</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">10%</span>
+                                        <span class="stat-value">10%</span>
                                     </div>
                                 </div>
                             </div>
@@ -943,15 +926,15 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">20</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">20</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
                                         <span class="">15 <br> <span style="color: var(--color-text-enchanted);">(+ Protección I)</span></span>
                                     </div>
                                 </div>
@@ -959,7 +942,7 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Velocidad</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Muy Alta</span>
+                                        <span class="stat-value">Muy Alta</span>
                                     </div>
                                 </div>
 
@@ -982,14 +965,14 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">Resistencia al fuego</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Inf</span>
+                                        <span class="stat-value">Inf</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label" style="color: var(--color-text-lightGreen);">Velocidad II</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Inf</span>
+                                        <span class="stat-value">Inf</span>
                                     </div>
                                 </div>
 
@@ -1000,23 +983,23 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label">SALUD</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.heart.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="heart icon">
-                                        <span class="txtRule-3dot">4</span>
+                                        <img src="../../Media/Img/icon.heart.png" class="stat-box-icon" alt="heart icon">
+                                        <span class="stat-value">4</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">DEFENSA</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.armor.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="armor icon">
-                                        <span class="txtRule-3dot">0</span>
+                                        <img src="../../Media/Img/icon.armor.png" class="stat-box-icon" alt="armor icon">
+                                        <span class="stat-value">0</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Velocidad</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Alta</span>
+                                        <span class="stat-value">Alta</span>
                                     </div>
                                 </div>
                             </div>
@@ -1025,22 +1008,22 @@
                                 <div class="stat-displayer">
                                     <span class="stat-label" style="color: var(--color-text-lightGreen)">Velocidad IV</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Inf</span>
+                                        <span class="stat-value">Inf</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label" style="color: var(--color-text-lightGreen)">Resistencia IV</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">Inf</span>
+                                        <span class="stat-value">Inf</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Trait</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.star-sparkles.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="trait icon">
-                                        <span class="txtRule-3dot">Fiery</span>
+                                        <img src="../../Media/Img/icon.star-sparkles.png" class="stat-box-icon" alt="trait icon">
+                                        <span class="stat-value">Fiery</span>
                                     </div>
                                 </div>
                             </div>
@@ -1097,44 +1080,44 @@
                                 </a>
                             
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Rango</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">64 bloques</span>
+                                        <span class="stat-value">64 bloques</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Radio de Portal</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">&lt; 2 bloques</span>
+                                        <span class="stat-value">&lt; 2 bloques</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Portales Activos Max.</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">4</span>
+                                        <span class="stat-value">4</span>
                                     </div>
                                 </div>
 
                             </div>
 
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">EFECTOS</p>
+                            <h4 class="action-card-subtitle">EFECTOS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label" style="color: var(--color-text-lightGreen);">Invisibilidad I</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">1.5s</span>
+                                        <span class="stat-value">1.5s</span>
                                     </div>
                                 </div>
 
                                 <div class="stat-displayer">
                                     <span class="stat-label">Trait Otorgada</span>
                                     <div class="stat-box">
-                                        <img src="../../Media/Img/icon.star-sparkles.png" style="width: 24px; height: 24px; image-rendering: pixelated;" alt="trait icon">
+                                        <img src="../../Media/Img/icon.star-sparkles.png" class="stat-box-icon" alt="trait icon">
                                         <span class="">Darkbringer 
                                             <span style="color: var(--color-text-note)">[3s]</span>
                                         </span>
@@ -1176,23 +1159,23 @@
                             </p>
 
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Rango</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16 bloques</span>
+                                        <span class="stat-value">16 bloques</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">Sub-ataques de Fuego</p>
-                            <p>1. Dagas Igneas</p>
+                            <h4 class="action-card-subtitle">Sub-ataques de Fuego</h4>
+                            <p class="action-card-substat-title">1. Dagas Igneas</p>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Dagas en control Max.</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16 Dagas</span>
+                                        <span class="stat-value">16 Dagas</span>
                                     </div>
                                 </div>
 
@@ -1248,22 +1231,22 @@
                             </a>
 
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Rango</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16 bloques</span>
+                                        <span class="stat-value">16 bloques</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">Grietas</p>
+                            <h4 class="action-card-subtitle">Grietas</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Duración de Llamarada</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">3s</span>
+                                        <span class="stat-value">3s</span>
                                     </div>
                                 </div>
 
@@ -1303,12 +1286,12 @@
                             </p>
 
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Area</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16x16x16</span>
+                                        <span class="stat-value">16x16x16</span>
                                     </div>
                                 </div>
 
@@ -1355,12 +1338,12 @@
                             </p>
 
                             <!-- Contenedor para alinear los stat-displayers -->
-                            <p style="font-family: var(--font-subtitle); font-size: var(--size-note);">ESTADÍSTICAS</p>
+                            <h4 class="action-card-subtitle">ESTADÍSTICAS</h4>
                             <div class="stat-displayer-container">
                                 <div class="stat-displayer">
                                     <span class="stat-label">Area</span>
                                     <div class="stat-box">
-                                        <span class="txtRule-3dot">16x16x16</span>
+                                        <span class="stat-value">16x16x16</span>
                                     </div>
                                 </div>
 

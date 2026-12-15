@@ -9,34 +9,20 @@
     <title>Terminales - :3 Wiki</title>
 
     <!-- 🖌️ Stylesheets -->
-    <link rel="stylesheet" href="../../CSS/style.css">
-    <link rel="stylesheet" href="../../CSS/componentes.css">
-    <link rel="stylesheet" href="../../CSS/character.doc.css">
+    <link rel="stylesheet" href="../../CSS/Core/style.css">
+    <link rel="stylesheet" href="../../CSS/Core/components.css">
+    <link rel="stylesheet" href="../../CSS/Docs/entry.doc.css">
 
     <!-- 📑 Scripts -->
-    <script src="../../JS/script.js" defer></script>
-    <script src="../../JS/sfx.button.js" defer></script>
-    <script src="../../JS/btnType-components.js" defer></script>
-    <script src="../../JS/character.doc.js" defer></script>
+    <script src="../../JS/Core/script.js" defer></script>
+    <script src="../../JS/Core/audio-manager.js" defer></script>
+    <script src="../../JS/Core/btnType-components.js" defer></script>
+    <script src="../../JS/Docs/character.doc.js" defer></script>
 </head>
 <body>
 
-    <!-- HEADER GLOBAL CON NAVEGACIÓN -->
-    <header class="main-header">
-        <div class="header-content">
-            <span class="header-title txtRule-3dot">:3 WIKI</span>
-            <span class="header-version">v0.1</span>
-        </div>
-        <nav class="header-nav">
-            <a href="../seasons.html" class="nav-link">TEMPORADAS</a>
-            <a href="../characters.html" class="nav-link active">PERSONAJES</a>
-            <a href="../locations.html" class="nav-link">UBICACIONES</a>
-            <a href="../items.html" class="nav-link">ARTÍCULOS</a>
-            <a href="../../index.html" class="nav-icon-home">
-                <img src="../../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-        </nav>
-    </header>
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
 
     <!-- Fondo transparente oscuro detrás de controles superiores -->
     <div class="header-overlay-bg"></div>
@@ -150,7 +136,7 @@
                                             <button class="btn-mc btnRule-square btnSFX-click combo-arrow-btn">
                                                 <span class="arrow-icon">&lt;</span>
                                             </button>
-                                            <div class="txt-field_noCursorText">
+                                            <div class="txt-field noCursorText">
                                                 <span class="txt-field-label">Terminal 1</span>
                                             </div>
                                         </div>
@@ -259,7 +245,7 @@
                     </P>
 
                     <h2 class="apart1">Terminal 1: Misil</h2>
-                    <div class="txt-field_noCursorText resizable">
+                    <div class="txt-field noCursorText resizable">
                         <p class="txt-field-label"> 
                                 &lt;???&gt; <span style="color:aqua"> “Tras la nueva dirección, se ha decretado la eliminación de todos los 
                                 modelos de robots: Servants, War Maker y Test Subjects.” </span>
@@ -279,7 +265,7 @@
                     </div>
 
                     <h2 class="apart1">Terminal 2: Tanque</h2>
-                    <div class="txt-field_noCursorText resizable">
+                    <div class="txt-field noCursorText resizable">
                         <p class="txt-field-label"> 
                                 &lt;???&gt; <span style="color:lime"> “Informe de avanze #2. Hemos ido bastante bien, 9
                                 cazados los últimos 4 días y eso que ya son menos del 10%.” </span>
@@ -303,7 +289,7 @@
                     </div>
 
                     <h2 class="apart1">Terminal 3: Avión</h2>
-                    <div class="txt-field_noCursorText resizable">
+                    <div class="txt-field noCursorText resizable">
                         <p class="txt-field-label"> 
                             &lt;???&gt; <span style="color:orangered"> “Se ha desplegado a MoA exitosamente, estoy
                                 informandole en vivo sobre su desempeño, según lo que tenemos MoA ha agarrado al servant y lo
@@ -357,7 +343,7 @@
                     </div>
 
                     <h2 class="apart1">Terminal 4: Mina Abandonada</h2>
-                    <div class="txt-field_noCursorText resizable">
+                    <div class="txt-field noCursorText resizable">
                         <p class="txt-field-label"> 
                                 &lt;Maria Masters&gt; <span style="color:yellow"> “Holis! Soy Maria
                                 Masters, jefa de mecanica en Angelia Robots! Junto a mi Staff vamos a
@@ -439,7 +425,7 @@
                     </div>
 
                     <h2 class="apart1">Terminal 5: Oficina de Gabriel</h2>
-                    <div class="txt-field_noCursorText resizable">
+                    <div class="txt-field noCursorText resizable">
                         <p class="txt-field-label"> 
                                 &lt;???&gt; <span style="color:lime"> "Hola? Hola? Yey, registro uno! 
                                 Esto es raro? No es inapropiado grabar esto?” </span>

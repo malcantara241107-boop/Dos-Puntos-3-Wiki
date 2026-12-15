@@ -1,0 +1,715 @@
+/* ==========================================================================
+   PANEL CONTENEDOR SECCIONES (LEGACY Y BASE)
+   ========================================================================== */
+.section-selector {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #2b2b2b;
+    border: 2px solid #000000;
+    padding: 16px;
+    height: fit-content;
+    flex-shrink: 0;
+}
+
+.section-title-note {
+    font-size: var(--size-note);
+    color: var(--color-text-note);
+}
+
+.separator {
+    border: none;
+    border-top: 1px solid #4a4a4a;
+    width: 100%;
+}
+
+.section-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Elementos exclusivos de tarjetas ilustradas ocultos en Legacy */
+.section-card-bg,
+.section-card-desc {
+    display: none;
+}
+
+.section-card-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Bloque Especial / Eventos (Visible también en Legacy) */
+.special-section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   COLUMNA IZQUIERDA (CONTENEDOR DE PASE + SECCIONES)
+   ========================================================================== */
+.index-left-column {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.section-card-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   TARJETA DE EVENTO / PASE DE SECRETOS (Visible en Legacy y Nueva)
+   ========================================================================== */
+.pass-promo-card {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: 112px;
+    background-color: #142230;
+    border: 2px solid #000000;
+    text-decoration: none;
+    overflow: hidden;
+    padding: 10px 12px;
+}
+
+.pass-promo-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.pass-promo-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(56, 152, 216, 0.48) 0%,
+        rgba(20, 48, 76, 0.65) 100%
+    );
+    pointer-events: none;
+}
+
+.pass-promo-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pass-promo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.pass-promo-status {
+    color: #a6e22e;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+.pass-promo-timer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffffff;
+    font-family: var(--font-text);
+    font-size: var(--font-body);
+    text-shadow: 1px 1px 0 #000000;
+}
+
+.pass-promo-clock {
+    width: 14px;
+    height: 14px;
+    image-rendering: pixelated;
+}
+
+.pass-promo-middle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pass-promo-icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.pass-promo-titles {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.pass-promo-title {
+    font-family: var(--font-title);
+    font-weight: var(--weight-regular);
+    font-size: 18px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000000;
+}
+
+.pass-promo-phase {
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    color: #5bc0ff;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+.pass-promo-xp {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #d0d1d4;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+.pass-promo-lvl {
+    align-self: flex-end;
+    font-family: var(--font-text);
+    font-size: 11px;
+    color: #ffffff;
+    text-shadow: 1px 1px 0 #000000;
+    flex-shrink: 0;
+}
+
+.pass-promo-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #2b2b2b;
+    border: 2px solid #000000;
+    overflow: hidden;
+}
+
+.pass-promo-bar-fill {
+    height: 100%;
+    background-color: #70c937;
+    box-shadow: inset 0 2px 0 0 #95e85d;
+    transition: width 0.35s ease;
+}
+
+/* CHANGELOG CONTAINER */
+.changelog-scroll-container {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Fuerza a que todo se apile arriba */
+    gap: 15px;
+    padding-right: 5px;
+}
+
+.changelog-card {
+    flex: 0 0 auto; /* Equivalente a: flex-grow: 0; flex-shrink: 0; flex-basis: auto; */
+    height: auto;   /* Anula cualquier altura fija heredada */
+    max-height: 1000px;
+    background-color: #2b2b2b;
+    border: 2px solid #000000;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.update-header {
+    display: flex;
+    height: 50px;
+    gap: 12px;
+}
+
+.update-icon-wrapper {
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    image-rendering: pixelated;
+}
+
+.update-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.update-meta {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.update-title {
+    height: 70%;
+    display: flex;
+    align-items: flex-start;
+    font-family: var(--font-title);
+    font-size: var(--size-subtitle);
+}
+
+.update-version {
+    height: 30%;
+    display: flex;
+    align-items: flex-end;
+    font-family: var(--font-body);
+    font-size: var(--size-note);
+    color: var(--color-text-note);
+}
+
+.changelog-body {
+    display: grid;
+    grid-template-rows: auto auto; /* Las filas miden solo lo que ocupe su contenido */
+    align-content: start;          /* Apila las filas arriba sin repartir espacio sobrante */
+    min-height: 260px;
+    gap: 8px;                      /* Ajusta el espacio entre subtítulo y caja a tu gusto */
+}
+
+.changelog-subtitle {
+    align-self: center;
+    font-family: var(--font-subtitle);
+    font-size: var(--size-note-standard);
+}
+
+.empty-changelog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;                  /* Evita que se estire */
+    gap: 12px;
+}
+
+.empty-changelog-img {
+    max-height: 120px;
+    align-self: center;
+    object-fit: contain;
+}
+
+/* ------------------------- */
+
+.changelog-box {
+    height: auto;                  /* Se adapta al texto interno en lugar de estirarse */
+    max-height: 400px;             /* Opcional: pon un tope si quieres que active su propio scroll cuando haya mucho texto */
+    background-color: #1a1a1a;
+    border: 2px solid #000000;
+    padding: 8px 12px 12px 12px;
+    overflow-y: auto;
+    font-size: var(--size-text);
+
+    /* Ajustes para el contenedor y scroll vertical */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+/* Tarjetas individuales dentro del changelog-box */
+.changelog-item {
+    width: 100%;
+    height: fit-content;
+    background-color: #232323;
+    border: 1px solid #3a3a3a;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Estilos para títulos y listas dentro de las tarjetas */
+.changelog-item-title {
+    font-family: var(--font-subtitle);
+    font-size: var(--size-note-standard);
+    color: #ffffff;
+    margin: 0;
+}
+
+.changelog-item-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--color-text-note);
+    font-size: var(--size-text);
+}
+
+/* ==========================================================================
+   TEMA DESBLOQUEABLE: INTERFAZ NUEVA ([data-ui="new"])
+   ========================================================================== */
+/* --- 1. Tarjeta del Pase de Secretos --- */
+html[data-ui="new"] .pass-promo-card {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: 112px;
+    background-color: #142230;
+    border: 2px solid #000000;
+    text-decoration: none;
+    overflow: hidden;
+    padding: 10px 12px;
+}
+
+html[data-ui="new"] .pass-promo-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+html[data-ui="new"] .pass-promo-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(56, 152, 216, 0.48) 0%,
+        rgba(20, 48, 76, 0.65) 100%
+    );
+    pointer-events: none;
+}
+
+html[data-ui="new"] .pass-promo-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+html[data-ui="new"] .pass-promo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+html[data-ui="new"] .pass-promo-status {
+    color: #a6e22e;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+html[data-ui="new"] .pass-promo-timer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffffff;
+    font-family: var(--font-subtitle);
+    text-shadow: 1px 1px 0 #000000;
+}
+
+html[data-ui="new"] .pass-promo-clock {
+    width: 14px;
+    height: 14px;
+    image-rendering: pixelated;
+}
+
+html[data-ui="new"] .pass-promo-middle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+html[data-ui="new"] .pass-promo-icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+html[data-ui="new"] .pass-promo-titles {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+html[data-ui="new"] .pass-promo-title {
+    font-family: var(--font-title);
+    font-size: 18px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 #000000;
+}
+
+html[data-ui="new"] .pass-promo-phase {
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    color: #5bc0ff;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+html[data-ui="new"] .pass-promo-xp {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #d0d1d4;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+html[data-ui="new"] .pass-promo-lvl {
+    align-self: flex-end;
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    color: #ffffff;
+    text-shadow: 1px 1px 0 #000000;
+    flex-shrink: 0;
+}
+
+html[data-ui="new"] .pass-promo-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #2b2b2b;
+    border: 2px solid #000000;
+    overflow: hidden;
+}
+
+html[data-ui="new"] .pass-promo-bar-fill {
+    height: 100%;
+    background-color: #70c937;
+    box-shadow: inset 0 2px 0 0 #95e85d;
+    transition: width 0.35s ease;
+}
+
+/* --- 2. Selector de Secciones sin caja gris en UI Nueva --- */
+html[data-ui="new"] .section-selector {
+    width: 34%;
+    min-width: 310px;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    gap: 14px;
+}
+
+html[data-ui="new"] .section-title-note,
+html[data-ui="new"] .separator {
+    display: none;
+}
+
+/* Sube la tarjeta del Pase arriba de las secciones en UI Nueva */
+html[data-ui="new"] .special-section-block {
+    order: -1;
+    margin-top: 0;
+    gap: 0;
+}
+
+html[data-ui="new"] .section-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   V-SCROLL INTERNO EN TARJETAS DE SECCIÓN (ESCRITORIO - UI NUEVA)
+   ========================================================================== */
+@media (min-width: 769px) {
+    html[data-ui="new"] .section-selector {
+        max-height: calc(100vh - 210px); /* Mantiene la altura alineada con el panel de Changelog */
+    }
+
+    html[data-ui="new"] .special-section-block {
+        flex-shrink: 0; /* Evita que el banner del Pase se aplaste al activarse el scroll */
+    }
+
+    html[data-ui="new"] .section-buttons {
+        flex: 1;
+        min-height: 0; /* Obligatorio en flex column para que overflow-y funcione correctamente */
+        overflow-y: auto;
+        padding-right: 4px; /* Espacio para que la barra de scroll no tape el borde derecho */
+    }
+
+    html[data-ui="new"] .section-nav-card {
+        flex-shrink: 0; /* Garantiza que cada tarjeta conserve sus 76px de alto */
+    }
+}
+
+/* --- 3. Tarjetas Ilustradas de Sección --- */
+html[data-ui="new"] .section-nav-card {
+    position: relative;
+    height: 76px;
+    padding: 10px 14px;
+    background-color: #1f2021;
+    border: 2px solid #000000;
+    overflow: hidden;
+    gap: 12px;
+}
+
+html[data-ui="new"] .section-nav-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 1;
+    transition: background 0.2s ease;
+}
+
+html[data-ui="new"] .section-nav-card:hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    background-color: #1f2021;
+}
+
+html[data-ui="new"] .section-nav-card:hover::after {
+    background: rgba(0, 0, 0, 0.28);
+}
+
+html[data-ui="new"] .section-card-bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+html[data-ui="new"] .section-nav-card .btnRule-icon-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    margin-right: 0;
+}
+
+html[data-ui="new"] .section-nav-card .section-card-text {
+    position: relative;
+    z-index: 2;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+}
+
+html[data-ui="new"] .section-nav-card .btnElement-label {
+    font-family: var(--font-title);
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 2px 2px 0 #000000;
+}
+
+html[data-ui="new"] .section-card-desc {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #e0e0e0;
+    line-height: 1.2;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+/* ==========================================================================
+   ADAPTABILIDAD MÓVIL (INDEX)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .section-selector {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Opcional: en móvil puedes poner los 4 botones de sección en cuadrícula 2x2
+       para ahorrar espacio vertical, o dejarlo en 1 columna con flex-direction: column */
+    /* En Legacy: 2x2 para las 5 secciones, con la última ocupando todo el ancho */
+    .section-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .section-buttons .section-nav-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .changelog-scroll-container {
+        width: 100%;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+
+    .changelog-card {
+        padding: 12px;
+        max-height: none;
+    }
+
+    .update-header {
+        height: auto;
+        min-height: 44px;
+        align-items: center;
+    }
+
+    .update-title {
+        height: auto;
+        font-size: clamp(16px, 4.5vw, var(--size-subtitle));
+        white-space: normal;
+    }
+
+    .update-version {
+        height: auto;
+    }
+
+    .changelog-box {
+        max-height: 360px;
+        padding: 8px;
+    }
+
+    .changelog-item {
+        padding: 8px 10px;
+    }
+
+    .changelog-item-list {
+        padding-left: 16px;
+        font-size: 15px;
+        line-height: 1.4;
+        word-break: break-word;
+    }
+
+    /* ==========================================================================
+   ADAPTABILIDAD MÓVIL PARA INTERFAZ NUEVA
+   Orden: 1. Banner Pase -> 2. Changelog -> 3. Tarjetas de Sección
+   ========================================================================== */
+
+    /* En Nueva: desdobla .section-selector para ordenar Pase -> Changelog -> Secciones */
+    html[data-ui="new"] .section-selector {
+        display: contents;
+    }
+
+    html[data-ui="new"] .special-section-block {
+        order: 1;
+        width: 100%;
+    }
+
+    html[data-ui="new"] .changelog-scroll-container {
+        order: 2;
+    }
+
+    html[data-ui="new"] .section-buttons {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+}
+
+/* En teléfonos muy estrechos (< 400px), los botones de sección vuelven a 1 columna */
+@media (max-width: 400px) {
+    .section-buttons {
+        grid-template-columns: 1fr;
+    }
+}

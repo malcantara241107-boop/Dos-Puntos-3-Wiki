@@ -1,0 +1,325 @@
+/* ==========================================================================
+   VISOR MODAL DE GALERÍA (gallery.css)
+   ========================================================================== */
+
+.gallery-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000; /* Por encima del header y del menú lateral */
+    background-color: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.gallery-modal-overlay.hidden {
+    display: none !important;
+}
+
+/* Caja principal del modal (Escritorio: 2 columnas lado a lado) */
+.gallery-modal-box {
+    width: 100%;
+    max-width: 1120px;
+    height: min(640px, 86vh);
+    background-color: #48494A;
+    border: 3px solid #1D1D1D;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+    display: grid;
+    grid-template-columns: 54% minmax(0, 1fr); /* 1fr absorbe los 24px del gap */
+    padding: 22px 26px;
+    gap: 24px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   COLUMNA IZQUIERDA: CONTROLES Y MARCO DE IMAGEN
+   -------------------------------------------------------------------------- */
+.modal-viewer-column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    gap: 12px;
+}
+
+.modal-viewer-toolbar {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-toolbar-folder,
+.modal-toolbar-drawing {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    box-sizing: border-box;
+}
+
+.modal-toolbar-folder.hidden,
+.modal-toolbar-drawing.hidden {
+    display: none !important;
+}
+
+.modal-icon-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.modal-icon-btn:hover:not(:disabled) {
+    transform: scale(1.15);
+}
+
+.modal-icon-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.modal-icon-btn img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.modal-center-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.modal-counter {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-subtitle, 18px);
+    color: #ffffff;
+}
+
+.modal-zoom-label {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-note-standard, 12px);
+    color: #e0e0e0;
+}
+
+/* Marco oscuro de la imagen con soporte de Zoom y Arrastre */
+.modal-canvas-frame {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background-color: #262423;
+    border: 2px solid #1D1D1D;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: zoom-in;
+    touch-action: none;
+    user-select: none;
+}
+
+.modal-canvas-frame.is-zoomed {
+    cursor: grab;
+}
+
+.modal-canvas-frame.is-dragging {
+    cursor: grabbing;
+}
+
+.modal-canvas-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+}
+
+.modal-canvas-frame.is-dragging .modal-canvas-img {
+    transition: none;
+}
+
+/* --------------------------------------------------------------------------
+   COLUMNA DERECHA: INFORMACIÓN, CABECERA CON BOTÓN X Y DESCRIPCIÓN
+   -------------------------------------------------------------------------- */
+.modal-info-column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Contenedor superior: Izquierda (Folder/Título + Fecha) | Derecha (Botón X) */
+.modal-info-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 14px;
+    padding-right: 4px; /* Compensa el borde/sombra exterior de .btn-mc */
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.modal-meta-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.modal-top-label {
+    font-family: var(--font-title), monospace, sans-serif;
+    font-size: var(--size-text, 14px);
+    font-weight: var(--weight-regular);
+    color: #ffffff;
+    text-transform: uppercase;
+    word-break: break-word;
+}
+
+.modal-top-label span {
+    color: #b5b5b5;
+}
+
+.modal-date-label {
+    font-family: var(--font-subtitle), monospace, sans-serif;
+    font-size: var(--size-note-standard, 12px);
+    color: #d0d1d4;
+}
+
+.modal-close-box {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 4px; /* Compensa el grosor del borde/sombra exterior de .btn-mc */
+}
+
+.modal-close-btn .close-icon {
+    font-family: var(--font-body), monospace, sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: inherit;
+    display: inline-block;
+}
+
+.modal-art-title {
+    font-family: var(--font-body), monospace, sans-serif;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: normal;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.modal-art-authors {
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-note-standard, 13px);
+    color: #d0d1d4;
+    margin: 0 0 18px 0;
+    flex-shrink: 0;
+}
+
+.modal-art-description {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    font-family: 'MinecraftRegular', monospace, sans-serif;
+    font-size: var(--size-text, 14px);
+    color: #f0f0f0;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD MÓVIL (<= 768px)
+   Reordena visualmente con display: contents para poner:
+   1. Cabecera (Folder/Título + Fecha + Botón X) arriba del todo
+   2. Controles + Imagen en medio
+   3. Título, Autores y Descripción debajo
+   ========================================================================== */
+@media (max-width: 768px) {
+    .gallery-modal-overlay {
+        padding: 12px;
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .gallery-modal-box {
+        margin: auto 0; /* Centra si cabe, y si es más alto que 100dvh permite scrollear completo */
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 14px 16px 20px 16px;
+        gap: 14px;
+    }
+
+    .modal-info-column {
+        display: contents;
+    }
+
+    .modal-info-header {
+        order: 1;
+        margin-bottom: 0;
+        padding-right: 4px;
+    }
+
+    .modal-viewer-column {
+        order: 2;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    .modal-toolbar-folder,
+    .modal-toolbar-drawing {
+        padding: 0 8px;
+    }
+
+    .modal-canvas-frame {
+        flex: none;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+    }
+
+    .modal-art-title {
+        order: 3;
+        margin-bottom: 0;
+    }
+
+    .modal-art-authors {
+        order: 4;
+        margin-bottom: 4px;
+    }
+
+    .modal-art-description {
+        order: 5;
+        flex: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+}

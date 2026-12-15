@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../Media/Img/icon.web.webp" sizes="32x32">
+    <title>:3 Wiki - Configuración</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../CSS/Core/style.css">
+    <link rel="stylesheet" href="../CSS/Core/components.css">
+    <link rel="stylesheet" href="../CSS/Home/settings.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../JS/Core/script.js" defer></script>
+    <script src="../JS/Home/settings.js" defer></script>
+    <script src="../JS/Core/audio-manager.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
+
+    <!-- SUBHEADER WRAPPER -->
+    <div class="subheader-wrapper with-top">
+
+        <!-- BOTÓN DE RETORNO COMPACTO -->
+        <a href="../index.html" class="btn-mc btnVFX-1 btnRule-compact btnType-classic btnSFX-click">
+            <div class="btnRule-icon-wrapper">
+                <img src="../Media/Img/icon.arrow-return(black).png" alt="Volver" class="btnElement-iconS">
+            </div>
+            <span class="btnElement-label txtRule-3dot">Inicio</span>
+        </a>
+
+        <!-- SUB-HEADER CON ICONO Y METADATOS -->
+        <section class="page-subheader">
+            <img src="../Media/Img/icon.setting.png" alt="Icono Configuración" class="subheader-icon">
+            <div class="subheader-text">
+                <h1 class="subheader-title txtRule-3dot">CONFIGURACIÓN</h1>
+                <p class="subheader-description txtVFX-glow txtRule-3dot">AJUSTA A TU PREFERENCIA.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- APP WRAPPER -->
+    <div class="app-wrapper no-top">
+
+        <!-- SELECTOR MÓVIL DE SECCIONES (< 768px) -->
+        <nav class="settings-mobile-nav" aria-label="Navegación de secciones de configuración">
+            <button type="button" id="btnPrevSection" class="settings-arrow-btn btnSFX-click" aria-label="Sección anterior">
+                <img src="../Media/Img/icon.arrow(left).png" alt="Anterior" class="settings-arrow-icon">
+            </button>
+            <span id="mobileSectionTitle" class="settings-mobile-title txtRule-3dot">VISUAL</span>
+            <button type="button" id="btnNextSection" class="settings-arrow-btn btnSFX-click" aria-label="Siguiente sección">
+                <img src="../Media/Img/icon.arrow(right).png" alt="Siguiente" class="settings-arrow-icon">
+            </button>
+        </nav>
+
+        <!-- LAYOUT PRINCIPAL DE DOS COLUMNAS -->
+        <main class="main-layout settings-layout">
+
+            <!-- PANEL IZQUIERDO: MENÚ DE SECCIONES (Escritorio) -->
+            <aside class="settings-sidebar">
+                <div class="settings-sidebar-header">
+                    <span class="settings-sidebar-note txtRule-3dot">Secciones</span>
+                </div>
+                <nav class="settings-sidebar-nav" id="settingsSidebarNav">
+                    <button type="button"
+                            class="btn-transparent btnVFX-1 btnSFX-click settings-nav-btn active"
+                            data-section="visual"
+                            data-label="VISUAL">
+                        <div class="btnRule-icon-wrapper">
+                            <img src="../Media/Img/icon.brush.png" alt="Visual" class="btnElement-iconXL">
+                        </div>
+                        <span class="btnElement-label txtRule-3dot">Visual</span>
+                    </button>
+
+                    <button type="button"
+                            class="btn-transparent btnVFX-1 btnSFX-click settings-nav-btn"
+                            data-section="audio"
+                            data-label="AUDIO">
+                        <div class="btnRule-icon-wrapper">
+                            <img src="../Media/Img/icon.audio.png" alt="Audio" class="btnElement-iconXL" onerror="this.src='../Media/Img/icon.setting.png'">
+                        </div>
+                        <span class="btnElement-label txtRule-3dot">Audio</span>
+                    </button>
+
+                    <!-- Futuras secciones (ej. Audio, General) solo requieren añadir otro botón aquí
+                         y su <section class="settings-panel" data-section="..."> a la derecha -->
+                </nav>
+            </aside>
+
+            <!-- PANEL DERECHO: CONTENIDO DE LA SECCIÓN ACTIVA -->
+            <section class="settings-content">
+
+                <!-- SECCIÓN 1: VISUAL -->
+                <article class="settings-panel active" data-section="visual">
+                    <header class="settings-panel-header">
+                        <div class="settings-panel-icon-wrapper">
+                            <img src="../Media/Img/icon.brush.png" alt="Visual" class="settings-panel-icon">
+                        </div>
+                        <div class="settings-panel-meta">
+                            <h2 class="settings-panel-title txtRule-3dot">VISUAL</h2>
+                            <p class="settings-panel-desc txtRule-3dot">Configuraciones visuales comunes</p>
+                        </div>
+                    </header>
+
+                    <div class="settings-panel-body">
+                        <div class="setting-option">
+                            <div class="setting-option-info">
+                                <h3 class="setting-option-title">Estilo de Interfaz</h3>
+                                <p class="setting-option-desc">Cambia algunos aspectos visuales de la interfaz.</p>
+                            </div>
+
+                            <div class="setting-option-controls">
+                                <button type="button"
+                                        id="btnUiLegacy"
+                                        class="btn-mc btnVFX-1 btnSFX-click setting-choice-btn active"
+                                        data-ui-choice="legacy">
+                                    <span class="choice-label">Legacy</span>
+                                </button>
+
+                                <button type="button"
+                                        id="btnUiNew"
+                                        class="btn-mc btnVFX-1 btnSFX-click setting-choice-btn"
+                                        data-ui-choice="new">
+                                    <span class="choice-label">Nueva</span>
+                                    <img src="../Media/Img/icon.lock.png"
+                                         alt="Bloqueado"
+                                         class="choice-lock-icon"
+                                         id="newUiLockIcon">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECCIÓN 2: AUDIO -->
+                <article class="settings-panel" data-section="audio">
+                    <header class="settings-panel-header">
+                        <div class="settings-panel-icon-wrapper">
+                            <img src="../Media/Img/icon.audio.png" alt="Audio" class="settings-panel-icon" onerror="this.src='../Media/Img/icon.setting.png'">
+                        </div>
+                        <div class="settings-panel-meta">
+                            <h2 class="settings-panel-title txtRule-3dot">AUDIO</h2>
+                            <p class="settings-panel-desc txtRule-3dot">Ajusta el volumen de la música y los efectos de sonido</p>
+                        </div>
+                    </header>
+
+                    <div class="settings-panel-body audio-settings-body">
+
+                        <!-- 1. GENERAL -->
+                        <div class="audio-slider-row" data-audio-channel="master">
+                            <div class="audio-slider-header">
+                                <div class="audio-slider-info">
+                                    <h3 class="setting-option-title">General</h3>
+                                    <p class="setting-option-desc">Volumen general de la wiki</p>
+                                </div>
+                                <span class="audio-slider-value" id="valAudioMaster">100%</span>
+                            </div>
+                            <div class="mc-slider-wrapper">
+                                <input type="range"
+                                       id="sliderAudioMaster"
+                                       class="mc-slider-input"
+                                       min="0"
+                                       max="100"
+                                       value="100"
+                                       aria-label="Volumen General">
+                            </div>
+                        </div>
+
+                        <!-- 2. MÚSICA -->
+                        <div class="audio-slider-row" data-audio-channel="music">
+                            <div class="audio-slider-header">
+                                <div class="audio-slider-info">
+                                    <h3 class="setting-option-title">Música</h3>
+                                    <p class="setting-option-desc">Música de fondo y soundtracks</p>
+                                </div>
+                                <span class="audio-slider-value" id="valAudioMusic">100%</span>
+                            </div>
+                            <div class="mc-slider-wrapper">
+                                <input type="range"
+                                       id="sliderAudioMusic"
+                                       class="mc-slider-input"
+                                       min="0"
+                                       max="100"
+                                       value="100"
+                                       aria-label="Volumen de Música">
+                            </div>
+                        </div>
+
+                        <!-- 3. SONIDO -->
+                        <div class="audio-slider-row" data-audio-channel="sfx">
+                            <div class="audio-slider-header">
+                                <div class="audio-slider-info">
+                                    <h3 class="setting-option-title">Sonido</h3>
+                                    <p class="setting-option-desc">Ajusta el volumen de los efectos de sonido</p>
+                                </div>
+                                <span class="audio-slider-value" id="valAudioSfx">100%</span>
+                            </div>
+                            <div class="mc-slider-wrapper">
+                                <input type="range"
+                                       id="sliderAudioSfx"
+                                       class="mc-slider-input"
+                                       min="0"
+                                       max="100"
+                                       value="100"
+                                       aria-label="Volumen de Sonido">
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

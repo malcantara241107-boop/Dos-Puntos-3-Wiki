@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../Media/Img/icon.web.webp" sizes="32x32">
+    <title>:3 Wiki - Galería</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../CSS/Core/style.css">
+    <link rel="stylesheet" href="../CSS/Core/components.css">
+    <link rel="stylesheet" href="../CSS/Docs/cards.doc.css">
+    <link rel="stylesheet" href="../CSS/Gallery/gallery.css">
+
+    <!-- Scripts -->
+    <script src="../JS/Core/script.js" defer></script>
+    <script src="../JS/Gallery/gallery-data.js" defer></script>
+    <script src="../JS/Gallery/gallery.js" defer></script>
+    <script src="../JS/Core/audio-manager.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
+
+    <!-- Fondo transparente oscuro detrás de controles superiores -->
+    <div class="header-overlay-bg">
+        <div class="subheader-wrapper with-top">
+            <!-- Botón Salir -->
+            <a class="btn-mc btnRule-compact btnVFX-1 btnSFX-click" href="../index.html" id="btnBack">
+                <div class="btnRule-icon-wrapper">
+                    <img src="../Media/Img/icon.arrow-return(black).png" alt="Icono" class="btnElement-iconS">
+                </div>
+                <span class="txtRule-3dot">Salir</span>
+            </a>
+
+            <!-- Sub-encabezado de Página -->
+            <section class="page-subheader">
+                <img src="../Media/Img/icon.gallery.png" alt="Icono Galería" class="subheader-icon">
+                <div class="subheader-text">
+                    <h1 class="subheader-title txtRule-3dot">GALERIA</h1>
+                    <p class="subheader-description txtVFX-glow txtRule-3dot">DIBUJOS HECHOS POR NOSOTROS RELACIONADOS CON LA HISTORIA.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- APP WRAPPER -->
+    <div class="app-wrapper top-s">
+
+        <!-- CONTENEDOR DE FILTROS Y ORDENAMIENTO -->
+        <div class="comboBoxes-bar">
+            <!-- COMBOBOX 1: ORDENAMIENTO -->
+            <div class="combobox-container">
+                <label class="combobox-label">Ordenar por:</label>
+                <div class="combobox-field-group">
+                    <button type="button" class="btn-mc btnSFX-click btnRule-square combo-arrow-btn">
+                        <span class="arrow-icon">&lt;</span>
+                    </button>
+                    <div class="txt-field">
+                        <span class="txt-field-label txtRule-3dot">Primero al Último</span>
+                    </div>
+                </div>
+
+                <div class="combobox-dropdown hidden">
+                    <div class="combobox-option btnSFX-click" data-sort="date-asc">Primero al Último</div>
+                    <div class="combobox-option btnSFX-click" data-sort="date-desc">Último al Primero</div>
+                    <div class="combobox-option btnSFX-click" data-sort="title-asc">Nombre (A-Z)</div>
+                    <div class="combobox-option btnSFX-click" data-sort="title-desc">Nombre (Z-A)</div>
+                </div>
+            </div>
+
+            <!-- COMBOBOX 2: FILTRO POR CREADOR -->
+            <div class="combobox-container">
+                <label class="combobox-label">Filtrar por creador:</label>
+                <div class="combobox-field-group">
+                    <button type="button" class="btn-mc btnSFX-click btnRule-square combo-arrow-btn">
+                        <span class="arrow-icon">&lt;</span>
+                    </button>
+                    <div class="txt-field">
+                        <span class="txt-field-label">Todos</span>
+                    </div>
+                </div>
+
+                <div class="combobox-dropdown hidden" id="galleryCreatorOptions">
+                    <div class="combobox-option btnSFX-click" data-filter="all">Todos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRID DE FOLDERS Y DIBUJOS -->
+        <div class="cards-scroll-wrapper">
+            <main class="cards-grid" id="galleryGrid">
+                <!-- Inyección dinámica mediante gallery.js -->
+            </main>
+        </div>
+
+    </div>
+
+    <!-- MODAL UNIFICADO DE VISOR (DIBUJOS Y FOLDERS) -->
+    <div class="gallery-modal-overlay hidden" id="galleryModalOverlay" aria-hidden="true">
+        <div class="gallery-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalArtTitle">
+
+            <!-- Columna Izquierda: Controles + Lienzo con Zoom -->
+            <div class="modal-viewer-column">
+
+                <!-- Barra de controles superiores -->
+                <div class="modal-viewer-toolbar">
+                    <!-- Modo Folder: Flechas + contador + zoom -->
+                    <div class="modal-toolbar-folder" id="toolbarFolderMode">
+                        <button type="button" class="modal-icon-btn btnSFX-click" id="modalPrevBtn" title="Dibujo anterior">
+                            <img src="../Media/Img/icon.arrow(left).png" alt="Anterior">
+                        </button>
+
+                        <div class="modal-center-status">
+                            <span class="modal-counter" id="modalSlideCounter">1/4</span>
+                            <span class="modal-zoom-label" id="modalFolderZoomText">Zoom: 100%</span>
+                        </div>
+
+                        <button type="button" class="modal-icon-btn btnSFX-click" id="modalNextBtn" title="Siguiente dibujo">
+                            <img src="../Media/Img/icon.arrow(right).png" alt="Siguiente">
+                        </button>
+                    </div>
+
+                    <!-- Modo Dibujo: Botones - / Zoom: 100% / + -->
+                    <div class="modal-toolbar-drawing hidden" id="toolbarDrawingMode">
+                        <button type="button" class="modal-icon-btn btnSFX-click" id="modalZoomOutBtn" title="Alejar">
+                            <img src="../Media/Img/icon.minus(white).png" alt="Alejar">
+                        </button>
+
+                        <span class="modal-zoom-label" id="modalDrawingZoomText">Zoom: 100%</span>
+
+                        <button type="button" class="modal-icon-btn btnSFX-click" id="modalZoomInBtn" title="Acercar">
+                            <img src="../Media/Img/icon.plus(white).png" alt="Acercar">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Marco de visualización con Zoom y Arrastre -->
+                <div class="modal-canvas-frame" id="modalCanvasFrame" title="Doble clic o rueda del ratón para hacer zoom">
+                    <img src="../Media/Img/img.default.png" alt="Vista previa" class="modal-canvas-img" id="modalCanvasImg" draggable="false">
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Barra lateral de información -->
+            <aside class="modal-info-column">
+                <!-- Contenedor superior dividido: Izquierda (Folder/Título + Fecha) | Derecha (Botón Cerrar X) -->
+                <div class="modal-info-header">
+                    <div class="modal-meta-box">
+                        <div class="modal-top-label" id="modalTopLabel">FOLDER: <span>FOLDER 1</span></div>
+                        <time class="modal-date-label" id="modalDateLabel">14/12/2026</time>
+                    </div>
+
+                    <div class="modal-close-box">
+                        <button type="button" class="btn-mc btnSFX-click btnRule-square modal-close-btn" id="modalCloseBtn" aria-label="Cerrar visor" title="Cerrar (Esc)">
+                            <span class="close-icon">x</span>
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="modal-art-title" id="modalArtTitle">Dibujo 1</h2>
+                <p class="modal-art-authors" id="modalArtAuthors">Autores: TheBlueHatUser.</p>
+
+                <div class="modal-art-description" id="modalArtDescription">
+                    <!-- Descripción del dibujo -->
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+</body>
+</html>

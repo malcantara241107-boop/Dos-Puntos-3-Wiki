@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Estilo de Pestaña -->
+    <link rel="icon" type="image/webp" href="../Media/Img/icon.snowflake.png" sizes="32x32">
+    <title>Nostalgia Invernal (Pase I) - :3 Wiki</title>
+
+    <!-- 🖌️ Stylesheets -->
+    <link rel="stylesheet" href="../CSS/Core/style.css">
+    <link rel="stylesheet" href="../CSS/Core/components.css">
+    <link rel="stylesheet" href="../CSS/Secrets/seasonpass.css">
+
+    <!-- 📑 Scripts -->
+    <script src="../JS/Secrets/seasonpass1.js" defer></script>
+    <script src="../JS/Secrets/seasonpasses-registry.js" defer></script>
+    <script src="../JS/Core/script.js" defer></script>
+    <script src="../JS/Secrets/seasonpass-engine.js" defer></script>
+    <script src="../JS/Core/audio-manager.js" defer></script>
+
+</head>
+<body data-pass-id="seasonpass1" data-soundtrack="seasonpass1">
+
+    <!-- HEADER GLOBAL (Inyectado dinámicamente por script.js) -->
+    <header class="main-header"></header>
+
+    <!-- BANNER FIJO DEL PASE (STICKY) -->
+    <section class="pass-sticky-banner" id="passBanner">
+        <div class="pass-banner-bg"></div>
+        <div class="pass-banner-gradient"></div>
+
+        <div class="pass-banner-content">
+            <!-- Fila Superior: Botón Salir (Móvil), Título/Icono y Temporizador -->
+            <div class="pass-banner-top">
+                <a href="../index.html" class="btn-mc btnVFX-1 btnRule-compact btnSFX-click pass-mobile-exit">
+                    <div class="btnRule-icon-wrapper">
+                        <img src="../Media/Img/icon.arrow-return(black).png" alt="Volver" class="btnElement-iconS">
+                    </div>
+                    <span class="btnElement-label txtRule-3dot">Inicio</span>
+                </a>
+
+                <div class="pass-identity">
+                    <div class="pass-icon-wrapper">
+                        <img src="../Media/Img/icon.snowflake.png" alt="Icono Pase" id="passSeasonIcon" class="pass-icon">
+                    </div>
+                    <div class="pass-titles">
+                        <h1 class="pass-title txtRule-3dot" id="passSeasonTitle">NOSTALGIA INVERNAL</h1>
+                        <span class="pass-subtitle txtVFX-glow txtRule-3dot" id="passSeasonSubtitle">PASE I</span>
+                    </div>
+                </div>
+
+                <div class="pass-timer-box">
+                    <span class="pass-timer-label" id="passTimerLabel">Evento Activo por:</span>
+                    <div class="pass-timer-value">
+                        <span id="passCountdownText">--d --h</span>
+                        <img src="../Media/Img/icon.clock-white.png" alt="Reloj" class="pass-clock-icon" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila Inferior: Carril Horizontal de Nodos -->
+            <div class="pass-track-viewport" id="passTrackViewport">
+                <div class="pass-track" id="passTrack">
+                    <!-- Nodos y barras inyectados dinámicamente por seasonpass-engine.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENEDOR DE DETALLES DEL NODO SELECCIONADO -->
+    <div class="app-wrapper pass-details-wrapper">
+        <main class="main-layout pass-details-layout">
+
+            <!-- PANEL IZQUIERDO: MISIONES DEL NODO -->
+            <section class="mc-panel pass-missions-panel">
+                <header class="pass-node-header">
+                    <h2 class="pass-node-title" id="detailNodeLevel">NIVEL 1</h2>
+                    <span class="pass-node-xp txtVFX-glow" id="detailNodeXP">XP: 0/1</span>
+                </header>
+
+                <div class="pass-missions-subheader">
+                    <span class="pass-missions-label">MISIONES</span>
+                    <span class="pass-missions-counter" id="detailMissionsCount">0/1</span>
+                </div>
+
+                <div class="pass-missions-list" id="detailMissionsList">
+                    <!-- Tarjetas de misión generadas dinámicamente -->
+                </div>
+            </section>
+
+            <!-- PANEL DERECHO: RECOMPENSA DEL NODO -->
+            <section class="mc-panel pass-reward-panel">
+                <h2 class="pass-reward-heading txtRule-3dot" id="detailRewardHeading">RECOMPENSA DEL NODO 1</h2>
+                <div class="diamond-line full"></div>
+
+                <div class="pass-reward-body">
+                    <div class="pass-reward-preview-box">
+                        <img src="../Media/Img/img.default.png" alt="Preview Recompensa" id="detailRewardImg" class="pass-reward-img">
+                    </div>
+
+                    <div class="pass-reward-meta">
+                        <span class="pass-reward-type" id="detailRewardType">TIPO</span>
+                        <div class="pass-reward-name" id="detailRewardName">Nombre de la recompensa</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
