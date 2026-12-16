@@ -187,39 +187,46 @@ const SECRET_CODES = {
         }
     },
     /* --- CÓDIGOS DEL PASE DE SECRETOS --- */
-    "INVIERNO": {
+    "PISTON-TECHNICIAN": {
         type: "success",
         sound: "SFX/sounds.random.orb.ogg",
         messages: [
-            "El mecanismo congelado cede con un eco profundo... Has superado el laberinto de pistones."
+            "El mecanismo congelado cede con un eco profundo... Has superado el puzzle de pistones."
         ]
     },
-    "COPO": {
+    "BEAM-TAG": {
         type: "success",
         sound: "SFX/sounds.random.orb.ogg",
         messages: [
             "Un recuerdo helado de donde todo comenzó... Misión completada."
         ]
     },
-    "PISTONES": {
+    "PLASTIC-AXE-KNIGHT": {
         type: "success",
         sound: "SFX/sounds.random.orb.ogg",
         messages: [
-            "¡Click-clack! Escucho engranajes moverse en la distancia... Has completado una misión del pase."
+            "¡Vaya! Quiza Santa le de un hacha a Gryffyn... Has completado una misión del pase."
         ]
     },
-    "VENTISCA": {
+    "AWAKENED-SPIRIT": {
         type: "success",
         sound: "SFX/sounds.random.orb.ogg",
         messages: [
-            "Las luces festivas iluminan la oscuridad de la caverna... ¡Buen trabajo!"
+            "Habras ya despertado ese espiritu navideño?... ¡Buen trabajo! Ahora ya lo veo con mas claridad. Has completado una misión del pase."
         ]
     },
-    "NOSTALGIA": {
+    "ALL-I-WANT4CHRISTMAS-IS-YOU": {
         type: "success",
         sound: "SFX/sounds.random.orb.ogg",
         messages: [
-            "Un trazo del pasado queda grabado en la memoria de la caverna..."
+            "Feliz Navidad! Has completado 1 misión del pase."
+        ]
+    },
+    "NOSTALGIA4DECEMBER": {
+        type: "success",
+        sound: "SFX/sounds.random.orb.ogg",
+        messages: [
+            "Eso es todo... no? Has completado 1 misión del pase."
         ]
     }
 };
@@ -293,6 +300,11 @@ const CaveUtils = {
             .replace(/>/g, '&gt;');
 
         return escaped
+            .replace(/\[glow\](.*?)\[\/glow\]/gi, '<span class="txtVFX-glow">$1</span>')
+            .replace(
+                /\[style=([^\]]+)\](.*?)\[\/style\]/gi,
+                (_, cssRules, content) => `<span style="${cssRules.trim().replace(/"/g, '&quot;')}">${content}</span>`
+            )
             .replace(
                 /\[color=([#a-zA-Z0-9(),.\s-]+)\](.*?)\[\/color\]/gi,
                 (_, color, content) => `<span style="color: ${color.trim()};">${content}</span>`
@@ -473,10 +485,10 @@ function tryRedeemPassMission(normalizedCode, toastManager) {
             : '';
 
         toastManager.show(
-            `[color=var(--color-text-lightGreen)]+${result.xpGained} XP[/color] en ${result.passTitle}${unlockNote}`,
+            `[glow][color=var(--color-text-lightGreen)]+${result.xpGained} XP[/color][/glow] en [color=var(--color-text-lightBlue)]${result.passTitle}[/color] ${unlockNote}`,
             'success'
         );
-    }, 900);
+    }, 2000);
 }
 
 function processSubmittedCode(normalizedCode, toastManager) {

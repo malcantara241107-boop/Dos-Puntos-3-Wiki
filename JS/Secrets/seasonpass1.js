@@ -65,7 +65,7 @@ const SEASON_PASS_1_DATA = {
                 }
             ],
             reward: {
-                name: 'Drop de Diseño #3: Rocky, Delta y Pale',
+                name: "Look at me! I'm 16 years old!",
                 type: 'DIBUJO',
                 'img-preview': 'img.default.png'
             }
@@ -75,25 +75,32 @@ const SEASON_PASS_1_DATA = {
             xpRequired: 1,
             missions: [
                 {
-                    name: 'MISION IV-1: OPERACION: DECORACIÓN',
-                    description: 'Decora el árbol de Navidad del mundo.',
+                    name: 'MISION IV-1: DE REGRESO POR NAVIDAD',
+                    description: 'Derrota a Awakened Invisi-Knight 1 vez en dificultad FACIL.',
                     status: 'Incompleto',
                     'xp-reward': 1,
-                    secretCode: 'OH-CHRISTMAS-TREE'
+                    secretCode: 'AWAKENED-SPIRIT'
                 }
             ],
             reward: {
-                name: 'Drop de Diseño #4: Invisi-Knight',
+                name: 'Drop de Diseño #3: Invisi-Knight',
                 type: 'DIBUJO',
                 'img-preview': 'img.default.png'
             }
         },
         {
             level: 5,
-            xpRequired: 1,
+            xpRequired: 2,
             missions: [
                 {
-                    name: 'MISION V-1: RECUERDOS NAVIDEÑOS',
+                    name: 'MISION V-1: OPERACION: DECORACIÓN',
+                    description: 'Decora el árbol de Navidad del mundo.',
+                    status: 'Incompleto',
+                    'xp-reward': 1,
+                    secretCode: 'ALL-I-WANT4CHRISTMAS-IS-YOU'
+                },
+                {
+                    name: 'MISION V-2: RECUERDOS NAVIDEÑOS',
                     description: 'Dibuja 1 cosa relacionada al lore con tematica navideña.',
                     status: 'Incompleto',
                     'xp-reward': 1,
@@ -101,7 +108,7 @@ const SEASON_PASS_1_DATA = {
                 }
             ],
             reward: {
-                name: 'Teaser 4',
+                name: '<span class="txtVFX-glow" style="color: var(--color-text-special);">Teaser 4',
                 type: '<span style="color: var(--color-text-note);">???</span>',
                 'img-preview': 'img.default.png'
             }
